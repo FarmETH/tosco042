@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-20 concept film</title>
+<meta name="description" content="A 30-second concept film of the Cosine Robots C-20 actuator, made by Tosco from public specs and images.">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="C-20 concept film by Tosco">
+<meta property="og:description" content="A 30-second 3D concept film of the Cosine C-20 cycloidal actuator. Unofficial, made from public assets.">
+<meta property="og:image" content="https://farmeth.github.io/tosco042/cosine-c20/thumb.jpg">
+<meta property="og:video" content="https://farmeth.github.io/tosco042/cosine-c20/film_1080p.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://farmeth.github.io/tosco042/cosine-c20/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet screening room: one film, shown properly, then a short note from the maker.
+   IDEA: a cinema reel sheet; the film is the hero, chapters work like reel markers.
+   PICTURE: the film itself, large, 16:9, with chapter markers under it on a timeline.
+   COLOUR and TYPE: the film's own grade: deep blue-black ground, near-white ink, amber only for the playhead; Geist + Geist Mono, as in the film.
+   LAYOUT: maker line, film full width up to 1180px, title and chapters, then two calm columns: what's next and contact. */
+:root{color-scheme:dark;--bg:#04070e;--bg2:#0b1424;--line:#1a2840;--ink:#eef4fb;--mute:#93a3ba;--acc:#f2a53a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#12213a 0%,var(--bg) 62%) fixed,var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0 18px}
+.maker{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.maker span{color:var(--mute);font-weight:400}
+.tag{font:500 13px/1 'Geist Mono',monospace;color:var(--mute)}
+.screen{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px var(--line);aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;background:#000}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.q{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg2)}
+.q button{font:500 14px 'Geist Mono',monospace;color:var(--mute);background:none;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.q button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.q button:focus-visible,.ch button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+.track{position:relative;height:4px;background:var(--line);border-radius:4px;margin:22px 0 0}
+.head{position:absolute;left:0;top:0;height:100%;background:var(--acc);border-radius:4px;width:0}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.06;letter-spacing:-.03em;margin:44px 0 12px;text-wrap:balance;max-width:20ch}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin:0}
+.ch{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.ch button{width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px;transition:border-color .2s}
+.ch button:hover{border-color:#34507a}
+.ch button.on{border-color:var(--acc)}
+.ch b{display:block;font:500 13px 'Geist Mono',monospace;color:var(--acc);margin-bottom:4px}
+.ch span{font-size:15px;line-height:1.35}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin:72px 0 0;padding:40px 0 0;border-top:1px solid var(--line)}
+h2{font-weight:600;font-size:22px;letter-spacing:-.02em;margin:0 0 14px}
+ul.next{margin:0;padding:0;list-style:none}
+ul.next li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+ul.next li strong{font-weight:500}
+ul.next li em{font-style:normal;color:var(--mute);font-size:15px}
+.contact p{margin:0 0 14px;color:var(--mute)}
+.mail{display:inline-block;font:500 16px 'Geist Mono',monospace;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{border-color:var(--acc)}
+footer{margin:80px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}h1{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.ch button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="maker">Tosco <span>· 3D product films for robotics and hardware</span></div>
+    <div class="tag">Concept film · 30 s · 4K</div>
+  </header>
+
+  <div class="screen"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="film_1080p.mp4" type="video/mp4"></video></div>
+  <div class="track" aria-hidden="true"><div class="head" id="head"></div></div>
+  <div class="bar">
+    <div class="q" role="group" aria-label="Quality">
+      <button type="button" id="q1" aria-pressed="true">1080p</button>
+      <button type="button" id="q4" aria-pressed="false">4K</button>
+    </div>
+    <div class="note">Sound on. Best seen full screen.</div>
+  </div>
+
+  <h1>A 30-second concept film for the Cosine C-20</h1>
+  <p class="lede">Made from the specs and images published on cosinerobots.com. Every number on screen comes from Cosine's own product page, and the gearbox runs at its real 17:1 ratio, with the output turning against the input.</p>
+
+  <ul class="ch" id="ch"></ul>
+
+  <div class="cols">
+    <section>
+      <h2>What I could make for Cosine next</h2>
+      <ul class="next">
+        <li><strong>Launch films for the P-50 and C-120</strong><em>Ready before they leave "Coming Soon".</em></li>
+        <li><strong>Matching films for the C-60 and C-280</strong><em>One look across the whole range.</em></li>
+        <li><strong>Vertical and square cuts</strong><em>For LinkedIn, X and YouTube Shorts.</em></li>
+        <li><strong>Loops and exploded-view stills</strong><em>For product pages, datasheets and investor decks.</em></li>
+        <li><strong>A browser-control walkthrough</strong><em>Web Serial setup and the TypeScript SDK, shown step by step.</em></li>
+      </ul>
+    </section>
+    <section class="contact">
+      <h2>About this film</h2>
+      <p>I made it in one evening as a sample of my work. With your CAD files, it would show the real internals, add a narrated version and a finished sound mix.</p>
+      <p>I studied mechatronics and robotics, so motion, ratios and kinematics are checked before anything is rendered.</p>
+      <a class="mail" href="mailto:tosco042@gmail.com">tosco042@gmail.com</a>
+    </section>
+  </div>
+
+  <footer>Unofficial concept film by Tosco. Not produced, commissioned or endorsed by Cosine Robots. Product names, specifications and logo belong to Cosine Robots and are shown as published on cosinerobots.com.</footer>
+</div>
+<script>
+{
+  const v = document.getElementById('v'), head = document.getElementById('head');
+  const chapters = [
+    [0, 'The C-20 arrives'],
+    [2, 'Housing cut away'],
+    [7, 'Cycloidal drive at 17:1'],
+    [12.5, '21-bit output encoder'],
+    [18.5, 'Configured from Chrome'],
+    [24, 'Specs and close']
+  ];
+  const fmt = s => '0:' + String(Math.floor(s)).padStart(2, '0');
+  const ch = document.getElementById('ch');
+  ch.innerHTML = chapters.map((c, i) => `<li><button type="button" data-i="${i}"><b>${fmt(c[0])}</b><span>${c[1]}</span></button></li>`).join('');
+  const btns = [...ch.querySelectorAll('button')];
+  ch.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    v.currentTime = chapters[+b.dataset.i][0];
+    v.play().catch(() => {});
+  });
+  v.addEventListener('timeupdate', () => {
+    const t = v.currentTime, d = v.duration || 30;
+    head.style.width = (t / d * 100).toFixed(2) + '%';
+    let k = 0; chapters.forEach((c, i) => { if (t >= c[0]) k = i; });
+    btns.forEach((b, i) => b.classList.toggle('on', i === k && t > 0));
+  });
+  // If the browser refuses the file directly, load it as a blob instead.
+  const blobbed = {};
+  async function asBlob(src) {
+    if (blobbed[src]) return blobbed[src];
+    const r = await fetch(src); const b = await r.blob();
+    return blobbed[src] = URL.createObjectURL(b);
+  }
+  let current = 'film_1080p.mp4';
+  v.addEventListener('error', async () => {
+    try { const u = await asBlob(current); if (v.src !== u) { v.src = u; v.load(); } } catch (e) {}
+  }, true);
+  function setQ(src, on, off) {
+    if (current === src) return;
+    const t = v.currentTime, playing = !v.paused;
+    current = src; v.src = src; v.load();
+    v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (playing) v.play().catch(() => {}); }, { once: true });
+    on.setAttribute('aria-pressed', 'true'); off.setAttribute('aria-pressed', 'false');
+  }
+  const q1 = document.getElementById('q1'), q4 = document.getElementById('q4');
+  q1.addEventListener('click', () => setQ('film_1080p.mp4', q1, q4));
+  q4.addEventListener('click', () => setQ('film_4k.mp4', q4, q1));
+}
+</script>
+</body>
+</html>
