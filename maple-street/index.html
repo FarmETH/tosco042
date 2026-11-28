@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Maple Street Film</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap">
+<style>
+/* one column: film first, then chapters, then credits. Single dark screening-room look. */
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#151a28;--fg:#eef0f6;--dim:#99a1b8;--accent:#f4c84e;--head:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+main{max-width:880px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--dim);margin-bottom:14px}
+header b{color:var(--fg)}
+video{display:block;width:100%;aspect-ratio:16/9;background:var(--panel);border-radius:10px}
+h1{font:700 clamp(26px,5vw,38px)/1.15 var(--head);margin:32px 0 10px;text-wrap:balance}
+h2{font:500 20px var(--head);margin:32px 0 8px}
+p{max-width:65ch;color:var(--dim);margin:0}
+ol{list-style:none;margin:20px 0 0;padding:0}
+button{display:flex;gap:16px;width:100%;padding:12px 0;background:none;border:0;border-top:1px solid var(--panel);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+button time{color:var(--accent);font-variant-numeric:tabular-nums;min-width:3.5em}
+button:hover span{color:var(--accent)}button:focus-visible{outline:2px solid var(--accent)}
+a{color:var(--accent)}
+</style>
+<main>
+<header><span><b>Maple Street</b> · animated short</span><span>30 s · 1080p</span></header>
+<video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4"></video>
+<h1>A morning walk on Maple Street</h1>
+<p>A 30-second 3D scene built and animated in Blender: a woman walks her husky while traffic passes in both lanes. Sound on.</p>
+<ol>
+<li><button data-t="0"><time>0:00</time><span>The street from above</span></button></li>
+<li><button data-t="6"><time>0:06</time><span>Down to the sidewalk</span></button></li>
+<li><button data-t="14"><time>0:14</time><span>A look across the road</span></button></li>
+<li><button data-t="20"><time>0:20</time><span>Low by the zebra crossing</span></button></li>
+<li><button data-t="26"><time>0:26</time><span>Wide closing view</span></button></li>
+</ol>
+<h2>Credits</h2>
+<p>Husky by <a href="https://poly.pizza/m/wcWiuEqwzq">Quaternius</a> (CC0). Sky and building textures from <a href="https://polyhaven.com">Poly Haven</a> (CC0). Car and character models from the three.js examples. Music and sound effects generated with AI through Kie.</p>
+</main>
+<script>
+const v=document.getElementById('v');
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{})});
+</script>
