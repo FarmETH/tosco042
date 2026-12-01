@@ -77,7 +77,7 @@ footer{margin:80px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font
       <button type="button" data-src="final.mp4" aria-pressed="true">Final</button>
       <button type="button" data-src="arc.mp4" aria-pressed="false">Arc</button>
       <button type="button" data-src="orbit.mp4" aria-pressed="false">Low orbit</button>
-      <button type="button" data-src="blender.mp4" aria-pressed="false">Blender layout</button>
+      <button type="button" data-src="layout3d.mp4" aria-pressed="false">3D layout</button>
     </div>
     <div class="note">Sound on. Best seen full screen.</div>
   </div>
@@ -92,8 +92,8 @@ footer{margin:80px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font
     <section>
       <h2>How it was made</h2>
       <ul class="next">
-        <li><strong>Blender for the camera move</strong><em>The lake, shores, ridges, boat and figures were laid out in 3D, and the crane path was keyframed frame by frame, so the parallax is true.</em></li>
-        <li><strong>AI for the surfaces only</strong><em>The Blender render was restyled into film: real faces, wood grain, fabric, pines and granite, with the move kept frame for frame.</em></li>
+        <li><strong>3D for the camera move</strong><em>The lake, shores, ridges, boat and figures were laid out in 3D, and the crane path was keyframed frame by frame, so the parallax is true.</em></li>
+        <li><strong>AI for the surfaces only</strong><em>The 3D render was restyled into film: real faces, wood grain, fabric, pines and granite, with the move kept frame for frame.</em></li>
         <li><strong>Colour by time</strong><em>Red until the first second, gold through the middle, peach by the end, with the water following the sky.</em></li>
         <li><strong>Sound kept minimal</strong><em>A single flute over soft lake ambience. No voices.</em></li>
       </ul>
@@ -112,10 +112,10 @@ footer{margin:80px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font
 {
   const v = document.getElementById('v'), head = document.getElementById('head');
   const notes = {
-    'final.mp4': '<b>Final.</b> Blender camera move, restyled into photoreal film, with the flute mix.',
+    'final.mp4': '<b>Final.</b> 3D camera move, restyled into photoreal film, with the flute mix.',
     'arc.mp4': '<b>Arc.</b> The same pullback, but the camera also swings 37 degrees around the boat, with pines framing both sides and low mist on the water.',
     'orbit.mp4': '<b>Low orbit.</b> Built entirely in code: the camera starts at water level by the bow, then rises and circles the boat. Real sky, reflective water, rigged characters.',
-    'blender.mp4': '<b>Blender layout.</b> The 3D scene the final was made from, graded red, gold and peach, so you can see the move is real travel.'
+    'layout3d.mp4': '<b>3D layout.</b> The 3D scene the final was made from, graded red, gold and peach, so you can see the move is real travel.'
   };
   const chapters = [
     [0, 'Close on the father and daughter'],
