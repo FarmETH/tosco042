@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lake at Dawn</title>
+<meta name="description" content="A 10-second crane pullback over a lake at dawn, made by Tosco: real camera travel, layered parallax and a sky that turns red, gold, then peach.">
+<meta property="og:image" content="https://farmeth.github.io/tosco042/lake-at-dawn/thumb.jpg">
+<meta property="og:video" content="https://farmeth.github.io/tosco042/lake-at-dawn/final.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://farmeth.github.io/tosco042/lake-at-dawn/thumb.jpg">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Lake at Dawn, a crane pullback by Tosco">
+<meta property="og:description" content="One slow, unbroken crane pullback: real parallax and a sky shifting red to gold to peach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet screening room: one shot, shown properly, then a short note from the maker.
+   IDEA: a camera report sheet; the shot is the hero, beats work like reel markers.
+   COLOUR and TYPE: the shot's own dawn grade: plum-black ground, warm near-white ink, peach for the playhead; Geist + Geist Mono, as on the C-20 page.
+   LAYOUT: maker line, film full width up to 1180px, take switcher, title and beats, then two calm columns: how it was made and contact. */
+:root{color-scheme:dark;--bg:#0c0709;--bg2:#1a1013;--line:#33201f;--ink:#f8efe9;--mute:#b5a097;--acc:#f3a77e;--sans:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#3a1a18 0%,var(--bg) 62%) fixed,var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--ink)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:600px){.wrap{padding-left:max(4vw,env(safe-area-inset-left,0px));padding-right:max(4vw,env(safe-area-inset-right,0px))}}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0 18px}
+.maker{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.maker span{color:var(--mute);font-weight:400}
+.tag{font:500 13px/1 var(--mono);color:var(--mute)}
+.screen{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px var(--line);aspect-ratio:16/9;max-width:100%}
+video{display:block;width:100%;height:100%;background:#000}
+.track{position:relative;height:4px;background:var(--line);border-radius:4px;margin:16px 0 0}
+.head{position:absolute;left:0;top:0;height:100%;background:var(--acc);border-radius:4px;width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.q{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg2)}
+.q button{font:500 14px var(--mono);color:var(--mute);background:none;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
+.q button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.q button:focus-visible,.ch button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+.takenote{margin:12px 0 0;font-size:15px;color:var(--mute);max-width:70ch}
+.takenote b{color:var(--ink);font-weight:500}
+h1{font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.06;letter-spacing:-.03em;margin:44px 0 12px;text-wrap:balance;max-width:20ch}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin:0}
+.ch{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.ch button{width:100%;height:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px;transition:border-color .2s}
+.ch button:hover{border-color:#6a4236}
+.ch button.on{border-color:var(--acc)}
+.ch b{display:block;font:500 13px var(--mono);color:var(--acc);margin-bottom:4px}
+.ch span{font-size:15px;line-height:1.35}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin:72px 0 0;padding:40px 0 0;border-top:1px solid var(--line)}
+h2{font-weight:600;font-size:22px;letter-spacing:-.02em;margin:0 0 14px}
+ul.next{margin:0;padding:0;list-style:none}
+ul.next li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+ul.next li strong{font-weight:500}
+ul.next li em{font-style:normal;color:var(--mute);font-size:15px}
+.contact p{margin:0 0 14px;color:var(--mute)}
+.mail{display:inline-block;font:500 16px var(--mono);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow-wrap:anywhere;user-select:all}
+footer{margin:80px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}h1{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.ch button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="maker">Tosco <span>· AI film animation and camera moves</span></div>
+    <div class="tag">Crane pullback · 10 s · 1080p</div>
+  </header>
+
+  <div class="screen"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="final.mp4" type="video/mp4"></video></div>
+  <div class="track" aria-hidden="true"><div class="head" id="head"></div></div>
+  <div class="bar">
+    <div class="q" role="group" aria-label="Version">
+      <button type="button" data-src="final.mp4" aria-pressed="true">Final</button>
+      <button type="button" data-src="take2.mp4" aria-pressed="false">Alternate take</button>
+      <button type="button" data-src="blender.mp4" aria-pressed="false">Blender layout</button>
+    </div>
+    <div class="note">Sound on. Best seen full screen.</div>
+  </div>
+  <p class="takenote" id="takenote"></p>
+
+  <h1>One slow crane pullback over a lake at dawn</h1>
+  <p class="lede">The camera starts close on a father and daughter fishing from a rowboat, then travels back and rises in one unbroken move. It is real camera travel on a fixed 35 mm lens, never a zoom, so the reeds, the shore pines, the far tree line and three mountain ridges slide past each other in layers. The sky turns from red to gold to peach, mirrored in glassy water, while the people barely move. A lone flute carries it.</p>
+
+  <ul class="ch" id="ch"></ul>
+
+  <div class="cols">
+    <section>
+      <h2>How it was made</h2>
+      <ul class="next">
+        <li><strong>Blender for the camera move</strong><em>The lake, shores, ridges, boat and figures were laid out in 3D, and the crane path was keyframed frame by frame, so the parallax is true.</em></li>
+        <li><strong>AI for the surfaces only</strong><em>The Blender render was restyled into film: real faces, wood grain, fabric, pines and granite, with the move kept frame for frame.</em></li>
+        <li><strong>Colour by time</strong><em>Red until the first second, gold through the middle, peach by the end, with the water following the sky.</em></li>
+        <li><strong>Sound kept minimal</strong><em>A single flute over soft lake ambience. No voices.</em></li>
+      </ul>
+    </section>
+    <section class="contact">
+      <h2>About this example</h2>
+      <p>I made this as a sample for a serene, camera-led spot: no cuts, no shake, no acting. The same pipeline handles slow push-ins and gentle tracking glides across water, and can start from your stills.</p>
+      <p>I can deliver a move like this inside a 90-minute test window.</p>
+      <span class="mail">tosco042@gmail.com</span>
+    </section>
+  </div>
+
+  <footer>Original scene made by Tosco for this sample. No brand names, products or logos appear in it.</footer>
+</div>
+<script>
+{
+  const v = document.getElementById('v'), head = document.getElementById('head');
+  const notes = {
+    'final.mp4': '<b>Final.</b> Blender camera move, restyled into photoreal film, with the flute mix.',
+    'take2.mp4': '<b>Alternate take.</b> An earlier photoreal take of the same move, from a different layout pass.',
+    'blender.mp4': '<b>Blender layout.</b> The 3D scene the final was made from, graded red, gold and peach, so you can see the move is real travel.'
+  };
+  const chapters = [
+    [0, 'Close on the father and daughter'],
+    [2, 'The camera travels back and rises'],
+    [4, 'Reeds and shoreline slide past'],
+    [5.5, 'The sky turns gold'],
+    [7, 'Shore pines pass close'],
+    [9, 'Peach sky, a small boat on the lake']
+  ];
+  const fmt = s => '0:' + String(Math.floor(s)).padStart(2, '0');
+  const ch = document.getElementById('ch');
+  ch.innerHTML = chapters.map((c, i) => `<li><button type="button" data-i="${i}"><b>${fmt(c[0])}</b><span>${c[1]}</span></button></li>`).join('');
+  const btns = [...ch.querySelectorAll('button')];
+  ch.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    v.currentTime = chapters[+b.dataset.i][0];
+    v.play().catch(() => {});
+  });
+  v.addEventListener('timeupdate', () => {
+    const t = v.currentTime, d = v.duration || 10;
+    head.style.width = (t / d * 100).toFixed(2) + '%';
+    let k = 0; chapters.forEach((c, i) => { if (t >= c[0]) k = i; });
+    btns.forEach((b, i) => b.classList.toggle('on', i === k && t > 0));
+  });
+  const note = document.getElementById('takenote');
+  let current = 'final.mp4';
+  note.innerHTML = notes[current];
+  const qs = [...document.querySelectorAll('.q button')];
+  qs.forEach(b => b.addEventListener('click', () => {
+    const src = b.dataset.src; if (src === current) return;
+    const playing = !v.paused;
+    current = src; v.src = src; v.load();
+    if (playing) v.addEventListener('loadedmetadata', () => v.play().catch(() => {}), { once: true });
+    qs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    note.innerHTML = notes[src];
+  }));
+}
+</script>
+
+</body>
+</html>
