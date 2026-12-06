@@ -206,7 +206,7 @@ function update(t,y){
  const ims=$$('#reel img'),n=ims.length,k=t/SL,i=Math.floor(k)%n,f=k-Math.floor(k);
  ims.forEach((im,j)=>{let o=0;if(j===i)o=1;if(j===(i+1)%n)o=cl((f-.82)/.18);
   const loc=((k-j)%n+n)%n;im.style.opacity=o;im.style.transform=`scale(${1+.06*Math.min(loc,1.2)}) translateX(${(j%2?-1:1)*loc*1.2}%)`});
- const w=WORK[HERO[(f>.91?i+1:i)%n]];$('#nb').textContent=w[1];$('#nd').textContent='Dir. '+w[2]+(w[3]&&!w[3].startsWith('Agency')?' · '+w[3]:'');
+ const vid=document.querySelector('#reel iframe.on');const w=vid?WORK[0]:WORK[HERO[(f>.91?i+1:i)%n]];$('#nb').textContent=w[1];$('#nd').textContent='Dir. '+w[2]+(w[3]&&!w[3].startsWith('Agency')?' · '+w[3]:'');
  $('#pbar').style.width=(f*100)+'%';
  $('#hero .hcopy').style.transform=`translateY(${y*.25}px)`;$('#hero .hcopy').style.opacity=1-cl(y/(vh*.7));
  // reveals
