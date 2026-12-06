@@ -1,0 +1,431 @@
+{
+ "file": "hoot.glb",
+ "bytes": 1755480,
+ "megabytes": 1.674,
+ "checks": {
+  "all52ArkitNamesPresent": true,
+  "missingArkitNames": [],
+  "extraNonArkitNames": [],
+  "faceMeshCarriesAll52": true,
+  "jawOpenSharedBy": [
+   "Beak",
+   "HeadMesh",
+   "MouthInside",
+   "Tongue"
+  ],
+  "triangles": 27728,
+  "trianglesWithinBudget30000": true,
+  "glbSizeWithin3MB": true,
+  "textures": 0,
+  "texturesWithinBudget": true,
+  "extensionsUsed": [],
+  "noDracoMeshoptKtx2": true,
+  "materials": [
+   {
+    "name": "Feathers",
+    "metallicRoughness": true,
+    "extensions": []
+   },
+   {
+    "name": "Beak",
+    "metallicRoughness": true,
+    "extensions": []
+   },
+   {
+    "name": "Eyes",
+    "metallicRoughness": true,
+    "extensions": []
+   },
+   {
+    "name": "Lids",
+    "metallicRoughness": true,
+    "extensions": []
+   },
+   {
+    "name": "MouthInside",
+    "metallicRoughness": true,
+    "extensions": []
+   },
+   {
+    "name": "Scarf",
+    "metallicRoughness": true,
+    "extensions": []
+   }
+  ],
+  "headNode": true,
+  "headNodeTranslation": [
+   0,
+   0.26499998569488525,
+   -0.012000000104308128
+  ],
+  "meshesUnderHead": [
+   "Beak",
+   "Brow_L",
+   "Brow_R",
+   "Eye_L",
+   "Eye_R",
+   "Eyelids",
+   "HeadMesh",
+   "MouthInside",
+   "Tongue",
+   "Tuft_L",
+   "Tuft_R"
+  ],
+  "meshesNotUnderHead": [
+   "Body",
+   "Scarf",
+   "ScarfTail",
+   "Wing_L",
+   "Wing_R"
+  ],
+  "eyesLookWithBlendshapesNotBones": true,
+  "skins": 0,
+  "boundsMetres": {
+   "min": [
+    -0.204,
+    -0.114,
+    -0.175
+   ],
+   "max": [
+    0.204,
+    0.546,
+    0.177
+   ],
+   "heightY": 0.66
+  },
+  "facesPlusZ": true,
+  "beakFrontZ": 0.177,
+  "yUp": "glTF 2.0 is Y-up by definition; exported with +Y up from Blender Z-up"
+ },
+ "meshes": [
+  {
+   "mesh": "Body",
+   "node": "Body",
+   "underHead": false,
+   "triangles": 3468,
+   "vertices": 1736,
+   "morphTargets": 0,
+   "sparseTargets": 0,
+   "names": []
+  },
+  {
+   "mesh": "Beak",
+   "node": "Beak",
+   "underHead": true,
+   "triangles": 2172,
+   "vertices": 1090,
+   "morphTargets": 30,
+   "sparseTargets": 25,
+   "names": [
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "jawOpen",
+    "mouthClose",
+    "mouthFunnel",
+    "mouthPucker",
+    "mouthLeft",
+    "mouthRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "cheekPuff",
+    "noseSneerLeft",
+    "noseSneerRight"
+   ]
+  },
+  {
+   "mesh": "Brow_L",
+   "node": "Brow_L",
+   "underHead": true,
+   "triangles": 524,
+   "vertices": 264,
+   "morphTargets": 3,
+   "sparseTargets": 0,
+   "names": [
+    "browDownLeft",
+    "browInnerUp",
+    "browOuterUpLeft"
+   ]
+  },
+  {
+   "mesh": "Brow_R",
+   "node": "Brow_R",
+   "underHead": true,
+   "triangles": 524,
+   "vertices": 264,
+   "morphTargets": 3,
+   "sparseTargets": 1,
+   "names": [
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpRight"
+   ]
+  },
+  {
+   "mesh": "Eye_L",
+   "node": "Eye_L",
+   "underHead": true,
+   "triangles": 1656,
+   "vertices": 830,
+   "morphTargets": 4,
+   "sparseTargets": 0,
+   "names": [
+    "eyeLookDownLeft",
+    "eyeLookInLeft",
+    "eyeLookOutLeft",
+    "eyeLookUpLeft"
+   ]
+  },
+  {
+   "mesh": "Eye_R",
+   "node": "Eye_R",
+   "underHead": true,
+   "triangles": 1656,
+   "vertices": 830,
+   "morphTargets": 4,
+   "sparseTargets": 0,
+   "names": [
+    "eyeLookDownRight",
+    "eyeLookInRight",
+    "eyeLookOutRight",
+    "eyeLookUpRight"
+   ]
+  },
+  {
+   "mesh": "Eyelids",
+   "node": "Eyelids",
+   "underHead": true,
+   "triangles": 2560,
+   "vertices": 1428,
+   "morphTargets": 14,
+   "sparseTargets": 14,
+   "names": [
+    "eyeBlinkLeft",
+    "eyeLookDownLeft",
+    "eyeLookUpLeft",
+    "eyeSquintLeft",
+    "eyeWideLeft",
+    "eyeBlinkRight",
+    "eyeLookDownRight",
+    "eyeLookUpRight",
+    "eyeSquintRight",
+    "eyeWideRight",
+    "browDownLeft",
+    "browDownRight",
+    "cheekSquintLeft",
+    "cheekSquintRight"
+   ]
+  },
+  {
+   "mesh": "HeadMesh",
+   "node": "HeadMesh",
+   "underHead": true,
+   "triangles": 8112,
+   "vertices": 4058,
+   "morphTargets": 52,
+   "sparseTargets": 52,
+   "names": [
+    "eyeBlinkLeft",
+    "eyeLookDownLeft",
+    "eyeLookInLeft",
+    "eyeLookOutLeft",
+    "eyeLookUpLeft",
+    "eyeSquintLeft",
+    "eyeWideLeft",
+    "eyeBlinkRight",
+    "eyeLookDownRight",
+    "eyeLookInRight",
+    "eyeLookOutRight",
+    "eyeLookUpRight",
+    "eyeSquintRight",
+    "eyeWideRight",
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "jawOpen",
+    "mouthClose",
+    "mouthFunnel",
+    "mouthPucker",
+    "mouthLeft",
+    "mouthRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthDimpleLeft",
+    "mouthDimpleRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthRollLower",
+    "mouthRollUpper",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "cheekPuff",
+    "cheekSquintLeft",
+    "cheekSquintRight",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "tongueOut"
+   ]
+  },
+  {
+   "mesh": "MouthInside",
+   "node": "MouthInside",
+   "underHead": true,
+   "triangles": 768,
+   "vertices": 386,
+   "morphTargets": 25,
+   "sparseTargets": 20,
+   "names": [
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "jawOpen",
+    "mouthClose",
+    "mouthFunnel",
+    "mouthPucker",
+    "mouthLeft",
+    "mouthRight",
+    "mouthSmileLeft",
+    "mouthSmileRight",
+    "mouthFrownLeft",
+    "mouthFrownRight",
+    "mouthStretchLeft",
+    "mouthStretchRight",
+    "mouthRollLower",
+    "mouthShrugLower",
+    "mouthShrugUpper",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "mouthUpperUpLeft",
+    "mouthUpperUpRight",
+    "cheekPuff"
+   ]
+  },
+  {
+   "mesh": "Tongue",
+   "node": "Tongue",
+   "underHead": true,
+   "triangles": 588,
+   "vertices": 296,
+   "morphTargets": 17,
+   "sparseTargets": 2,
+   "names": [
+    "jawForward",
+    "jawLeft",
+    "jawRight",
+    "jawOpen",
+    "mouthClose",
+    "mouthFunnel",
+    "mouthPucker",
+    "mouthLeft",
+    "mouthRight",
+    "mouthRollLower",
+    "mouthShrugLower",
+    "mouthPressLeft",
+    "mouthPressRight",
+    "mouthLowerDownLeft",
+    "mouthLowerDownRight",
+    "cheekPuff",
+    "tongueOut"
+   ]
+  },
+  {
+   "mesh": "Tuft_L",
+   "node": "Tuft_L",
+   "underHead": true,
+   "triangles": 588,
+   "vertices": 296,
+   "morphTargets": 3,
+   "sparseTargets": 0,
+   "names": [
+    "browDownLeft",
+    "browInnerUp",
+    "browOuterUpLeft"
+   ]
+  },
+  {
+   "mesh": "Tuft_R",
+   "node": "Tuft_R",
+   "underHead": true,
+   "triangles": 588,
+   "vertices": 296,
+   "morphTargets": 3,
+   "sparseTargets": 0,
+   "names": [
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpRight"
+   ]
+  },
+  {
+   "mesh": "Scarf",
+   "node": "Scarf",
+   "underHead": false,
+   "triangles": 1344,
+   "vertices": 672,
+   "morphTargets": 0,
+   "sparseTargets": 0,
+   "names": []
+  },
+  {
+   "mesh": "ScarfTail",
+   "node": "ScarfTail",
+   "underHead": false,
+   "triangles": 276,
+   "vertices": 140,
+   "morphTargets": 0,
+   "sparseTargets": 0,
+   "names": []
+  },
+  {
+   "mesh": "Wing_L",
+   "node": "Wing_L",
+   "underHead": false,
+   "triangles": 1452,
+   "vertices": 728,
+   "morphTargets": 0,
+   "sparseTargets": 0,
+   "names": []
+  },
+  {
+   "mesh": "Wing_R",
+   "node": "Wing_R",
+   "underHead": false,
+   "triangles": 1452,
+   "vertices": 728,
+   "morphTargets": 0,
+   "sparseTargets": 0,
+   "names": []
+  }
+ ]
+}
