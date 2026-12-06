@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// Per-user reports for Kajabi customers.
+// Access comes ONLY from custom claims that Cloud Functions set (kajabi_access, kajabi_offers).
+// A browser cannot set or edit custom claims, so a forged email in a URL gets nothing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function hasKajabiAccess() {
+      return request.auth != null
+        && request.auth.token.kajabi_access == true;
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // users/{uid}/reports/{reportId}: readable only by that user while their access is active.
+    // Reports are written by the server (Admin SDK bypasses rules), so clients cannot write.
+    match /users/{uid}/reports/{reportId} {
+      allow read: if isOwner(uid) && hasKajabiAccess();
+      allow write: if false;
+    }
+
+    // Optional: the user's own settings, small and bounded.
+    match /users/{uid}/settings/{docId} {
+      allow read: if isOwner(uid) && hasKajabiAccess();
+      allow write: if isOwner(uid) && hasKajabiAccess()
+        && request.resource.data.keys().hasOnly(['theme', 'timezone', 'updatedAt'])
+        && (!('theme' in request.resource.data) || request.resource.data.theme in ['light', 'dark'])
+        && (!('timezone' in request.resource.data) || (request.resource.data.timezone is string
+              && request.resource.data.timezone.size() < 64));
+    }
+
+    // Server-only collections: entitlements, webhookEvents, accessLinks, mail.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

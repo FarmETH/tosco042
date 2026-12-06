@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article galley, first page (sample text) · The Dignitarian · rough draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* US Letter, one page. Units in pt so the print values read straight off the CSS. */
+@page { size: letter; margin: 0; }
+:root{
+  --navy:#142340; --ink:#1B2233; --gold:#A88A4E; --gold-d:#7F6432; --ivory:#F5EFE2; --ivory-2:#EAE0CA; --slate:#5B6478; --rule:#D3C6A8;
+  --lh:13pt; --bl:10pt;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#E9E5DC;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body.embed{background:transparent}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;background:rgba(20,35,64,.96);color:var(--ivory);font:500 13px/1 "Instrument Sans",sans-serif}
+.bar button{font:inherit;color:inherit;background:transparent;border:1px solid rgba(205,178,122,.6);border-radius:3px;padding:8px 12px;cursor:pointer}
+.bar button[aria-pressed=true]{background:#CDB27A;color:var(--navy);border-color:#CDB27A}
+.bar span{opacity:.7;margin-right:8px}
+body.embed .bar{display:none}
+.page{width:8.5in;height:11in;margin:24px auto;background:#FFFDF8;position:relative;overflow:hidden;
+  padding:.55in .7in .5in .78in;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(20,35,64,.12)}
+body.embed .page{margin:0;box-shadow:none}
+@media print{
+  body{background:none}
+  .bar{display:none}
+  .page{margin:0;box-shadow:none;break-after:avoid;page-break-after:avoid}
+  .grid-overlay{display:none!important}
+}
+/* running head */
+.rh{display:flex;justify-content:space-between;align-items:center;font-size:7pt;line-height:9pt;letter-spacing:.06em;color:var(--slate);
+  padding-bottom:5pt;border-bottom:.5pt solid var(--gold);text-transform:uppercase}
+.rh .l{display:flex;align-items:center;gap:8pt}
+.rh i{font-family:"Bodoni Moda",serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:9.5pt;color:var(--navy)}
+.markslot{border:.6pt dashed var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold-d);
+  font:600 4.6pt/1.25 "Instrument Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2pt}
+.rh .markslot{width:38pt;height:26pt}
+/* head block */
+.kick{margin-top:17pt;display:flex;gap:8pt;align-items:center;font:600 7pt/13pt "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.sample{font:700 6pt/1 "Instrument Sans";letter-spacing:.12em;color:#fff;background:#9B3B2E;padding:2.5pt 4pt 2pt;border-radius:1.5pt}
+h1{font-family:"Bodoni Moda",serif;font-weight:500;font-size:27pt;line-height:30pt;letter-spacing:-.005em;color:var(--navy);margin:5pt 0 0;max-width:6.6in;text-wrap:balance}
+.sub{font-family:"Bodoni Moda",serif;font-style:italic;font-size:12pt;line-height:16pt;color:var(--ink);margin:5pt 0 0}
+.auth{margin-top:10pt;font:600 9pt/13pt "Instrument Sans";color:var(--navy)}
+.auth sup,.aff sup{font-size:.7em;color:var(--gold-d)}
+.aff{font:400 7.25pt/10pt "Instrument Sans";color:var(--slate)}
+/* meta */
+.meta{margin-top:11pt;display:grid;grid-template-columns:1.25fr 1fr 1fr;border-top:.5pt solid var(--rule);border-bottom:.5pt solid var(--rule)}
+.meta>div{padding:5pt 8pt 5pt 0;font:400 7pt/9.5pt "Instrument Sans";color:var(--ink)}
+.meta>div+div{padding-left:8pt;border-left:.5pt solid var(--rule)}
+.meta b{display:block;font:600 6pt/9pt "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.slot{background:rgba(168,138,78,.13);border-bottom:.5pt dotted var(--gold-d);padding:0 1.5pt;white-space:nowrap}
+/* abstract + cite */
+.abs{display:grid;grid-template-columns:1fr 2.05fr;gap:16pt;margin-top:11pt}
+.abs h2,.cite h2{font:600 6.5pt/9pt "Instrument Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 3pt}
+.abs p{margin:0;font:400 8pt/11.5pt "Instrument Sans";color:var(--ink)}
+.kw{margin-top:4pt!important;font-size:7pt!important;color:var(--slate)!important}
+.cite{border-left:1.5pt solid var(--gold);padding:1pt 0 1pt 8pt;font:400 7pt/10pt "Instrument Sans";color:var(--ink);align-self:start}
+.cite em{font-family:"Bodoni Moda",serif;font-size:7.6pt}
+.sep{height:0;border-top:.5pt solid var(--navy);margin:12pt 0 0}
+/* body: two columns on a 13 pt baseline */
+.body{flex:1 1 0;min-height:0;margin-top:13pt;columns:2;column-gap:18pt;column-fill:auto;overflow:hidden;position:relative;
+  font:400 9.1pt/var(--lh) "Instrument Sans";font-stretch:96%;color:var(--ink);hyphens:auto;-webkit-hyphens:auto}
+.body p{margin:0;text-indent:1.1em;text-align:justify;text-align-last:left}
+.body h3+p,.body .first{text-indent:0}
+.body h3{font:600 8pt/var(--lh) "Instrument Sans";letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:var(--lh) 0 0;break-after:avoid}
+.body h3:first-of-type{margin-top:0}
+.body h3 span{color:var(--gold-d);margin-right:6pt}
+.body .first::first-letter{initial-letter:3;font-family:"Bodoni Moda",serif;font-weight:500;color:var(--navy);margin-right:3pt}
+.body h4{font:italic 500 10pt/var(--lh) "Bodoni Moda",serif;color:var(--navy);margin:var(--lh) 0 0;break-after:avoid}
+/* footer */
+.fn{margin-top:9pt;padding-top:5pt;border-top:.5pt solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:18pt;font:400 6.5pt/9pt "Instrument Sans";color:var(--slate)}
+.foot{margin-top:7pt;display:flex;justify-content:space-between;font:500 6.5pt/9pt "Instrument Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.foot i{font-family:"Bodoni Moda";text-transform:none;letter-spacing:0;font-size:8pt;color:var(--navy)}
+.vlabel{position:absolute;left:.28in;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:600 6pt/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;color:#9B3B2E;opacity:.85}
+.draft{position:absolute;right:.7in;bottom:.18in;font:400 5.5pt/1 "Instrument Sans";color:var(--slate);opacity:.8}
+/* baseline overlay */
+.grid-overlay{position:absolute;pointer-events:none;inset:0;display:none;z-index:3;
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - .5pt),rgba(196,80,60,.55) calc(var(--lh) - .5pt),rgba(196,80,60,.55) var(--lh));
+  background-position:0 calc(var(--bl) - var(--lh) + .5pt)}
+.colguide{position:absolute;top:0;bottom:0;width:18pt;left:calc(50% - 9pt);background:rgba(80,140,200,.10);pointer-events:none}
+body.grid .grid-overlay{display:block}
+</style>
+</head>
+<body>
+<div class="bar"><span>Article galley, page 1 of [n] · US Letter</span>
+  <button id="g" aria-pressed="false">Baseline grid</button>
+  <button onclick="window.print()">Print / Save as PDF</button></div>
+
+<article class="page" id="page">
+  <div class="vlabel">Sample text for layout only · not a real article</div>
+  <header class="rh">
+    <div class="l"><div class="markslot" title="Journal mark position">Mark: drawn by hand in Illustrator</div><i>The Dignitarian</i><span>Vol. <span class="slot">[00]</span> · No. <span class="slot">[0]</span> · <span class="slot">[Year]</span></span></div>
+    <div>Research article · pp. <span class="slot">[00–00]</span></div>
+  </header>
+
+  <div class="kick">Research article <span class="sample">Sample text</span></div>
+  <h1>A sample headline in Bodoni Moda, set to show a two-line title</h1>
+  <p class="sub">A sample subtitle in the italic, kept to one line where it can be</p>
+  <div class="auth"><span class="slot">[Author Name]</span><sup>1</sup>, <span class="slot">[Author Name]</span><sup>2</sup> and <span class="slot">[Author Name]</span><sup>1</sup></div>
+  <div class="aff"><sup>1</sup> <span class="slot">[Department, Institution, City, Country]</span> &nbsp; <sup>2</sup> <span class="slot">[Department, Institution, City, Country]</span></div>
+
+  <div class="meta">
+    <div><b>DOI</b>https://doi.org/10.<span class="slot">[prefix]</span>/<span class="slot">[suffix]</span></div>
+    <div><b>History</b>Received <span class="slot">[date]</span> · Accepted <span class="slot">[date]</span><br>Published <span class="slot">[date]</span></div>
+    <div><b>Licence · ISSN</b><span class="slot">[licence, to confirm]</span><br>ISSN <span class="slot">[0000-0000]</span> (online)</div>
+  </div>
+
+  <div class="abs">
+    <div class="cite">
+      <h2>Cite this article</h2>
+      <span class="slot">[Surname, A.]</span>, <span class="slot">[Surname, B.]</span> &amp; <span class="slot">[Surname, C.]</span> (<span class="slot">[Year]</span>). A sample headline in Bodoni Moda, set to show a two-line title. <em>The Dignitarian</em>, <span class="slot">[vol]</span>(<span class="slot">[no.]</span>), <span class="slot">[pp]</span>. https://doi.org/10.<span class="slot">[prefix]</span>/<span class="slot">[suffix]</span>
+    </div>
+    <div>
+      <h2>Abstract</h2>
+      <p>Sample text. This block holds the abstract, set in the text sans at 8 pt on 11.5 pt so it reads as a separate voice from the article body. It runs the full width of the two columns beside the citation block and should stay under about 150 words so the body can start on the first page. The editor replaces this paragraph with the real abstract when the article is accepted; the layout does not depend on its exact length within that limit.</p>
+      <p class="kw"><b>Keywords</b> &nbsp;<span class="slot">[keyword]</span> · <span class="slot">[keyword]</span> · <span class="slot">[keyword]</span> · <span class="slot">[keyword]</span></p>
+    </div>
+  </div>
+  <div class="sep"></div>
+
+  <div class="body" id="body">
+    <div class="grid-overlay" id="ov"></div>
+    <h3><span>1</span>Introduction</h3>
+    <p class="first">Sample text. This paragraph is placeholder copy written only to show the article body in use. It is set in Instrument Sans at 9.1 pt on a 13 pt baseline, justified with hyphenation, in two columns of equal width with an 18 pt gutter. The opening paragraph carries a three-line initial in Bodoni Moda, which keeps the first lines on the same grid as the rest of the column.</p>
+    <p>A second paragraph starts with a first-line indent instead of a space above, so every line in both columns falls on the same baseline. Turn on the baseline grid in the toolbar to check it. Headings take exactly one line and one line of space above, which keeps the rhythm intact even when a heading lands at the top of a column.</p>
+    <p>The running head carries the journal name in the italic, then volume, number and year, then the article type and page range. All of these are fields in the template rather than typed text, so a production editor fills them once per issue. The DOI, history dates, licence and ISSN sit in a ruled strip under the authors where indexing services and readers expect to find them.</p>
+    <h4>A second-level heading in the italic</h4>
+    <p>Sample text. Second-level headings use the display serif in italic at the body line height, so they read as part of the column rather than interrupting it. Third-level headings, when needed, can be run in at the start of a paragraph in the semibold sans.</p>
+    <p>The citation block sits beside the abstract with a thin gold rule, so a reader who prints only the first page still leaves with everything needed to cite the article. In the final template this block is generated from the same fields as the running head and the DOI strip, so the three never disagree.</p>
+    <h3><span>2</span>Sample section</h3>
+    <p>Sample text. Body copy continues here to fill the first page. Figures and tables, when they appear on later pages, span one column or both and take their captions in the sans at 7.5 pt with the label in semibold. Notes are numbered in the text and set at the foot of the column in the same size as the captions.</p>
+    <p>The page is built to print on US Letter with no scaling, at the margins shown in the style sheet. The same structure exports from Google Docs or Word for authors, and from InDesign or Affinity for the typeset version; only the typefaces and the grid need to match.</p>
+    <p>Sample text. A further paragraph appears here so the second column runs to the foot of the page. Long words break by the browser's hyphenation dictionary in this draft; the final typeset galley would set hyphenation limits by hand, typically no more than two consecutive hyphens and none in the last line of a column.</p>
+    <p>This closing sample paragraph exists to show how a column ends at the bottom margin. When the article continues, the text flows to page two, which repeats the running head without the article front matter. All of the copy on this page is placeholder text and makes no claim about any real research.</p>
+    <p>Sample text. Additional placeholder copy follows so the column always reaches the foot of the page, whatever the length of the title or abstract above it. Anything that does not fit here simply continues on the next page of the article.</p>
+    <p>Sample text. More placeholder copy for the overflow test. It is hidden when the page is full.</p>
+  </div>
+
+  <div class="fn">
+    <div>Correspondence: <span class="slot">[name, email]</span>. Conflicts of interest: <span class="slot">[statement]</span>. Funding: <span class="slot">[statement]</span>.</div>
+    <div>© <span class="slot">[Year]</span> The author(s). Published in <i style="font-family:'Bodoni Moda'">The Dignitarian</i>, the journal of The Legibility Project, LLC, under <span class="slot">[licence, to confirm]</span>.</div>
+  </div>
+  <footer class="foot"><span><i>The Dignitarian</i> &nbsp;<span class="slot">[vol]</span>(<span class="slot">[no.]</span>)</span><span><span class="slot">[journal URL]</span> &nbsp;·&nbsp; <span class="slot">[first page]</span></span></footer>
+  <div class="draft">Rough draft by Tosco for The Legibility Project. Not affiliated.</div>
+</article>
+
+<script>
+(function(){
+  if (/[?&]embed/.test(location.search)) document.body.classList.add('embed');
+  const btn=document.getElementById('g'), body=document.getElementById('body');
+  // measure the first baseline of the body text so the overlay lines sit exactly on it
+  function measure(){
+    const p=body.querySelector('p:not(.first)')||body.querySelector('p');
+    const probe=document.createElement('span');
+    probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+    p.insertBefore(probe,p.firstChild);
+    const off=probe.getBoundingClientRect().top-body.getBoundingClientRect().top;
+    probe.remove();
+    const lhPx=parseFloat(getComputedStyle(body).lineHeight);
+    const bl=((off%lhPx)+lhPx)%lhPx;
+    body.style.setProperty('--bl',bl+'px');
+  }
+  function set(on){document.body.classList.toggle('grid',on);btn.setAttribute('aria-pressed',on);}
+  btn.addEventListener('click',()=>set(!document.body.classList.contains('grid')));
+  window.addEventListener('message',e=>{ if(e.data&&typeof e.data.grid==='boolean') set(e.data.grid); });
+  document.fonts.ready.then(measure);
+  window.addEventListener('load',measure);
+})();
+</script>
+</body>
+</html>

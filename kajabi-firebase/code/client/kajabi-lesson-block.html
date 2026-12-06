@@ -1,0 +1,18 @@
+<!--
+  Paste into a Kajabi Custom Code block (or the lesson's source code view).
+  It passes NO identity on purpose: the course page only opens the app.
+  The app proves who the customer is (Firebase email link) and Kajabi proves what they bought.
+  Replace https://app.[your-domain].com with your Firebase Hosting custom domain.
+-->
+<div class="kfb-card">
+  <p class="kfb-title">Your reports live in the companion app</p>
+  <p class="kfb-text">Use the same email you bought this course with. We will email you a one-time sign-in link, no new password.</p>
+  <a class="kfb-btn" href="https://app.[your-domain].com/" target="_blank" rel="noopener">Open my reports</a>
+</div>
+<style>
+  .kfb-card{border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:20px 22px;max-width:560px;font-family:inherit}
+  .kfb-title{font-weight:700;margin:0 0 6px}
+  .kfb-text{margin:0 0 14px;opacity:.8}
+  .kfb-btn{display:inline-block;padding:12px 18px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:600}
+  .kfb-btn:hover{opacity:.9}
+</style>

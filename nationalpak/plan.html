@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NATPAK website and catalogue: audit, CMS and timeline (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.phead{padding:60px 0 20px}
+.phead h1{font-size:clamp(42px,5vw,78px);max-width:15ch}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.block{padding:80px 0}
+.block.alt{background:var(--paper2)}
+/* audit */
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.au{background:#fff;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .3s}
+.au:nth-child(3n+1){transform:rotate(-.8deg)}.au:nth-child(3n+2){transform:rotate(.5deg)}.au:nth-child(3n){transform:rotate(-.3deg)}
+.au:hover{transform:rotate(0) translateY(-6px);box-shadow:0 30px 60px -36px rgba(0,0,0,.45)}
+.au .shot{aspect-ratio:16/10;overflow:hidden;position:relative;cursor:zoom-in;background:#eee}
+.au .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .8s var(--ease)}
+.au:hover .shot img{transform:scale(1.04)}
+.au .num{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 13px "JetBrains Mono"}
+.au .sev{position:absolute;right:12px;top:12px;font:700 11px "JetBrains Mono";text-transform:uppercase;padding:5px 8px;border-radius:6px;background:#fde8eb;color:var(--red)}
+.au .sev.m{background:var(--cream);color:#8a6d00}
+.au .t{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.au h3{font:700 21px/1.15 "Josefin Sans"}
+.au .sw{display:flex;gap:4px;margin-top:14px;background:var(--paper);border-radius:10px;padding:3px;align-self:flex-start}
+.au .sw button{padding:6px 12px;border-radius:8px;font-weight:700;font-size:13px;color:var(--mute)}
+.au .sw button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px -2px rgba(0,0,0,.2)}
+.au .sw button.on.fx{background:var(--green);color:#fff}
+.au .pane{margin-top:12px;font-size:15px;color:var(--ink2);position:relative}
+.au .pane p+p{margin-top:8px}
+.au .pane[hidden]{display:none}
+.au .pane.fix{color:var(--ink)}
+.au .pane.fix b{color:var(--greenD)}
+.au code{font:600 12.5px "JetBrains Mono";background:var(--paper);padding:1px 5px;border-radius:5px}
+.extra{margin-top:28px;font-size:14.5px;color:var(--ink2);background:#fff;border-radius:14px;padding:16px 20px;box-shadow:inset 0 0 0 1px var(--line)}
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.82);z-index:150;display:grid;place-items:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .3s;cursor:zoom-out}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:min(1400px,100%);max-height:90vh;border-radius:12px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);transform:scale(.94);transition:transform .4s var(--ease)}
+.lb.on img{transform:none}
+/* Q&A */
+.qa{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-top:40px;align-items:start}
+.qa>div{min-width:0}
+.qa+.qa{margin-top:70px;padding-top:70px;border-top:1px solid var(--line)}
+.qa .q{font:700 13px "JetBrains Mono";color:var(--green)}
+.qa h3{font:700 clamp(26px,2.5vw,36px)/1.1 "Josefin Sans";margin-top:10px}
+.qa .a{font-size:17px;color:var(--ink2)}
+.qa .a p+p{margin-top:12px}
+.pick{background:var(--ink);color:#fff;border-radius:20px;padding:28px;position:relative;margin-top:22px}
+.pick b{font:700 24px/1.15 "Josefin Sans";display:block}
+.pick p{color:#cfccc3;margin-top:10px;font-size:15.5px}
+.pick .ink-pick{position:absolute;right:20px;top:-34px;width:150px;transform:rotate(-6deg)}
+table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.cmp th,.cmp td{padding:13px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font:700 16px "Josefin Sans";background:var(--paper)}
+.cmp thead th small{display:block;font:600 11px "JetBrains Mono";color:var(--mute);margin-top:3px}
+.cmp tbody th{font-weight:700;color:var(--mute);width:24%;font-size:14px}
+.cmp .win{background:var(--green2)}
+.cmp thead th.win{background:var(--green);color:#fff}.cmp thead th.win small{color:#d8efdd}
+.cmp td{transition:background .25s}
+.cmp tr:hover td{background:#faf9f5}.cmp tr:hover td.win{background:#d3e9d7}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.g{background:var(--green)}.y{background:#e0b400}.r{background:var(--red)}
+/* timeline */
+.tl{margin-top:40px;background:#fff;border-radius:20px;padding:26px;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto}
+.tl .grid{display:grid;grid-template-columns:200px repeat(6,1fr);min-width:760px}
+.tl .wk{font:700 12px "JetBrains Mono";color:var(--mute);padding:0 0 12px 6px;border-left:1px dashed var(--line)}
+.tl .ph{font-weight:900;font-size:14.5px;padding:10px 0;display:flex;align-items:center;cursor:pointer}
+.tl .lane{grid-column:2/-1;display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding:6px 0;position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px) calc(100%/6))}
+.tl .bar{height:30px;border-radius:8px;background:var(--ink);color:#fff;font:600 11.5px "JetBrains Mono";display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;transform-origin:left;cursor:pointer;transition:filter .2s,transform .2s}
+.tl .bar.g{background:var(--green)}.tl .bar.s{background:var(--sage);color:var(--ink)}.tl .bar.b{background:var(--sky);color:var(--ink)}.tl .bar.p{background:var(--blush);color:var(--ink)}
+.tl .bar:hover,.tl .bar.on{filter:brightness(1.08);transform:scaleY(1.12)}
+.tl.anim .bar{animation:grow .9s var(--ease) backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+.tlnote{margin-top:16px;min-height:52px;font-size:15.5px;color:var(--ink2);padding:14px 18px;background:var(--paper);border-radius:12px}
+.tlnote b{color:var(--ink)}
+.assume{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.assume div{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;color:var(--ink2)}
+.assume b{display:block;color:var(--ink);font:700 16px "Josefin Sans";margin-bottom:4px}
+/* guide mock */
+.guide{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;margin-top:40px;align-items:start}
+.gsteps{list-style:none}
+.gsteps li{padding:18px 18px 18px 64px;border-radius:16px;cursor:pointer;position:relative;transition:background .3s}
+.gsteps li+li{margin-top:6px}
+.gsteps li .n{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font:700 13px "JetBrains Mono";transition:background .3s,color .3s}
+.gsteps li b{font:700 20px "Josefin Sans";display:block}
+.gsteps li p{font-size:15px;color:var(--ink2);margin-top:4px}
+.gsteps li.on{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.gsteps li.on .n{background:var(--green);color:#fff;box-shadow:none}
+.gsteps .bar{height:3px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden;display:none}
+.gsteps li.on .bar{display:block}
+.gsteps .bar i{display:block;height:100%;background:var(--green);width:0}
+.admin{background:#fff;border-radius:16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45),inset 0 0 0 1px var(--line);overflow:hidden;position:relative;font-size:13.5px}
+.admin .chrome{height:34px;background:#ece9e1;display:flex;align-items:center;gap:6px;padding:0 12px}
+.admin .chrome i{width:10px;height:10px;border-radius:50%;background:#d6d2c7}
+.admin .chrome span{margin-left:12px;font:600 11.5px "JetBrains Mono";color:var(--mute);background:#fff;border-radius:6px;padding:3px 10px}
+.admin .body{display:grid;grid-template-columns:150px 1fr;min-height:430px}
+.admin .side{background:#1d2327;color:#c3c4c7;padding:14px 0}
+.admin .side div{padding:9px 16px;font-weight:700}
+.admin .side div.on{background:var(--green);color:#fff}
+.admin .side small{display:block;padding:14px 16px 4px;font:600 10px "JetBrains Mono";color:#8c8f94;text-transform:uppercase}
+.admin .main{padding:20px 22px;position:relative}
+.scr{position:absolute;inset:20px 22px;opacity:0;pointer-events:none;transition:opacity .45s,transform .45s var(--ease);transform:translateY(10px)}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+.scr h5{font:700 20px "Josefin Sans";display:flex;align-items:center;gap:10px}
+.scr h5 .btnx{font:700 12px Lato;background:var(--paper);border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+.ms{display:flex;gap:8px;margin-top:12px}
+.ms .in{flex:1;border:1px solid #8c8f94;border-radius:6px;padding:7px 10px;font:600 13px "JetBrains Mono"}
+.ms .bt{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-weight:700}
+.plist{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.plist div{display:grid;grid-template-columns:44px 1fr 110px;gap:10px;align-items:center;padding:7px 10px;border-top:1px solid var(--line)}
+.plist div:first-child{border-top:0;background:var(--paper);font-weight:700;color:var(--mute);font-size:12px}
+.plist img{width:36px;height:36px;object-fit:contain}
+.plist .hl{background:#fffbe6;box-shadow:inset 3px 0 0 var(--green)}
+.plist .c{font:600 12.5px "JetBrains Mono"}
+.ed{display:grid;grid-template-columns:150px 1fr;gap:16px;margin-top:12px}
+.drop span{display:none}
+.drop{border:2px dashed #b9b6ad;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mute);position:relative;overflow:hidden;background:#fff}
+.drop img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;transition:opacity .5s,transform .5s var(--ease)}
+.drop.new{border-color:var(--green);background:var(--green2)}
+.fld{margin-bottom:8px}
+.fld label{display:block;font-weight:700;font-size:12px;color:var(--ink2);margin-bottom:3px}
+.fld .v{border:1px solid #8c8f94;border-radius:6px;padding:6px 9px;font-weight:700;background:#fff;display:flex;justify-content:space-between}
+.fld .v.auto{background:var(--paper);border-color:var(--line);color:var(--mute);font-weight:600}
+.fld .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fld .v.focus{border-color:var(--green);box-shadow:0 0 0 2px var(--green2)}
+.pub{display:flex;gap:10px;align-items:center;margin-top:10px}
+.pub .up{background:#2271b1;color:#fff;font-weight:700;padding:8px 16px;border-radius:6px}
+.pub .pv{border:1px solid #2271b1;color:#2271b1;font-weight:700;padding:7px 14px;border-radius:6px}
+.notice{background:#edfaef;border-left:4px solid var(--green);padding:10px 12px;margin-top:12px;font-weight:700}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.live .lc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper)}
+.live .lc small{font:700 10.5px "JetBrains Mono";text-transform:uppercase;color:var(--mute)}
+.live .lc img{width:100%;aspect-ratio:1.4;object-fit:contain;background:#fff;border-radius:8px;margin-top:8px}
+.live .lc b{display:block;margin-top:8px;font:600 12px "JetBrains Mono"}
+.ann{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--red);font-size:0;box-shadow:0 0 0 4px rgba(209,73,91,.22),0 8px 16px -6px rgba(0,0,0,.4);opacity:0;transform:scale(.4);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);z-index:3}
+.ann::before{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 12px "JetBrains Mono"}
+.legend{list-style:none;margin:18px 0 0 18px;display:grid;gap:10px;min-height:120px}
+.legend li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink2);opacity:0;transform:translateY(6px);animation:lg .45s var(--ease) forwards}
+.legend li b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 12px "JetBrains Mono"}
+@keyframes lg{to{opacity:1;transform:none}}
+.scr.on .ann{opacity:1;transform:none}
+.scr.on .ann.a2{transition-delay:.5s}.scr.on .ann.a3{transition-delay:1s}
+.cursor{position:absolute;width:22px;height:22px;z-index:5;pointer-events:none;transition:left .9s var(--ease),top .9s var(--ease);left:60%;top:60%}
+.cursor svg{width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.cursor.click::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--green);animation:ping .5s ease-out}
+@keyframes ping{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.sign{display:flex;align-items:end;gap:20px;margin-top:60px;flex-wrap:wrap}
+.sign .ink{width:190px}
+.sign p{color:var(--mute);font-size:14.5px;max-width:52ch}
+@media (max-width:1000px){.agrid{grid-template-columns:1fr 1fr}.qa,.guide{grid-template-columns:1fr;gap:24px}.assume{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .agrid{grid-template-columns:1fr}.au{transform:none!important}
+  .admin .body{grid-template-columns:1fr}.admin .side{display:none}.admin .body{min-height:560px}
+  .ed{grid-template-columns:110px 1fr}
+  .cmp{font-size:13px}.cmp th,.cmp td{padding:10px 8px}
+  .pick .ink-pick{width:120px;top:-30px}
+  .tl{padding:16px}.tl .grid{grid-template-columns:112px repeat(6,76px);min-width:0}.tl .ph{font-size:12.5px;line-height:1.2;padding-right:8px}.tl .bar{font-size:0}
+}
+</style>
+</head>
+<body>
+<div class="ribbon"><b>Concept draft</b> by Tosco for NATPAK (Nationalpak Limited). Not the live site, not affiliated. <a href="https://www.natpak.com/" target="_blank" rel="noopener">See the current site</a></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="NATPAK home"><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/2021/10/natpak_logo.png?fit=294%2C75&ssl=1" alt="NATPAK" width="118" height="30"></a>
+  <nav class="main" aria-label="Main"><a href="index.html#products">Products</a><a href="catalog.html">Catalogue</a><a href="index.html#industries">Industries</a><a href="index.html#sustainability">Sustainability</a><a href="index.html#about">About</a><a href="plan.html" class=on>Audit &amp; plan</a></nav>
+  <a class="btn green mag cta-top" href="index.html#quote">Request a quote</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
+</div></header>
+<main>
+<section class="phead">
+ <div class="wrap">
+  <span class="eyebrow rv">For the NATPAK team &middot; concept notes</span>
+  <h1 class="disp rv d1">Audit, CMS pick and timeline.</h1>
+  <p class="lede rv d2">Six concrete problems on natpak.com today with the fix for each, my answers to your three questions, and how your team would update a product after launch. Screenshots taken on 6 December 2026.</p>
+  <div class="toc rv d3"><a class="chip" href="#audit">1 &middot; Audit</a><a class="chip" href="#cms">2 &middot; CMS</a><a class="chip" href="#timeline">3 &middot; Timeline</a><a class="chip" href="#guide">4 &middot; Update guide</a><a class="chip" href="index.html">Homepage concept</a><a class="chip" href="catalog.html">Catalogue concept</a></div>
+ </div>
+</section>
+
+<section class="block" id="audit">
+ <div class="wrap">
+  <span class="eyebrow rv">Audit</span>
+  <h2 class="disp sec rv d1">Six issues worth fixing first.</h2>
+  <p class="lede rv d2">Click a screenshot to enlarge it. Switch each card between the issue and the fix.</p>
+  <div class="agrid" id="agrid"></div>
+  <p class="extra rv"><b>Quick extra:</b> the cookie banner says &ldquo;We&rsquo;ll assume you&rsquo;re ok with this&rdquo; and its Read More link points to a bare IP address over http (<code>203.184.207.242/wordpress</code>). Point it to a privacy page on natpak.com and use opt-in wording.</p>
+ </div>
+</section>
+
+<section class="block alt" id="cms">
+ <div class="wrap">
+  <span class="eyebrow rv">Your three questions</span>
+  <h2 class="disp sec rv d1">Answers, in plain terms.</h2>
+
+  <div class="qa">
+   <div><div class="q rv">Q1</div><h3 class="rv d1">Portfolio examples of web redesigns and product catalogues</h3></div>
+   <div class="a rv d2"><p>My links are in the application. The most relevant example is this one: a homepage concept, a working catalogue with filters, a print-ready PDF layout from the same data, and this audit, all built on your real products in about an hour as a rough draft.</p></div>
+  </div>
+
+  <div class="qa">
+   <div>
+    <div class="q rv">Q2</div><h3 class="rv d1">Which CMS for a team that is not technical?</h3>
+    <div class="pick rv d2"><div class="ink ink-pick" data-ink="pick" data-end="3.308"><svg xmlns="http://www.w3.org/2000/svg" viewBox="8.81 29.01 160.4 68.4" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid meet">
+<defs>
+<mask id="tk-pick-m0" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 23.56 53.77 L 23.22 54.87 L 22.87 55.96 L 22.31 57.35 L 21.75 58.74 L 21.19 60.13 L 20.92 61.1 L 20.65 62.06 L 20.46 63.08 L 20.27 64.09 L 20.28 65.53 L 20.28 66.97 L 19.67 68.21 L 19.67 68.21 L 19.67 68.21 L 20.31 66.98 L 21.57 66.06 L 22.83 65.13 L 24.02 64.02 L 25.22 62.91 L 26.42 61.8 L 27.73 60.73 L 29.04 59.65 L 30.28 58.95 L 31.51 58.24 L 32.61 57.92 L 33.46 58.07 L 34.09 58.64 L 34.31 59.25 L 34.12 60.56 L 33.5 62.3 L 32.88 64.04 L 32.67 65.47 L 32.46 66.91 L 31.91 67.78 L 31.37 68.65 L 31.03 69.17 L 31.67 69.82 L 32.54 70.2 L 31.67 69.82 L 31.03 69.17 L 31.37 68.65 L 31.93 67.79 L 32.49 66.93 L 33.77 66.2 L 35.05 65.46 L 36.08 64.56 L 37.11 63.65 L 38.14 62.74 L 39.25 61.9 L 40.37 61.06 L 41.87 60.28 L 42.86 60.06 L 43.2 60.09 L 44.04 60.81 L 44.43 62.07 L 44.48 63.69 L 44.52 65.3 L 44.56 66.92 L 44.81 68.03 L 45.06 69.14 L 46.27 70.05 L 47.56 70.27 L 48.57 70.18" fill="none" stroke="#fff" stroke-width="9.72" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="88.28 88.28" stroke-dashoffset="88.78"><animate attributeName="stroke-dashoffset" values="88.78;88.28;88.28;88.28;88.27;88.21;87.67;83.43;49.5;15.57;11.33;10.8;10.73;10.72;10.72;10.72;10.72" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.431s" begin="0s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m1" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 58.16 52.28 L 57.64 53.5 L 57.11 54.73 L 56.58 55.96 L 56.19 57.21 L 55.79 58.46 L 55.06 60.27 L 54.64 61.83 L 54.21 63.39 L 53.82 65.19 L 53.76 66.17 L 53.98 67.16 L 54.45 68.1 L 55.37 68.81 L 56.15 68.81 L 57.4 68.48 L 57.77 68.24 L 59.44 67.52 L 60.63 66.65 L 61.82 65.79 L 63.03 64.82 L 63.15 64.31 L 63.31 63.67 L 63.51 62.99 L 63.53 62.85 L 63.84 61.38" fill="none" stroke="#fff" stroke-width="8.76" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="39.99 39.99" stroke-dashoffset="40.49"><animate attributeName="stroke-dashoffset" values="40.49;39.99;39.99;39.99;39.98;39.96;39.75;38.1;24.87;11.64;9.99;9.78;9.76;9.76;9.76;9.76;9.76" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.168s" begin="0.531s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m2" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 67.35 52.33 L 67.4 53.33 L 67.26 54.45 L 66.79 55.83 L 66.32 57.21 L 66.03 58.18 L 65.75 59.16 L 65.36 61.01 L 64.98 62.87 L 64.73 64.44 L 64.47 66.01 L 64.19 67.35 L 63.91 68.69 L 63.63 70.03 L 63.17 71.51 L 62.72 72.99 L 62.27 74.47 L 61.89 75.47 L 61.51 76.46 L 60.78 77.81 L 60.04 79.16 L 59.31 80.51 L 58.46 81.63 L 57.62 82.75 L 56.84 83.53 L 56.06 84.3 L 55.06 84.98 L 54.07 85.67 L 52.52 86.34 L 51.57 86.62 L 50.52 86.98 L 49.3 87.12 L 47.41 86.51" fill="none" stroke="#fff" stroke-width="8.59" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="53.54 53.54" stroke-dashoffset="54.04"><animate attributeName="stroke-dashoffset" values="53.54;53.54;53.54;53.54;53.54;53.5;53.2;50.79;31.56;12.34;9.93;9.63;9.59;9.59;9.59;9.59;9.59" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.244s" begin="0.849s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m3" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 92.47 57.55 L 92 58.37 L 91.45 59.65 L 90.9 60.93 L 90.36 62.21 L 89.75 64.07 L 89.15 65.93 L 88.54 67.79 L 87.93 69.64 L 87.33 71.5 L 86.72 73.36 L 86.12 75.22 L 85.66 76.83 L 85.2 78.45 L 84.74 80.07 L 84.28 81.68 L 83.82 83.3 L 83.45 84.66 L 83.4 85.12" fill="none" stroke="#fff" stroke-width="8.69" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="38.76 38.76" stroke-dashoffset="39.26"><animate attributeName="stroke-dashoffset" values="39.26;38.76;38.76;38.76;38.76;38.74;38.54;36.95;24.23;11.51;9.92;9.72;9.69;9.69;9.69;9.69;9.69" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.162s" begin="1.243s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m4" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 92.47 57.55 L 92.95 56.73 L 93.22 55.53 L 93.49 54.33 L 93.98 52.98 L 94.46 51.63 L 94.94 50.29 L 94.63 52.04 L 94.31 53.8 L 93.99 55.55 L 94.9 55.64 L 96.58 55.2 L 98.27 54.76 L 100.06 54.66 L 102.03 54.85 L 102.75 55.12 L 103.5 55.85 L 104.05 56.5 L 104.38 57.12 L 104.45 57.96 L 104.05 59.5 L 103.27 60.76 L 102.48 62.01 L 101.43 63.1 L 100.01 64 L 98.77 64.82 L 97.22 65.49 L 95.68 66.17 L 94.08 66.54 L 92.48 66.92 L 91.61 66.83 L 90.4 66.51 L 89.53 66.23 L 88.92 67.81 L 88.3 69.39 L 87.69 70.97 L 87.08 72.55 L 86.47 74.13 L 86.94 72.69 L 87.41 71.24 L 87.88 69.8" fill="none" stroke="#fff" stroke-width="10.02" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="68.43 68.43" stroke-dashoffset="68.93"><animate attributeName="stroke-dashoffset" values="68.43;68.43;68.43;68.43;68.42;68.37;67.98;64.84;39.73;14.61;11.47;11.08;11.03;11.02;11.02;11.02;11.02" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.319s" begin="1.555s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m5" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 117.12 45.94 L 117.76 45.14 L 118.34 44.19" fill="none" stroke="#fff" stroke-width="8.72" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11.85 11.85" stroke-dashoffset="12.35"><animate attributeName="stroke-dashoffset" values="12.35;11.85;11.85;11.85;11.85;11.85;11.83;11.72;10.79;9.85;9.74;9.72;9.72;9.72;9.72;9.72;9.72" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.012s" begin="1.974s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m6" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 114.49 57.86 L 113.89 59.6 L 113.29 61.34 L 112.68 63.08 L 112.08 64.82 L 111.48 66.56 L 111.13 67.92 L 110.77 69.28 L 110.68 70.5" fill="none" stroke="#fff" stroke-width="8.46" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="22.7 22.7" stroke-dashoffset="23.2"><animate attributeName="stroke-dashoffset" values="22.7;22.7;22.7;22.7;22.7;22.69;22.6;21.88;16.08;10.29;9.56;9.47;9.46;9.46;9.46;9.46;9.46" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.074s" begin="2.136s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m7" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 134.52 58.42 L 134.7 58.04 L 135.04 57.14 L 135.4 55.8 L 135.33 54.3 L 135.03 53.68 L 134.63 53.09 L 134.24 52.59 L 133.52 52.22 L 132.56 51.98 L 131.83 52.07 L 130.85 52.53 L 129.88 53 L 128.73 54.1 L 127.58 55.2 L 126.5 56.72 L 125.41 58.24 L 124.8 59.49 L 124.18 60.73 L 123.61 62.37 L 123.03 64 L 122.73 65.55 L 122.42 67.09 L 122.49 69 L 122.87 70.21 L 123.61 70.99 L 125 71.44 L 126.71 71.43 L 127.84 71.11 L 128.97 70.79 L 130.64 69.89 L 131.44 69.31 L 132.74 68.61 L 134.19 67.41 L 135.65 66.21 L 136.1 65.67" fill="none" stroke="#fff" stroke-width="8.58" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="55.52 55.52" stroke-dashoffset="56.02"><animate attributeName="stroke-dashoffset" values="56.02;55.52;55.52;55.52;55.51;55.47;55.16;52.65;32.55;12.45;9.94;9.63;9.59;9.58;9.58;9.58;9.58" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.255s" begin="2.31s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m8" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 154.14 40.38 L 154.14 40.38 L 153.52 41.5 L 152.89 42.61 L 152.26 44.4 L 151.63 46.19 L 151 47.65 L 150.36 49.12 L 149.72 50.58 L 149.08 52.04 L 148.65 53.12 L 148.22 54.2 L 147.63 55.99 L 147.03 57.77 L 146.52 58.94 L 146.01 60.1 L 145.41 61.77 L 144.82 63.44 L 144.22 65.11 L 143.97 66.11 L 143.72 67.11 L 143.36 68.47 L 143 69.83 L 142.7 70.85" fill="none" stroke="#fff" stroke-width="8.83" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="42.45 42.45" stroke-dashoffset="42.95"><animate attributeName="stroke-dashoffset" values="42.95;42.45;42.45;42.45;42.44;42.42;42.19;40.41;26.14;11.87;10.09;9.86;9.83;9.83;9.83;9.83;9.83" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.181s" begin="2.665s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m9" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 158.9 53.05 L 158.73 53.24 L 158.09 53.78 L 156.9 54.67 L 155.72 55.55 L 154.48 56.48 L 153.24 57.4 L 152 58.33 L 150.76 59.25 L 149.63 60.26 L 148.51 61.28 L 147.86 62.04" fill="none" stroke="#fff" stroke-width="8.63" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="23.89 23.89" stroke-dashoffset="24.39"><animate attributeName="stroke-dashoffset" values="23.89;23.89;23.89;23.89;23.89;23.88;23.78;23;16.76;10.52;9.74;9.64;9.63;9.63;9.63;9.63;9.63" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.079s" begin="2.996s" fill="freeze" /></path></mask>
+<mask id="tk-pick-m10" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><path d="M 149.16 60.18 L 149.17 62.13 L 149.11 62.81 L 149.09 63.51 L 150 64.77 L 150.92 66.04 L 151.83 67.31 L 152.74 68.57 L 153.58 69.54 L 154.42 70.5 L 155.96 71.64 L 156.5 71.89 L 156.85 72.01" fill="none" stroke="#fff" stroke-width="8.58" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24.59 24.59" stroke-dashoffset="25.09"><animate attributeName="stroke-dashoffset" values="25.09;24.59;24.59;24.58;24.58;24.57;24.47;23.65;17.08;10.51;9.69;9.59;9.58;9.58;9.58;9.58;9.58" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.083s" begin="3.225s" fill="freeze" /></path></mask>
+<mask id="tk-pick-clip" maskUnits="userSpaceOnUse" x="8.81" y="29.01" width="160.4" height="68.4"><g fill="#fff"><path d="M551,42Q546,44 536,52Q526,60 519,79.5Q512,99 512,134Q513,164 513.5,181Q514,198 506,198Q498,198 475.5,182.5Q453,167 424,141Q395,115 365,83Q355,72 345.5,62.5Q336,53 327,50.5Q318,48 306,57L295,66Q290,71 289,76.5Q288,82 290,89L313,155Q329,191 335,207.5Q341,224 341,228.5Q341,233 338,232Q330,231 314,222.5Q298,214 293,206Q289,206 281,197Q273,188 261,180Q254,168 233.5,149Q213,130 193,110Q180,99 167.5,83Q155,67 146.5,55Q138,43 135,43Q122,43 111.5,50Q101,57 96,73Q88,90 96,120.5Q104,151 114,200Q118,215 119,222Q120,229 122.5,236.5Q125,244 131.5,260Q138,276 152,308Q159,327 160.5,336.5Q162,346 162,350Q162,360 167.5,367Q173,374 181,377Q189,380 196,378Q207,376 215.5,367Q224,358 225,342Q226,330 223,320.5Q220,311 217,303L206,276Q201,265 193,244Q185,223 179,205.5Q173,188 173,185Q174,182 180,186.5Q186,191 195.5,199.5Q205,208 215,216Q236,236 262.5,254.5Q289,273 313,286Q337,299 350,303Q367,303 373.5,297Q380,291 396,275Q403,268 404,257Q405,246 403,236Q402,232 397,216.5Q392,201 387.5,187Q383,173 383,173Q383,173 394.5,183Q406,193 420,204.5Q434,216 441,222Q480,252 509,260Q538,268 556,239Q568,228 568.5,215Q569,202 569,170Q570,157 571,139Q572,121 573.5,106.5Q575,92 577,89Q580,85 588.5,82.5Q597,80 611,78Q626,76 629,65Q632,54 616,44Q601,35 583,36Q565,37 551,42Z" transform="translate(12 73.8) scale(0.06 -0.06)" /><path d="M84,-241Q62,-245 54,-242Q46,-239 32,-232Q21,-224 15,-220Q9,-216 9,-212Q9,-209 11,-205.5Q13,-202 18.5,-199.5Q24,-197 34,-197Q41,-201 57.5,-201Q74,-201 78,-197Q78,-197 87.5,-191.5Q97,-186 113,-183Q144,-168 168,-145Q192,-122 214,-85Q223,-71 233,-52.5Q243,-34 247,-16Q255,4 265.5,38Q276,72 284,105.5Q292,139 293,156Q299,212 312.5,259.5Q326,307 336,366Q342,380 345,382.5Q348,385 358,385Q369,385 374.5,383.5Q380,382 387,371Q397,352 394.5,326.5Q392,301 379,282Q369,268 361.5,238.5Q354,209 347,165Q342,143 336.5,113.5Q331,84 325,48Q321,38 314,17.5Q307,-3 305,-15Q304,-19 299,-31Q294,-43 289,-54.5Q284,-66 282,-70Q243,-151 193,-194Q143,-237 84,-241ZM160,49Q149,49 137.5,61Q126,73 122,80Q118,90 112,99Q106,108 103.5,121Q101,134 105,153Q109,166 116.5,190.5Q124,215 133.5,244Q143,273 153.5,301.5Q164,330 173,352.5Q182,375 189,385Q195,393 202.5,395Q210,397 218,393.5Q226,390 232,380Q243,366 241,356Q239,346 223,317Q219,306 213,293.5Q207,281 207,277Q206,275 203.5,263.5Q201,252 198,242Q195,232 192,232Q188,228 183,209.5Q178,191 174,168.5Q170,146 169,129.5Q168,113 172,113Q203,113 236.5,137Q270,161 304,207L321,136Q307,129 295,121.5Q283,114 273,104Q270,100 259,93Q248,86 237.5,80.5Q227,75 224,75Q224,75 221.5,74.5Q219,74 219,70Q219,68 206,62.5Q193,57 179,53Q165,49 160,49Z" transform="translate(45.6 73.8) scale(0.06 -0.06)" /><path d="M56,-223Q49,-220 41,-213Q33,-206 28,-197.5Q23,-189 23,-183Q23,-177 28,-151.5Q33,-126 41.5,-89.5Q50,-53 60.5,-15.5Q71,22 82,51Q84,56 95.5,84.5Q107,113 118,154Q126,180 139,213Q152,246 166,279.5Q180,313 189,339Q198,365 204.5,381.5Q211,398 212,402Q214,408 218.5,412.5Q223,417 228,420.5Q233,424 236,425Q254,430 267,410Q272,401 269,389Q266,377 258,359L251,339L287,347Q296,347 309.5,346.5Q323,346 336,346Q349,346 355,344Q379,343 388.5,335Q398,327 405,314Q410,309 417,300.5Q424,292 425,284Q429,267 425.5,247.5Q422,228 413.5,209Q405,190 391.5,174.5Q378,159 363,149Q353,145 345,140.5Q337,136 337,136Q336,131 315,120.5Q294,110 267,101Q240,92 220,89Q213,88 200,87Q187,86 180,90Q169,92 165,92Q161,92 161,88Q160,86 147,46Q134,6 120,-47Q101,-105 89,-139.5Q77,-174 70.5,-191Q64,-208 61,-214.5Q58,-221 56,-223ZM181,146Q184,140 200.5,142.5Q217,145 240.5,154.5Q264,164 287,176.5Q310,189 325,202Q347,227 361,248.5Q375,270 365,277Q354,293 324,292Q294,291 250,267Q233,261 224.5,251.5Q216,242 210,228Q204,214 195,194Q186,172 183,161Q180,150 181,146Z" transform="translate(80.58 73.8) scale(0.06 -0.06)" /><path d="M111,32Q103,40 99.5,52Q96,64 97,76Q98,88 102,96Q102,104 104.5,108.5Q107,113 106,117Q105,121 108,131Q111,141 114,150Q121,166 129,188.5Q137,211 144,233Q151,255 156,271Q161,287 162,291Q162,303 178,304Q190,308 196,304.5Q202,301 212,285Q220,277 218,261Q216,245 205,221Q201,213 195.5,198Q190,183 188,171Q184,163 178.5,148.5Q173,134 169,121Q167,116 165,106.5Q163,97 160,86.5Q157,76 152,68Q143,27 135.5,20Q128,13 111,32ZM208,438Q203,443 199,452.5Q195,462 194,470.5Q193,479 196,479Q204,480 215,496Q226,512 224,524Q224,528 227,531.5Q230,535 234,536Q246,544 257.5,538.5Q269,533 279,517Q288,498 284,485.5Q280,473 262,451Q247,431 234.5,429Q222,427 208,438Z" transform="translate(103.26 73.8) scale(0.06 -0.06)" /><path d="M209,11Q180,6 156,14.5Q132,23 117.5,43.5Q103,64 103,96Q100,126 110,165.5Q120,205 139.5,245Q159,285 182,314Q202,338 222,358Q242,378 258,385Q272,391 284.5,392.5Q297,394 305,394Q321,390 339.5,379.5Q358,369 358,357Q358,357 360.5,354.5Q363,352 363,352Q369,352 373.5,339Q378,326 379,309.5Q380,293 374,282Q370,263 360,249Q350,235 342,235Q338,235 334.5,234.5Q331,234 331,229Q331,224 325.5,225Q320,226 314,231.5Q308,237 305,245Q305,250 309,262Q313,274 317,293Q323,321 316,329.5Q309,338 289,330Q264,316 241.5,291Q219,266 200,226.5Q181,187 166,128Q160,105 161.5,88Q163,71 166,70Q180,66 204,68.5Q228,71 239,77Q255,85 275,98.5Q295,112 310,123Q315,126 322,133Q329,140 337,144Q345,156 351,158Q357,160 369,160Q377,158 384,154Q391,150 393.5,146Q396,142 390,139Q386,139 385.5,136.5Q385,134 385,134Q387,130 376.5,117.5Q366,105 350,90Q334,75 319.5,64.5Q305,54 299,54Q289,54 289,48Q289,46 274.5,38Q260,30 241.5,22Q223,14 209,11Z" transform="translate(114.48 73.8) scale(0.06 -0.06)" /><path d="M107,22Q97,29 92,35Q87,41 88,52Q90,67 94,83.5Q98,100 104,116Q107,134 111.5,152Q116,170 127,186Q140,223 154,259.5Q168,296 178,336Q193,372 205.5,400Q218,428 236,472Q246,495 253.5,523.5Q261,552 277,574Q284,583 287.5,589.5Q291,596 295,602Q297,608 308.5,606Q320,604 325,597Q330,598 337,584Q344,570 342,562Q342,551 334,538Q330,534 326,526.5Q322,519 314,507Q310,494 306,481Q302,468 297,457Q292,446 286,435Q280,424 278,417Q269,394 258.5,372.5Q248,351 240,327Q232,304 223.5,278.5Q215,253 201,230Q194,220 190,203Q186,186 182,170Q175,152 169.5,137Q164,122 164,118Q157,96 153,74.5Q149,53 140,37Q139,22 131.5,17Q124,12 107,22ZM346,6Q330,8 322,12.5Q314,17 292,33Q280,45 259,70Q238,95 217,123.5Q196,152 182,172L223,227Q236,211 244,197Q252,183 257,178Q280,144 293.5,123Q307,102 318,89Q329,76 341.5,66Q354,56 373,45Q376,43 379,39Q382,35 381,27Q377,16 372.5,13.5Q368,11 346,6ZM179,183Q173,200 183.5,217.5Q194,235 207,242Q211,249 215.5,251.5Q220,254 221,258Q223,262 231.5,269Q240,276 247,282Q263,292 283.5,306.5Q304,321 323,336Q342,351 355.5,362Q369,373 372,376Q375,380 380.5,381.5Q386,383 395,379Q407,376 411,369.5Q415,363 415,345Q418,334 406.5,321.5Q395,309 372,294Q364,289 350.5,279Q337,269 327,260Q320,256 306.5,246.5Q293,237 283,228Q275,223 262,210.5Q249,198 236,192Q204,162 194,160Q184,158 179,183Z" transform="translate(135.78 73.8) scale(0.06 -0.06)" /></g></mask>
+</defs>
+<g mask="url(#tk-pick-clip)">
+<g mask="url(#tk-pick-m0)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="23.56" y1="53.77" x2="23.22" y2="54.87" stroke-width="4.6" />
+<line x1="23.22" y1="54.87" x2="22.87" y2="55.96" stroke-width="4.51" />
+<line x1="22.87" y1="55.96" x2="22.31" y2="57.35" stroke-width="4.49" />
+<line x1="22.31" y1="57.35" x2="21.75" y2="58.74" stroke-width="4.52" />
+<line x1="21.75" y1="58.74" x2="21.19" y2="60.13" stroke-width="4.56" />
+<line x1="21.19" y1="60.13" x2="20.92" y2="61.1" stroke-width="4.52" />
+<line x1="20.92" y1="61.1" x2="20.65" y2="62.06" stroke-width="4.42" />
+<line x1="20.65" y1="62.06" x2="20.46" y2="63.08" stroke-width="4.39" />
+<line x1="20.46" y1="63.08" x2="20.27" y2="64.09" stroke-width="4.43" />
+<line x1="20.27" y1="64.09" x2="20.28" y2="65.53" stroke-width="4.85" />
+<line x1="20.28" y1="65.53" x2="20.28" y2="66.97" stroke-width="5.64" />
+<line x1="20.28" y1="66.97" x2="19.67" y2="68.21" stroke-width="5.59" />
+<line x1="19.67" y1="68.21" x2="19.67" y2="68.21" stroke-width="5.14" />
+<line x1="19.67" y1="68.21" x2="19.67" y2="68.21" stroke-width="5.14" />
+<line x1="19.67" y1="68.21" x2="20.31" y2="66.98" stroke-width="5.59" />
+<line x1="20.31" y1="66.98" x2="21.57" y2="66.06" stroke-width="5.72" />
+<line x1="21.57" y1="66.06" x2="22.83" y2="65.13" stroke-width="5.11" />
+<line x1="22.83" y1="65.13" x2="24.02" y2="64.02" stroke-width="4.69" />
+<line x1="24.02" y1="64.02" x2="25.22" y2="62.91" stroke-width="4.47" />
+<line x1="25.22" y1="62.91" x2="26.42" y2="61.8" stroke-width="4.24" />
+<line x1="26.42" y1="61.8" x2="27.73" y2="60.73" stroke-width="4.09" />
+<line x1="27.73" y1="60.73" x2="29.04" y2="59.65" stroke-width="3.99" />
+<line x1="29.04" y1="59.65" x2="30.28" y2="58.95" stroke-width="4" />
+<line x1="30.28" y1="58.95" x2="31.51" y2="58.24" stroke-width="4.12" />
+<line x1="31.51" y1="58.24" x2="32.61" y2="57.92" stroke-width="4.3" />
+<line x1="32.61" y1="57.92" x2="33.46" y2="58.07" stroke-width="4.74" />
+<line x1="33.46" y1="58.07" x2="34.09" y2="58.64" stroke-width="5.05" />
+<line x1="34.09" y1="58.64" x2="34.31" y2="59.25" stroke-width="4.77" />
+<line x1="34.31" y1="59.25" x2="34.12" y2="60.56" stroke-width="4.28" />
+<line x1="34.12" y1="60.56" x2="33.5" y2="62.3" stroke-width="4.07" />
+<line x1="33.5" y1="62.3" x2="32.88" y2="64.04" stroke-width="4.09" />
+<line x1="32.88" y1="64.04" x2="32.67" y2="65.47" stroke-width="4.47" />
+<line x1="32.67" y1="65.47" x2="32.46" y2="66.91" stroke-width="5.22" />
+<line x1="32.46" y1="66.91" x2="31.91" y2="67.78" stroke-width="5.33" />
+<line x1="31.91" y1="67.78" x2="31.37" y2="68.65" stroke-width="4.82" />
+<line x1="31.37" y1="68.65" x2="31.03" y2="69.17" stroke-width="3.92" />
+<line x1="31.03" y1="69.17" x2="31.67" y2="69.82" stroke-width="2.34" />
+<line x1="31.67" y1="69.82" x2="32.54" y2="70.2" stroke-width="0.73" />
+<line x1="32.54" y1="70.2" x2="31.67" y2="69.82" stroke-width="0.73" />
+<line x1="31.67" y1="69.82" x2="31.03" y2="69.17" stroke-width="2.34" />
+<line x1="31.03" y1="69.17" x2="31.37" y2="68.65" stroke-width="3.92" />
+<line x1="31.37" y1="68.65" x2="31.93" y2="67.79" stroke-width="4.82" />
+<line x1="31.93" y1="67.79" x2="32.49" y2="66.93" stroke-width="5.33" />
+<line x1="32.49" y1="66.93" x2="33.77" y2="66.2" stroke-width="5.11" />
+<line x1="33.77" y1="66.2" x2="35.05" y2="65.46" stroke-width="4.15" />
+<line x1="35.05" y1="65.46" x2="36.08" y2="64.56" stroke-width="3.67" />
+<line x1="36.08" y1="64.56" x2="37.11" y2="63.65" stroke-width="3.67" />
+<line x1="37.11" y1="63.65" x2="38.14" y2="62.74" stroke-width="3.66" />
+<line x1="38.14" y1="62.74" x2="39.25" y2="61.9" stroke-width="3.7" />
+<line x1="39.25" y1="61.9" x2="40.37" y2="61.06" stroke-width="3.77" />
+<line x1="40.37" y1="61.06" x2="41.87" y2="60.28" stroke-width="3.92" />
+<line x1="41.87" y1="60.28" x2="42.86" y2="60.06" stroke-width="4.24" />
+<line x1="42.86" y1="60.06" x2="43.2" y2="60.09" stroke-width="4.6" />
+<line x1="43.2" y1="60.09" x2="44.04" y2="60.81" stroke-width="4.64" />
+<line x1="44.04" y1="60.81" x2="44.43" y2="62.07" stroke-width="4.28" />
+<line x1="44.43" y1="62.07" x2="44.48" y2="63.69" stroke-width="4.09" />
+<line x1="44.48" y1="63.69" x2="44.52" y2="65.3" stroke-width="4.17" />
+<line x1="44.52" y1="65.3" x2="44.56" y2="66.92" stroke-width="4.26" />
+<line x1="44.56" y1="66.92" x2="44.81" y2="68.03" stroke-width="4.25" />
+<line x1="44.81" y1="68.03" x2="45.06" y2="69.14" stroke-width="4.13" />
+<line x1="45.06" y1="69.14" x2="46.27" y2="70.05" stroke-width="3.82" />
+<line x1="46.27" y1="70.05" x2="47.56" y2="70.27" stroke-width="3.37" />
+<line x1="47.56" y1="70.27" x2="48.57" y2="70.18" stroke-width="2.82" />
+</g>
+<ellipse cx="23.34" cy="52.93" rx="2.2" ry="1.86" transform="rotate(-105.08 23.34 52.93)" fill="#d1495b" />
+<ellipse cx="19.89" cy="69.71" rx="1.82" ry="1.16" transform="rotate(81.93 19.89 69.71)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.1574s" fill="freeze" /></ellipse>
+<ellipse cx="19.89" cy="69.71" rx="1.82" ry="1.16" transform="rotate(81.93 19.89 69.71)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.1574s" fill="freeze" /></ellipse>
+<ellipse cx="19.58" cy="69.03" rx="2.27" ry="2.06" transform="rotate(96.31 19.58 69.03)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.1574s" fill="freeze" /></ellipse>
+<ellipse cx="30.48" cy="69.03" rx="1.5" ry="1.31" transform="rotate(-165.58 30.48 69.03)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.2274s" fill="freeze" /></ellipse>
+<ellipse cx="30.48" cy="69.03" rx="1.5" ry="1.31" transform="rotate(-165.58 30.48 69.03)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.2355s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m1)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="58.16" y1="52.28" x2="57.64" y2="53.5" stroke-width="4.38" />
+<line x1="57.64" y1="53.5" x2="57.11" y2="54.73" stroke-width="4.3" />
+<line x1="57.11" y1="54.73" x2="56.58" y2="55.96" stroke-width="4.22" />
+<line x1="56.58" y1="55.96" x2="56.19" y2="57.21" stroke-width="4.23" />
+<line x1="56.19" y1="57.21" x2="55.79" y2="58.46" stroke-width="4.34" />
+<line x1="55.79" y1="58.46" x2="55.06" y2="60.27" stroke-width="4.27" />
+<line x1="55.06" y1="60.27" x2="54.64" y2="61.83" stroke-width="4.21" />
+<line x1="54.64" y1="61.83" x2="54.21" y2="63.39" stroke-width="4.35" />
+<line x1="54.21" y1="63.39" x2="53.82" y2="65.19" stroke-width="4.6" />
+<line x1="53.82" y1="65.19" x2="53.76" y2="66.17" stroke-width="4.76" />
+<line x1="53.76" y1="66.17" x2="53.98" y2="67.16" stroke-width="4.49" />
+<line x1="53.98" y1="67.16" x2="54.45" y2="68.1" stroke-width="4.23" />
+<line x1="54.45" y1="68.1" x2="55.37" y2="68.81" stroke-width="4.37" />
+<line x1="55.37" y1="68.81" x2="56.15" y2="68.81" stroke-width="4.37" />
+<line x1="56.15" y1="68.81" x2="57.4" y2="68.48" stroke-width="4.09" />
+<line x1="57.4" y1="68.48" x2="57.77" y2="68.24" stroke-width="3.71" />
+<line x1="57.77" y1="68.24" x2="59.44" y2="67.52" stroke-width="3.49" />
+<line x1="59.44" y1="67.52" x2="60.63" y2="66.65" stroke-width="3.48" />
+<line x1="60.63" y1="66.65" x2="61.82" y2="65.79" stroke-width="3.45" />
+<line x1="61.82" y1="65.79" x2="63.03" y2="64.82" stroke-width="3.62" />
+<line x1="63.03" y1="64.82" x2="63.15" y2="64.31" stroke-width="3.33" />
+<line x1="63.15" y1="64.31" x2="63.31" y2="63.67" stroke-width="2.66" />
+<line x1="63.31" y1="63.67" x2="63.51" y2="62.99" stroke-width="2" />
+<line x1="63.51" y1="62.99" x2="63.53" y2="62.85" stroke-width="1.55" />
+<line x1="63.53" y1="62.85" x2="63.84" y2="61.38" stroke-width="0.79" />
+</g>
+<ellipse cx="58.16" cy="51.63" rx="1.88" ry="1.77" transform="rotate(-90.76 58.16 51.63)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.531s" fill="freeze" /></ellipse>
+<ellipse cx="63.93" cy="65.22" rx="1.18" ry="0.86" transform="rotate(24.12 63.93 65.22)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="0.6472s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m2)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="67.35" y1="52.33" x2="67.4" y2="53.33" stroke-width="4.19" />
+<line x1="67.4" y1="53.33" x2="67.26" y2="54.45" stroke-width="4.59" />
+<line x1="67.26" y1="54.45" x2="66.79" y2="55.83" stroke-width="4.49" />
+<line x1="66.79" y1="55.83" x2="66.32" y2="57.21" stroke-width="4.1" />
+<line x1="66.32" y1="57.21" x2="66.03" y2="58.18" stroke-width="3.88" />
+<line x1="66.03" y1="58.18" x2="65.75" y2="59.16" stroke-width="3.82" />
+<line x1="65.75" y1="59.16" x2="65.36" y2="61.01" stroke-width="3.8" />
+<line x1="65.36" y1="61.01" x2="64.98" y2="62.87" stroke-width="3.8" />
+<line x1="64.98" y1="62.87" x2="64.73" y2="64.44" stroke-width="3.75" />
+<line x1="64.73" y1="64.44" x2="64.47" y2="66.01" stroke-width="3.62" />
+<line x1="64.47" y1="66.01" x2="64.19" y2="67.35" stroke-width="3.6" />
+<line x1="64.19" y1="67.35" x2="63.91" y2="68.69" stroke-width="3.69" />
+<line x1="63.91" y1="68.69" x2="63.63" y2="70.03" stroke-width="3.77" />
+<line x1="63.63" y1="70.03" x2="63.17" y2="71.51" stroke-width="3.83" />
+<line x1="63.17" y1="71.51" x2="62.72" y2="72.99" stroke-width="3.86" />
+<line x1="62.72" y1="72.99" x2="62.27" y2="74.47" stroke-width="3.89" />
+<line x1="62.27" y1="74.47" x2="61.89" y2="75.47" stroke-width="3.85" />
+<line x1="61.89" y1="75.47" x2="61.51" y2="76.46" stroke-width="3.76" />
+<line x1="61.51" y1="76.46" x2="60.78" y2="77.81" stroke-width="3.73" />
+<line x1="60.78" y1="77.81" x2="60.04" y2="79.16" stroke-width="3.76" />
+<line x1="60.04" y1="79.16" x2="59.31" y2="80.51" stroke-width="3.8" />
+<line x1="59.31" y1="80.51" x2="58.46" y2="81.63" stroke-width="3.81" />
+<line x1="58.46" y1="81.63" x2="57.62" y2="82.75" stroke-width="3.8" />
+<line x1="57.62" y1="82.75" x2="56.84" y2="83.53" stroke-width="3.81" />
+<line x1="56.84" y1="83.53" x2="56.06" y2="84.3" stroke-width="3.82" />
+<line x1="56.06" y1="84.3" x2="55.06" y2="84.98" stroke-width="3.81" />
+<line x1="55.06" y1="84.98" x2="54.07" y2="85.67" stroke-width="3.79" />
+<line x1="54.07" y1="85.67" x2="52.52" y2="86.34" stroke-width="3.75" />
+<line x1="52.52" y1="86.34" x2="51.57" y2="86.62" stroke-width="3.66" />
+<line x1="51.57" y1="86.62" x2="50.52" y2="86.98" stroke-width="3.35" />
+<line x1="50.52" y1="86.98" x2="49.3" y2="87.12" stroke-width="3.06" />
+<line x1="49.3" y1="87.12" x2="47.41" y2="86.51" stroke-width="2.57" />
+</g>
+<ellipse cx="46.78" cy="86.52" rx="0.76" ry="0.63" transform="rotate(179.68 46.78 86.52)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="1.093s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m3)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="92.47" y1="57.55" x2="92" y2="58.37" stroke-width="4.59" />
+<line x1="92" y1="58.37" x2="91.45" y2="59.65" stroke-width="4.39" />
+<line x1="91.45" y1="59.65" x2="90.9" y2="60.93" stroke-width="4.33" />
+<line x1="90.9" y1="60.93" x2="90.36" y2="62.21" stroke-width="4.27" />
+<line x1="90.36" y1="62.21" x2="89.75" y2="64.07" stroke-width="4.28" />
+<line x1="89.75" y1="64.07" x2="89.15" y2="65.93" stroke-width="4.35" />
+<line x1="89.15" y1="65.93" x2="88.54" y2="67.79" stroke-width="4.42" />
+<line x1="88.54" y1="67.79" x2="87.93" y2="69.64" stroke-width="4.48" />
+<line x1="87.93" y1="69.64" x2="87.33" y2="71.5" stroke-width="4.55" />
+<line x1="87.33" y1="71.5" x2="86.72" y2="73.36" stroke-width="4.62" />
+<line x1="86.72" y1="73.36" x2="86.12" y2="75.22" stroke-width="4.69" />
+<line x1="86.12" y1="75.22" x2="85.66" y2="76.83" stroke-width="4.64" />
+<line x1="85.66" y1="76.83" x2="85.2" y2="78.45" stroke-width="4.46" />
+<line x1="85.2" y1="78.45" x2="84.74" y2="80.07" stroke-width="4.29" />
+<line x1="84.74" y1="80.07" x2="84.28" y2="81.68" stroke-width="4.11" />
+<line x1="84.28" y1="81.68" x2="83.82" y2="83.3" stroke-width="3.94" />
+<line x1="83.82" y1="83.3" x2="83.45" y2="84.66" stroke-width="3.7" />
+<line x1="83.45" y1="84.66" x2="83.4" y2="85.12" stroke-width="3.26" />
+</g>
+<ellipse cx="83.67" cy="86.15" rx="1.28" ry="0.67" transform="rotate(75.4 83.67 86.15)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="1.405s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m4)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="92.47" y1="57.55" x2="92.95" y2="56.73" stroke-width="4.91" />
+<line x1="92.95" y1="56.73" x2="93.22" y2="55.53" stroke-width="4.87" />
+<line x1="93.22" y1="55.53" x2="93.49" y2="54.33" stroke-width="4.44" />
+<line x1="93.49" y1="54.33" x2="93.98" y2="52.98" stroke-width="4.22" />
+<line x1="93.98" y1="52.98" x2="94.46" y2="51.63" stroke-width="4.21" />
+<line x1="94.46" y1="51.63" x2="94.94" y2="50.29" stroke-width="4.2" />
+<line x1="94.94" y1="50.29" x2="94.63" y2="52.04" stroke-width="4.56" />
+<line x1="94.63" y1="52.04" x2="94.31" y2="53.8" stroke-width="5.29" />
+<line x1="94.31" y1="53.8" x2="93.99" y2="55.55" stroke-width="6.02" />
+<line x1="93.99" y1="55.55" x2="94.9" y2="55.64" stroke-width="5.52" />
+<line x1="94.9" y1="55.64" x2="96.58" y2="55.2" stroke-width="4.55" />
+<line x1="96.58" y1="55.2" x2="98.27" y2="54.76" stroke-width="4.35" />
+<line x1="98.27" y1="54.76" x2="100.06" y2="54.66" stroke-width="4.08" />
+<line x1="100.06" y1="54.66" x2="102.03" y2="54.85" stroke-width="3.95" />
+<line x1="102.03" y1="54.85" x2="102.75" y2="55.12" stroke-width="4.12" />
+<line x1="102.75" y1="55.12" x2="103.5" y2="55.85" stroke-width="4.08" />
+<line x1="103.5" y1="55.85" x2="104.05" y2="56.5" stroke-width="3.95" />
+<line x1="104.05" y1="56.5" x2="104.38" y2="57.12" stroke-width="4.04" />
+<line x1="104.38" y1="57.12" x2="104.45" y2="57.96" stroke-width="4.14" />
+<line x1="104.45" y1="57.96" x2="104.05" y2="59.5" stroke-width="4.31" />
+<line x1="104.05" y1="59.5" x2="103.27" y2="60.76" stroke-width="4.58" />
+<line x1="103.27" y1="60.76" x2="102.48" y2="62.01" stroke-width="4.81" />
+<line x1="102.48" y1="62.01" x2="101.43" y2="63.1" stroke-width="4.81" />
+<line x1="101.43" y1="63.1" x2="100.01" y2="64" stroke-width="4.52" />
+<line x1="100.01" y1="64" x2="98.77" y2="64.82" stroke-width="4.43" />
+<line x1="98.77" y1="64.82" x2="97.22" y2="65.49" stroke-width="4.44" />
+<line x1="97.22" y1="65.49" x2="95.68" y2="66.17" stroke-width="4.31" />
+<line x1="95.68" y1="66.17" x2="94.08" y2="66.54" stroke-width="4.18" />
+<line x1="94.08" y1="66.54" x2="92.48" y2="66.92" stroke-width="4.03" />
+<line x1="92.48" y1="66.92" x2="91.61" y2="66.83" stroke-width="3.87" />
+<line x1="91.61" y1="66.83" x2="90.4" y2="66.51" stroke-width="3.83" />
+<line x1="90.4" y1="66.51" x2="89.53" y2="66.23" stroke-width="4.64" />
+<line x1="89.53" y1="66.23" x2="88.92" y2="67.81" stroke-width="5.32" />
+<line x1="88.92" y1="67.81" x2="88.3" y2="69.39" stroke-width="5.18" />
+<line x1="88.3" y1="69.39" x2="87.69" y2="70.97" stroke-width="5.04" />
+<line x1="87.69" y1="70.97" x2="87.08" y2="72.55" stroke-width="4.9" />
+<line x1="87.08" y1="72.55" x2="86.47" y2="74.13" stroke-width="4.76" />
+<line x1="86.47" y1="74.13" x2="86.94" y2="72.69" stroke-width="4.66" />
+<line x1="86.94" y1="72.69" x2="87.41" y2="71.24" stroke-width="4.6" />
+<line x1="87.41" y1="71.24" x2="87.88" y2="69.8" stroke-width="4.55" />
+</g>
+<g mask="url(#tk-pick-m5)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="117.12" y1="45.94" x2="117.76" y2="45.14" stroke-width="4.66" />
+<line x1="117.76" y1="45.14" x2="118.34" y2="44.19" stroke-width="4.72" />
+</g>
+<ellipse cx="116.02" cy="45.57" rx="1.4" ry="0.7" transform="rotate(-161.34 116.02 45.57)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="1.974s" fill="freeze" /></ellipse>
+<ellipse cx="118.23" cy="43.27" rx="2.31" ry="1.91" transform="rotate(-96.6 118.23 43.27)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="1.986s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m6)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="114.49" y1="57.86" x2="113.89" y2="59.6" stroke-width="4.46" />
+<line x1="113.89" y1="59.6" x2="113.29" y2="61.34" stroke-width="4.45" />
+<line x1="113.29" y1="61.34" x2="112.68" y2="63.08" stroke-width="4.43" />
+<line x1="112.68" y1="63.08" x2="112.08" y2="64.82" stroke-width="4.42" />
+<line x1="112.08" y1="64.82" x2="111.48" y2="66.56" stroke-width="4.4" />
+<line x1="111.48" y1="66.56" x2="111.13" y2="67.92" stroke-width="4.3" />
+<line x1="111.13" y1="67.92" x2="110.77" y2="69.28" stroke-width="4.1" />
+<line x1="110.77" y1="69.28" x2="110.68" y2="70.5" stroke-width="3.69" />
+</g>
+<ellipse cx="114.34" cy="57.12" rx="2.02" ry="1.79" transform="rotate(-101.47 114.34 57.12)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.136s" fill="freeze" /></ellipse>
+<ellipse cx="110.91" cy="71.61" rx="1.35" ry="1.01" transform="rotate(78.55 110.91 71.61)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.21s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m7)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="134.52" y1="58.42" x2="134.7" y2="58.04" stroke-width="3.46" />
+<line x1="134.7" y1="58.04" x2="135.04" y2="57.14" stroke-width="3.94" />
+<line x1="135.04" y1="57.14" x2="135.4" y2="55.8" stroke-width="4.21" />
+<line x1="135.4" y1="55.8" x2="135.33" y2="54.3" stroke-width="4.22" />
+<line x1="135.33" y1="54.3" x2="135.03" y2="53.68" stroke-width="3.9" />
+<line x1="135.03" y1="53.68" x2="134.63" y2="53.09" stroke-width="3.64" />
+<line x1="134.63" y1="53.09" x2="134.24" y2="52.59" stroke-width="3.76" />
+<line x1="134.24" y1="52.59" x2="133.52" y2="52.22" stroke-width="3.94" />
+<line x1="133.52" y1="52.22" x2="132.56" y2="51.98" stroke-width="4.14" />
+<line x1="132.56" y1="51.98" x2="131.83" y2="52.07" stroke-width="4.36" />
+<line x1="131.83" y1="52.07" x2="130.85" y2="52.53" stroke-width="4.43" />
+<line x1="130.85" y1="52.53" x2="129.88" y2="53" stroke-width="4.51" />
+<line x1="129.88" y1="53" x2="128.73" y2="54.1" stroke-width="4.49" />
+<line x1="128.73" y1="54.1" x2="127.58" y2="55.2" stroke-width="4.37" />
+<line x1="127.58" y1="55.2" x2="126.5" y2="56.72" stroke-width="4.35" />
+<line x1="126.5" y1="56.72" x2="125.41" y2="58.24" stroke-width="4.41" />
+<line x1="125.41" y1="58.24" x2="124.8" y2="59.49" stroke-width="4.46" />
+<line x1="124.8" y1="59.49" x2="124.18" y2="60.73" stroke-width="4.51" />
+<line x1="124.18" y1="60.73" x2="123.61" y2="62.37" stroke-width="4.55" />
+<line x1="123.61" y1="62.37" x2="123.03" y2="64" stroke-width="4.58" />
+<line x1="123.03" y1="64" x2="122.73" y2="65.55" stroke-width="4.52" />
+<line x1="122.73" y1="65.55" x2="122.42" y2="67.09" stroke-width="4.38" />
+<line x1="122.42" y1="67.09" x2="122.49" y2="69" stroke-width="4.22" />
+<line x1="122.49" y1="69" x2="122.87" y2="70.21" stroke-width="4.04" />
+<line x1="122.87" y1="70.21" x2="123.61" y2="70.99" stroke-width="3.92" />
+<line x1="123.61" y1="70.99" x2="125" y2="71.44" stroke-width="4.02" />
+<line x1="125" y1="71.44" x2="126.71" y2="71.43" stroke-width="4.15" />
+<line x1="126.71" y1="71.43" x2="127.84" y2="71.11" stroke-width="4.04" />
+<line x1="127.84" y1="71.11" x2="128.97" y2="70.79" stroke-width="3.8" />
+<line x1="128.97" y1="70.79" x2="130.64" y2="69.89" stroke-width="3.64" />
+<line x1="130.64" y1="69.89" x2="131.44" y2="69.31" stroke-width="3.51" />
+<line x1="131.44" y1="69.31" x2="132.74" y2="68.61" stroke-width="3.63" />
+<line x1="132.74" y1="68.61" x2="134.19" y2="67.41" stroke-width="3.72" />
+<line x1="134.19" y1="67.41" x2="135.65" y2="66.21" stroke-width="3.5" />
+<line x1="135.65" y1="66.21" x2="136.1" y2="65.67" stroke-width="3.4" />
+</g>
+<ellipse cx="133.96" cy="59.22" rx="1.17" ry="0.94" transform="rotate(125.13 133.96 59.22)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.31s" fill="freeze" /></ellipse>
+<ellipse cx="137.03" cy="65.25" rx="1.23" ry="0.77" transform="rotate(-24.12 137.03 65.25)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.565s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m8)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="154.14" y1="40.38" x2="154.14" y2="40.38" stroke-width="4.83" />
+<line x1="154.14" y1="40.38" x2="153.52" y2="41.5" stroke-width="4.75" />
+<line x1="153.52" y1="41.5" x2="152.89" y2="42.61" stroke-width="4.59" />
+<line x1="152.89" y1="42.61" x2="152.26" y2="44.4" stroke-width="4.49" />
+<line x1="152.26" y1="44.4" x2="151.63" y2="46.19" stroke-width="4.44" />
+<line x1="151.63" y1="46.19" x2="151" y2="47.65" stroke-width="4.39" />
+<line x1="151" y1="47.65" x2="150.36" y2="49.12" stroke-width="4.36" />
+<line x1="150.36" y1="49.12" x2="149.72" y2="50.58" stroke-width="4.33" />
+<line x1="149.72" y1="50.58" x2="149.08" y2="52.04" stroke-width="4.29" />
+<line x1="149.08" y1="52.04" x2="148.65" y2="53.12" stroke-width="4.31" />
+<line x1="148.65" y1="53.12" x2="148.22" y2="54.2" stroke-width="4.38" />
+<line x1="148.22" y1="54.2" x2="147.63" y2="55.99" stroke-width="4.36" />
+<line x1="147.63" y1="55.99" x2="147.03" y2="57.77" stroke-width="4.25" />
+<line x1="147.03" y1="57.77" x2="146.52" y2="58.94" stroke-width="4.09" />
+<line x1="146.52" y1="58.94" x2="146.01" y2="60.1" stroke-width="3.88" />
+<line x1="146.01" y1="60.1" x2="145.41" y2="61.77" stroke-width="3.86" />
+<line x1="145.41" y1="61.77" x2="144.82" y2="63.44" stroke-width="4.04" />
+<line x1="144.82" y1="63.44" x2="144.22" y2="65.11" stroke-width="4.21" />
+<line x1="144.22" y1="65.11" x2="143.97" y2="66.11" stroke-width="4.25" />
+<line x1="143.97" y1="66.11" x2="143.72" y2="67.11" stroke-width="4.16" />
+<line x1="143.72" y1="67.11" x2="143.36" y2="68.47" stroke-width="4.14" />
+<line x1="143.36" y1="68.47" x2="143" y2="69.83" stroke-width="4.2" />
+<line x1="143" y1="69.83" x2="142.7" y2="70.85" stroke-width="4.03" />
+</g>
+<ellipse cx="154.09" cy="39.4" rx="2.39" ry="1.45" transform="rotate(-93.16 154.09 39.4)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.665s" fill="freeze" /></ellipse>
+<ellipse cx="154.48" cy="39.75" rx="2.06" ry="1.93" transform="rotate(-61.99 154.48 39.75)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.665s" fill="freeze" /></ellipse>
+<ellipse cx="143.19" cy="71.81" rx="1.3" ry="1.15" transform="rotate(63.43 143.19 71.81)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.846s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m9)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="158.9" y1="53.05" x2="158.73" y2="53.24" stroke-width="4.44" />
+<line x1="158.73" y1="53.24" x2="158.09" y2="53.78" stroke-width="4.63" />
+<line x1="158.09" y1="53.78" x2="156.9" y2="54.67" stroke-width="4.61" />
+<line x1="156.9" y1="54.67" x2="155.72" y2="55.55" stroke-width="4.52" />
+<line x1="155.72" y1="55.55" x2="154.48" y2="56.48" stroke-width="4.49" />
+<line x1="154.48" y1="56.48" x2="153.24" y2="57.4" stroke-width="4.52" />
+<line x1="153.24" y1="57.4" x2="152" y2="58.33" stroke-width="4.55" />
+<line x1="152" y1="58.33" x2="150.76" y2="59.25" stroke-width="4.58" />
+<line x1="150.76" y1="59.25" x2="149.63" y2="60.26" stroke-width="4.47" />
+<line x1="149.63" y1="60.26" x2="148.51" y2="61.28" stroke-width="4.22" />
+<line x1="148.51" y1="61.28" x2="147.86" y2="62.04" stroke-width="3.8" />
+</g>
+<ellipse cx="159.14" cy="52.47" rx="1.83" ry="1.71" transform="rotate(-67.61 159.14 52.47)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="2.996s" fill="freeze" /></ellipse>
+<ellipse cx="147.51" cy="63.09" rx="1.33" ry="1.05" transform="rotate(108.92 147.51 63.09)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="3.075s" fill="freeze" /></ellipse>
+<g mask="url(#tk-pick-m10)" fill="none" stroke="#d1495b" stroke-linecap="round" stroke-linejoin="round">
+<line x1="149.16" y1="60.18" x2="149.17" y2="62.13" stroke-width="1.38" />
+<line x1="149.17" y1="62.13" x2="149.11" y2="62.81" stroke-width="2.97" />
+<line x1="149.11" y1="62.81" x2="149.09" y2="63.51" stroke-width="3.92" />
+<line x1="149.09" y1="63.51" x2="150" y2="64.77" stroke-width="4.58" />
+<line x1="150" y1="64.77" x2="150.92" y2="66.04" stroke-width="4.46" />
+<line x1="150.92" y1="66.04" x2="151.83" y2="67.31" stroke-width="4.35" />
+<line x1="151.83" y1="67.31" x2="152.74" y2="68.57" stroke-width="4.24" />
+<line x1="152.74" y1="68.57" x2="153.58" y2="69.54" stroke-width="4.17" />
+<line x1="153.58" y1="69.54" x2="154.42" y2="70.5" stroke-width="4.14" />
+<line x1="154.42" y1="70.5" x2="155.96" y2="71.64" stroke-width="4.02" />
+<line x1="155.96" y1="71.64" x2="156.5" y2="71.89" stroke-width="3.78" />
+<line x1="156.5" y1="71.89" x2="156.85" y2="72.01" stroke-width="3.4" />
+</g>
+<ellipse cx="147.92" cy="63.49" rx="1.4" ry="1.04" transform="rotate(-179.34 147.92 63.49)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="3.2567s" fill="freeze" /></ellipse>
+<ellipse cx="157.42" cy="72.03" rx="1.48" ry="1.27" transform="rotate(2.06 157.42 72.03)" fill="#d1495b" opacity="0"><set attributeName="opacity" to="1" begin="3.308s" fill="freeze" /></ellipse>
+</g>
+</svg></div><b>WordPress, rebuilt properly: a &ldquo;Product&rdquo; post type with ACF fields, locked templates and a trimmed admin.</b><p>Your site already runs on WordPress with WooCommerce, so about 2,000 products, photos and URLs move inside the same system. Staff get one form per product with labelled fields and nothing else to break.</p></div>
+   </div>
+   <div class="a rv d2">
+    <table class="cmp">
+     <thead><tr><th></th><th class="win">WordPress + CPT / ACF<small>recommended</small></th><th>Webflow CMS + Editor<small>strong runner-up</small></th><th>Shopify<small>only if you sell online</small></th></tr></thead>
+     <tbody>
+      <tr><th>Editing screen</th><td class="win"><span class="dot g"></span>One form per product; admin menu cut to Products, News, Pages, Media</td><td><span class="dot g"></span>Very clean; edit on the page itself</td><td><span class="dot y"></span>Clean, but built around price, stock and checkout</td></tr>
+      <tr><th>About 2,000 products</th><td class="win"><span class="dot g"></span>No item cap</td><td><span class="dot y"></span>CMS plans cap item counts; check the current limit for your plan</td><td><span class="dot g"></span>No practical cap</td></tr>
+      <tr><th>Moving today&rsquo;s data</th><td class="win"><span class="dot g"></span>Same database; scripted clean-up of specs in place, URLs kept or redirected</td><td><span class="dot y"></span>Export, clean, CSV import, re-upload images, redirect every URL</td><td><span class="dot y"></span>Same as Webflow, plus fields squeezed into metafields</td></tr>
+      <tr><th>PDF catalogue from same data</th><td class="win"><span class="dot g"></span>Print template reads the same fields (as in the catalogue concept)</td><td><span class="dot y"></span>Possible through a print page or export</td><td><span class="dot r"></span>Needs an app or custom work</td></tr>
+      <tr><th>Quote requests, not orders</th><td class="win"><span class="dot g"></span>Enquiry list and form, no cart</td><td><span class="dot g"></span>Forms built in</td><td><span class="dot r"></span>Checkout first; quotes need extra apps or a higher plan</td></tr>
+      <tr><th>Running cost</th><td class="win"><span class="dot g"></span>Hosting you already pay for, plus ACF Pro licence</td><td><span class="dot y"></span>Monthly site plan per site</td><td><span class="dot y"></span>Monthly plan plus apps</td></tr>
+      <tr><th>Main risk</th><td class="win">Needs updates and a decent host; I set up auto-updates and backups</td><td>Lock-in, and paying per CMS item tier</td><td>Paying for shop features you will not use</td></tr>
+     </tbody>
+    </table>
+    <p style="margin-top:14px;font-size:14px;color:var(--mute)">When Webflow wins instead: if you would rather start fresh with a smaller curated catalogue (a few hundred items) and want on-page editing above all. I would build either well; the data move is what tips it to WordPress.</p>
+   </div>
+  </div>
+
+  <div class="qa" id="timeline">
+   <div><div class="q rv">Q3</div><h3 class="rv d1">Estimated timeline for website and catalogue</h3>
+    <p class="a rv d2" style="margin-top:14px">About six weeks from agreed scope to launch, with the homepage design and audit in the first days. Click a bar for what happens in it.</p></div>
+   <div>
+    <div class="tl rv" id="tl">
+     <div class="grid" id="tlgrid"></div>
+    </div>
+    <div class="tlnote" id="tlnote"><b>Week 1:</b> scope document, audit and the homepage design first.</div>
+    <div class="assume">
+     <div><b>Assumes</b>Feedback within two working days at each review.</div>
+     <div><b>Depends on</b>The product source data: a spreadsheet export makes clean-up faster [to confirm].</div>
+     <div><b>Not in six weeks</b>New product photography, and translated versions if wanted.</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="block" id="guide">
+ <div class="wrap">
+  <span class="eyebrow rv">Handover guide preview</span>
+  <h2 class="disp sec rv d1">How your team updates a product.</h2>
+  <p class="lede rv d2">Three steps, no developer. This is a mock of the edit screen the build would give your staff; the real guide comes with a short screen recording.</p>
+  <div class="guide">
+   <div><ol class="gsteps rv d1" id="gsteps">
+    <li class="on"><span class="n">1</span><b>Find the product</b><p>Products &rarr; type the item code. Every product has one row with its photo.</p><div class="bar"><i></i></div></li>
+    <li><span class="n">2</span><b>Change the fields</b><p>Drop in a new photo, pick the material from a list, type the size in mm. Inches fill in by themselves.</p><div class="bar"><i></i></div></li>
+    <li><span class="n">3</span><b>Click Update</b><p>The product page, the catalogue grid and the next PDF catalogue all change together.</p><div class="bar"><i></i></div></li>
+   </ol>
+   <ul class="legend" id="legend" aria-live="polite"></ul></div>
+   <div class="admin rv d2" id="admin" aria-label="Mock of the product edit screen">
+    <div class="chrome"><i></i><i></i><i></i><span>natpak.com/wp-admin</span></div>
+    <div class="body">
+     <div class="side"><small>Content</small><div class="on">Products</div><div>News</div><div>Pages</div><div>Media</div><small>Help</small><div>Staff guide</div></div>
+     <div class="main" id="amain">
+      <div class="scr on" data-s="0">
+       <h5>Products <span class="btnx">Add new</span></h5>
+       <div class="ms"><div class="in" id="typed">AC-D9053</div><div class="bt">Search</div></div>
+       <div class="plist">
+        <div><span></span><span>Item code &middot; type</span><span>Updated</span></div>
+        <div class="hl" id="row1"><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/Eyewear/acd9053.jpg?w=120&ssl=1" alt=""><span><span class="c">AC-D9053</span><br>Tray, Display &amp; Incase</span><span>[date]</span></div>
+        <div><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/Eyewear/acd9067.jpg?w=120&ssl=1" alt=""><span><span class="c">AC-D9067</span><br>Tray, Display &amp; Incase</span><span>[date]</span></div>
+        <div><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/Eyewear/acd9088.jpg?w=120&ssl=1" alt=""><span><span class="c">AC-D9088</span><br>Tray, Display &amp; Incase</span><span>[date]</span></div>
+       </div>
+       <div class="ann a1" data-n="1" style="right:70px;top:40px">Search by item code, type or material</div>
+       <div class="ann a2" data-n="2" style="left:32%;top:112px">Click the row to open the product</div>
+      </div>
+      <div class="scr" data-s="1">
+       <h5>Edit product <span class="c" style="font:600 13px 'JetBrains Mono'">AC-D9053</span></h5>
+       <div class="ed">
+        <div><div class="fld"><label>Main photo</label></div><div class="drop" id="drop"><span>Drop photo here</span><img id="dimg" src="https://i0.wp.com/www.natpak.com/wp-content/uploads/Eyewear/acd9053.jpg?w=300&ssl=1" alt=""></div>
+         <div class="fld" style="margin-top:8px"><label>Drawing</label><div class="v auto">acd9053f.jpg</div></div></div>
+        <div>
+         <div class="fld"><label>Product type</label><div class="v">Tray, Display &amp; Incase <span>&#9662;</span></div></div>
+         <div class="fld"><label>Major material</label><div class="v" id="fmat">Acrylic <span>&#9662;</span></div></div>
+         <div class="fld"><label>Size (mm) W &times; D &times; H</label><div class="trio"><div class="v" id="fmm1">210</div><div class="v">205</div><div class="v">463</div></div></div>
+         <div class="fld"><label>Size (inch), automatic</label><div class="v auto">8-1/4&Prime; &times; 8-1/16&Prime; &times; 18-1/4&Prime;</div></div>
+         <div class="fld"><label>Pieces per 20&prime; container</label><div class="v">360</div></div>
+         <div class="fld"><label>Patents (optional, hidden when empty)</label><div class="v auto">&nbsp;</div></div>
+        </div>
+       </div>
+       <div class="ann a1" data-n="1" style="left:122px;top:40px">Drag the new photo onto the box</div>
+       <div class="ann a2" data-n="2" style="right:30px;top:102px">Material comes from a list: no typos</div>
+       <div class="ann a3" data-n="3" style="right:30px;top:166px">Type mm only. Inches are worked out</div>
+      </div>
+      <div class="scr" data-s="2">
+       <h5>Edit product <span class="c" style="font:600 13px 'JetBrains Mono'">AC-D9053</span></h5>
+       <div class="pub"><span class="pv">Preview</span><span class="up" id="upd">Update</span></div>
+       <div class="notice">Product updated. View product &rarr;</div>
+       <div class="live">
+        <div class="lc"><small>Website product page</small><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/Eyewear/acd9053.jpg?w=300&ssl=1" alt=""><b>AC-D9053 &middot; Acrylic</b></div>
+        <div class="lc"><small>Next PDF catalogue</small><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/Eyewear/acd9053f.jpg?w=300&ssl=1" alt=""><b>Eyewear &middot; page [n]</b></div>
+       </div>
+       <div class="ann a1" data-n="1" style="left:160px;top:30px">Preview first if unsure</div>
+       <div class="ann a2" data-n="2" style="right:14px;top:96px">Both update from the same record</div>
+      </div>
+      <div class="cursor" id="cur"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#141414" stroke="#fff" stroke-width="1.5"/></svg></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="sign rv"><div class="ink" data-ink="sign" data-end="5.718"><svg xmlns="http://www.w3.org/2000/svg" viewBox="3.13 20.35 163.85 73.27" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid meet">
+<defs>
+<mask id="tk-sign-m0" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 44.02 57.75 L 42.71 58.26 L 41.4 58.77 L 40.09 59.11 L 38.78 59.44 L 37.09 59.63 L 35.4 59.83 L 34.09 59.78 L 32.78 59.74 L 31.6 59.51 L 30.42 59.29 L 29.25 58.85 L 28.08 58.4 L 27.14 57.82 L 26.2 57.23 L 25.28 56.31 L 24.36 55.39 L 23.82 54.51 L 23.28 53.62 L 22.88 52.42 L 22.48 51.22 L 22.36 49.93 L 22.24 48.64 L 22.38 47.12 L 22.52 45.6 L 22.86 44.42 L 23.21 43.23 L 23.77 42.1 L 24.33 40.97 L 25.11 39.94 L 25.88 38.92 L 26.67 38.16 L 27.47 37.41 L 28.68 36.58 L 29.9 35.76 L 31.1 35.17 L 32.31 34.58 L 34.02 34.03 L 35.72 33.48 L 37.4 33.18 L 39.08 32.89 L 40.49 32.79 L 41.9 32.7 L 43.89 32.74 L 45.89 32.78 L 47.72 32.96 L 49.55 33.14 L 51.38 33.32 L 53.21 33.5 L 55.04 33.68 L 56.87 33.86 L 58.7 34.04 L 60.53 34.22 L 62.36 34.4 L 64.19 34.59 L 66.02 34.77 L 67.69 34.8 L 69.35 34.83 L 71.02 34.86 L 72.69 34.9 L 74.36 34.93 L 76.23 34.75 L 78.09 34.57 L 79.96 34.39 L 81.43 34.02 L 82.9 33.65 L 84.37 33.28 L 85.84 32.9 L 87.01 32.43 L 88.18 31.96 L 89.46 31.28 L 90.75 30.6" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="115.9 115.9" stroke-dashoffset="116.4"><animate attributeName="stroke-dashoffset" values="116.4;115.9;115.9;115.89;115.88;115.79;115.06;109.25;62.7;16.15;10.33;9.6;9.51;9.5;9.5;9.5;9.5" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="1.038s" begin="0s" fill="freeze" /></path></mask>
+<mask id="tk-sign-m1" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 13.79 68.49 L 13.66 69.78 L 13.53 71.07 L 13.62 72.16 L 13.71 73.25 L 13.99 74.26 L 14.27 75.26 L 15.15 77.01 L 16.31 78.57 L 17.24 79.41 L 18.18 80.25 L 19.77 81.11 L 21.37 81.97 L 22.77 82.33 L 24.17 82.68 L 25.57 83.04 L 27.39 83.13 L 29.21 83.22 L 30.58 83.1 L 31.94 82.99 L 33 82.77 L 34.06 82.55 L 35.75 81.9 L 37.43 81.26 L 38.99 80.31 L 40.55 79.37 L 41.6 78.47 L 42.66 77.57 L 43.87 76.24 L 45.08 74.92 L 46.05 73.44 L 47.03 71.96 L 48 70.48 L 48.98 69 L 49.82 67.35 L 50.67 65.69 L 51.51 64.04 L 52.36 62.39 L 53.2 60.73 L 54.05 59.08 L 54.89 57.43 L 55.74 55.77 L 56.54 54.32 L 57.35 52.87 L 58.15 51.42 L 58.96 49.96 L 59.76 48.51 L 60.64 47.2 L 61.52 45.89 L 62.39 44.58 L 63.27 43.27 L 64.5 41.84 L 65.72 40.41 L 66.95 38.98" fill="none" stroke="#fff" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="95.41 95.41" stroke-dashoffset="95.91"><animate attributeName="stroke-dashoffset" values="95.91;95.41;95.41;95.41;95.4;95.33;94.75;90.06;52.61;15.15;10.47;9.88;9.81;9.8;9.8;9.8;9.8" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.835s" begin="1.188s" fill="freeze" /></path></mask>
+<mask id="tk-sign-m2" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 73.75 56.74 L 72.64 57.56 L 71.53 58.39 L 70.53 59.36 L 69.54 60.34 L 68.55 61.31 L 67.58 62.51 L 66.62 63.72 L 65.61 65.39 L 64.6 67.06 L 63.95 68.65 L 63.31 70.24 L 63.05 71.74 L 62.79 73.24 L 62.88 74.39 L 62.97 75.55 L 63.34 76.49 L 63.71 77.43 L 64.59 78.52 L 65.59 79.21 L 66.77 79.65 L 67.94 79.8 L 69.3 79.73 L 71.01 79.35 L 72.2 78.81 L 73.39 78.28 L 74.49 77.5 L 75.6 76.73 L 76.6 75.76 L 77.6 74.8 L 78.57 73.59 L 79.53 72.39 L 80.25 71.16 L 80.96 69.93 L 81.68 68.7 L 82.32 66.82 L 82.95 64.93 L 83.17 63.75 L 83.39 62.58 L 83.45 61.49 L 83.51 60.41 L 83.29 58.51 L 82.94 57.55 L 82.6 56.6 L 81.27 55.33 L 79.67 55.23 L 78.54 55.82 L 77.59 56.89 L 76.89 58.32 L 76.45 60.16 L 76.49 62.06 L 76.54 63.97 L 76.82 65.13 L 77.1 66.29 L 77.54 67.25 L 77.98 68.2 L 78.85 69.39 L 79.81 70.2 L 81.59 70.9 L 82.53 70.95 L 83.69 70.75 L 84.84 70.54 L 85.81 69.98 L 86.79 69.43 L 87.56 68.59 L 88.32 67.75" fill="none" stroke="#fff" stroke-width="8.58" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100.81 100.81" stroke-dashoffset="101.31"><animate attributeName="stroke-dashoffset" values="101.31;100.81;100.81;100.81;100.8;100.72;100.1;95.11;55.2;15.28;10.29;9.67;9.59;9.58;9.58;9.58;9.58" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.89s" begin="2.123s" fill="freeze" /></path></mask>
+<mask id="tk-sign-m3" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 89.37 67.61 L 89.22 67.16 L 89.18 66.64 L 89.27 66.25 L 90.26 64.64 L 91.26 63.03 L 92.26 61.43 L 93.26 59.82 L 94.25 58.21 L 95.33 56.67 L 96.41 55.42 L 96.97 54.28 L 97.88 52.8 L 97.98 52.67 L 97.98 52.67 L 97.88 52.8 L 97.05 54.13 L 96.34 55.66 L 96.55 57.1 L 96.66 57.71 L 96.94 59.51 L 97.23 61.31 L 97.51 63.11 L 97.8 64.9 L 97.87 66.51 L 97.94 68.11 L 97.76 69.8 L 97.57 71.49 L 97.03 73.12 L 96.49 74.76 L 95.71 76.13 L 94.93 77.5 L 94.78 78.1" fill="none" stroke="#fff" stroke-width="8.69" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="53.87 53.87" stroke-dashoffset="54.37"><animate attributeName="stroke-dashoffset" values="54.37;53.87;53.87;53.87;53.86;53.82;53.52;51.11;31.78;12.46;10.04;9.74;9.7;9.7;9.69;9.69;9.69" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.431s" begin="3.113s" fill="freeze" /></path></mask>
+<mask id="tk-sign-m4" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 85.08 76.7 L 85.46 77.54 L 86.25 78.51 L 87.22 79.03 L 88.18 79.56 L 89.49 79.64 L 90.8 79.72 L 92.23 79.29 L 93.67 78.87 L 95.52 78.99 L 96.17 78.87 L 97.62 78.04 L 99.07 77.21 L 100.21 76.29 L 101.34 75.37 L 102.34 74.36 L 103.33 73.34 L 104.36 71.96 L 105.39 70.58 L 106.42 69.19 L 107.45 67.81" fill="none" stroke="#fff" stroke-width="7.97" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="37.48 37.48" stroke-dashoffset="37.98"><animate attributeName="stroke-dashoffset" values="37.98;37.48;37.48;37.48;37.47;37.45;37.25;35.69;23.22;10.75;9.19;8.99;8.97;8.97;8.97;8.97;8.97" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.278s" begin="3.694s" fill="freeze" /></path></mask>
+<mask id="tk-sign-m5" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 125.32 60.79 L 126.03 60.35 L 127.11 59.62 L 127.28 59.39 L 127.46 58.38 L 127.64 57.36 L 127.19 55.92 L 125.85 54.76 L 124.31 54.31 L 122.32 54.28 L 120.49 54.64 L 118.81 55.28 L 117.7 55.92 L 116.59 56.55 L 115.56 57.46 L 114.52 58.37 L 113.48 59.27 L 112.69 60.26 L 111.89 61.26 L 111.05 62.69 L 110.21 64.13 L 109.75 65.28 L 109.29 66.44 L 108.97 67.76 L 108.64 69.08 L 108.54 70.53 L 108.43 71.97 L 108.63 73.93 L 109.17 75.59 L 110.07 77.05 L 110.95 77.75 L 111.82 78.45 L 113.03 78.93 L 114.9 79.22 L 116.42 79.07 L 117.94 78.92 L 119.16 78.5 L 120.38 78.09 L 122.08 77.07 L 123.78 76.05 L 125.09 74.84 L 126.4 73.63 L 127.71 72.41 L 128.86 70.87 L 130.02 69.32 L 131.18 67.77" fill="none" stroke="#fff" stroke-width="8.43" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="76.72 76.72" stroke-dashoffset="77.22"><animate attributeName="stroke-dashoffset" values="77.22;76.72;76.72;76.72;76.72;76.66;76.2;72.52;43.08;13.64;9.96;9.5;9.44;9.43;9.43;9.43;9.43" keyTimes="0;0.0039;0.0078;0.0156;0.0312;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9688;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.656s" begin="4.072s" fill="freeze" /></path></mask>
+<mask id="tk-sign-m6" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><path d="M 142.11 56.74 L 141 57.56 L 139.89 58.39 L 138.89 59.36 L 137.9 60.34 L 136.9 61.31 L 135.94 62.51 L 134.98 63.72 L 133.97 65.39 L 132.96 67.06 L 132.31 68.65 L 131.67 70.24 L 131.41 71.74 L 131.15 73.24 L 131.24 74.39 L 131.32 75.55 L 131.7 76.49 L 132.07 77.43 L 132.95 78.52 L 133.95 79.21 L 135.13 79.65 L 136.3 79.8 L 137.66 79.73 L 139.37 79.35 L 140.56 78.81 L 141.75 78.28 L 142.85 77.5 L 143.96 76.73 L 144.96 75.76 L 145.96 74.8 L 146.93 73.59 L 147.89 72.39 L 148.61 71.16 L 149.32 69.93 L 150.04 68.7 L 150.68 66.82 L 151.31 64.93 L 151.53 63.75 L 151.75 62.58 L 151.81 61.49 L 151.87 60.41 L 151.65 58.51 L 151.3 57.55 L 150.96 56.6 L 149.63 55.33 L 148.03 55.23 L 146.9 55.82 L 145.95 56.89 L 145.25 58.32 L 144.81 60.16 L 144.85 62.06 L 144.9 63.97 L 145.18 65.13 L 145.46 66.29 L 145.9 67.25 L 146.34 68.2 L 147.21 69.39 L 148.17 70.2 L 149.94 70.9 L 150.89 70.95 L 152.05 70.75 L 153.2 70.54 L 154.17 69.98 L 155.15 69.43 L 155.92 68.59 L 156.68 67.75" fill="none" stroke="#fff" stroke-width="8.58" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100.81 100.81" stroke-dashoffset="101.31"><animate attributeName="stroke-dashoffset" values="101.31;100.81;100.81;100.81;100.8;100.72;100.1;95.11;55.2;15.28;10.29;9.67;9.59;9.58;9.58;9.58;9.58" keyTimes="0;0.0039;0.0078;0.0156;0.0313;0.0625;0.125;0.25;0.5;0.75;0.875;0.9375;0.9687;0.9844;0.9922;0.9961;1" calcMode="spline" keySplines="0 0 1 1;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.1429 0.6667 0.4286;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5714 0.6667 0.8571;0.3333 0.5713 0.6667 0.8571;0 0 1 1" dur="0.89s" begin="4.828s" fill="freeze" /></path></mask>
+<mask id="tk-sign-clip" maskUnits="userSpaceOnUse" x="3.13" y="20.35" width="163.85" height="73.27"><g fill="#fff"><path d="M2282,1420Q2217,1378 2146.5,1349.5Q2076,1321 2001,1304Q1926,1287 1847,1280Q1768,1273 1687,1273Q1585,1273 1472,1283.5Q1359,1294 1247.5,1306Q1136,1318 1032,1328.5Q928,1339 844,1339Q721,1339 620,1307.5Q519,1276 447,1218.5Q375,1161 335.5,1080.5Q296,1000 296,901Q296,832 319.5,776.5Q343,721 386.5,683Q430,645 491,624.5Q552,604 626,604Q690,604 758,619.5Q826,635 892,666L913,625Q846,586 758.5,563Q671,540 582,540Q505,540 434,562Q363,584 307.5,628.5Q252,673 219,740.5Q186,808 186,899Q186,989 213,1060.5Q240,1132 287,1187.5Q334,1243 397,1282Q460,1321 532.5,1346.5Q605,1372 683,1383.5Q761,1395 838,1395Q930,1395 1035.5,1384Q1141,1373 1251,1360.5Q1361,1348 1472,1337Q1583,1326 1687,1326Q1765,1326 1841,1332.5Q1917,1339 1988.5,1355Q2060,1371 2126.5,1397.5Q2193,1424 2254,1464L2282,1420ZM1580,1185Q1495,1083 1429.5,971.5Q1364,860 1308.5,748Q1253,636 1203,526.5Q1153,417 1099,318.5Q1045,220 983.5,136.5Q922,53 843.5,-8Q765,-69 664.5,-103.5Q564,-138 434,-138Q319,-138 230.5,-108.5Q142,-79 82,-27.5Q22,24 -9,93.5Q-40,163 -40,244Q-40,275 -36,303Q-32,331 -24,354L26,339Q20,319 16,294.5Q12,270 12,244Q12,161 47,99Q82,37 139,-4Q196,-45 269,-65.5Q342,-86 418,-86Q528,-86 613.5,-48Q699,-10 769,55.5Q839,121 896.5,209Q954,297 1008,398Q1062,499 1116.5,608Q1171,717 1234.5,824Q1298,931 1374,1030.5Q1450,1130 1548,1212L1580,1185Z" transform="translate(14 79.41) scale(0.0342 -0.0342)" /><path d="M564,272Q568,271 572,271Q576,271 581,271Q609,271 632,276.5Q655,282 674.5,294Q694,306 712,325.5Q730,345 747,373L783,345Q735,277 684,250Q633,223 576,223Q555,223 539,227Q496,155 447,104.5Q398,54 347,22Q296,-10 246,-24.5Q196,-39 153,-39Q109,-39 71.5,-23.5Q34,-8 7,21Q-20,50 -35,90Q-50,130 -50,180Q-50,230 -34,282Q-18,334 9.5,385Q37,436 74,483.5Q111,531 154,572Q197,613 243,646Q289,679 335,700L367,658Q314,620 259.5,562Q205,504 160.5,435Q116,366 87.5,291.5Q59,217 59,147Q59,84 87,49.5Q115,15 172,15Q216,15 259,33Q302,51 343,82Q384,113 422,155.5Q460,198 494,246Q465,263 443,291.5Q421,320 406,356.5Q391,393 383.5,435Q376,477 376,521Q376,565 387,604Q398,643 417.5,672.5Q437,702 463,719Q489,736 520,736Q548,736 570,721.5Q592,707 607,681.5Q622,656 630,621Q638,586 638,546Q638,516 633,480Q628,444 618.5,407.5Q609,371 595.5,335.5Q582,300 564,272ZM428,521Q428,492 433,458Q438,424 449,392Q460,360 477,332.5Q494,305 519,289Q537,324 549.5,360.5Q562,397 570.5,431Q579,465 582.5,494.5Q586,524 586,546Q586,576 581,601Q576,626 567.5,644.5Q559,663 546.5,673.5Q534,684 519,684Q499,684 482,670.5Q465,657 453,634.5Q441,612 434.5,582.5Q428,553 428,521Z" transform="translate(62.6 79.41) scale(0.0342 -0.0342)" /><path d="M321,785Q316,776 308,765.5Q300,755 292.5,741.5Q285,728 279.5,710Q274,692 274,667Q274,646 284.5,610Q295,574 307,527.5Q319,481 329.5,426.5Q340,372 340,314Q340,229 317,164Q294,99 256,53Q334,95 409,173.5Q484,252 560,373L594,343Q551,272 496.5,202.5Q442,133 377,77.5Q312,22 237,-12.5Q162,-47 78,-47Q3,-47 -48.5,-11.5Q-100,24 -112,95L-76,102Q-76,96 -70.5,82.5Q-65,69 -53,56Q-41,43 -20.5,33Q0,23 30,23Q70,23 101,41.5Q132,60 155,90Q178,120 194,158.5Q210,197 219.5,238Q229,279 233,318Q237,357 237,389Q237,421 234.5,460Q232,499 229,534.5Q226,570 223.5,596.5Q221,623 221,631L221,633Q208,619 190,592Q172,565 151.5,533Q131,501 110.5,468Q90,435 73.5,408Q57,381 46.5,363.5Q36,346 36,345L0,373Q1,374 25,416Q49,458 88.5,522.5Q128,587 178,665.5Q228,744 281,818L321,785L321,785Z" transform="translate(88.14 79.41) scale(0.0342 -0.0342)" /><path d="M564,607Q570,623 570,641Q570,673 544.5,691.5Q519,710 464,710Q419,710 373.5,690.5Q328,671 286,637Q244,603 207.5,556Q171,509 144.5,454Q118,399 102.5,337.5Q87,276 87,214Q87,164 98,129Q109,94 129,72Q149,50 177,40.5Q205,31 240,31Q309,31 374,62Q439,93 497.5,142.5Q556,192 605.5,253Q655,314 693,373L730,345Q676,254 615,185.5Q554,117 490,71Q426,25 360,2Q294,-21 231,-21Q181,-21 135.5,-6Q90,9 55.5,39.5Q21,70 0.5,118Q-20,166 -20,232Q-20,310 2.5,379.5Q25,449 62.5,508Q100,567 149,614.5Q198,662 251.5,695Q305,728 359.5,745.5Q414,763 462,763Q511,763 542,749.5Q573,736 591,717Q609,698 615.5,677Q622,656 622,641Q622,617 615,590Q608,563 595.5,540.5Q583,518 564.5,503Q546,488 524,488Q502,488 486,502.5Q470,517 470,539Q470,540 471.5,551Q473,562 481,574.5Q489,587 505.5,597Q522,607 552,607L564,607L564,607Z" transform="translate(107.28 79.41) scale(0.0342 -0.0342)" /><path d="M564,272Q568,271 572,271Q576,271 581,271Q609,271 632,276.5Q655,282 674.5,294Q694,306 712,325.5Q730,345 747,373L783,345Q735,277 684,250Q633,223 576,223Q555,223 539,227Q496,155 447,104.5Q398,54 347,22Q296,-10 246,-24.5Q196,-39 153,-39Q109,-39 71.5,-23.5Q34,-8 7,21Q-20,50 -35,90Q-50,130 -50,180Q-50,230 -34,282Q-18,334 9.5,385Q37,436 74,483.5Q111,531 154,572Q197,613 243,646Q289,679 335,700L367,658Q314,620 259.5,562Q205,504 160.5,435Q116,366 87.5,291.5Q59,217 59,147Q59,84 87,49.5Q115,15 172,15Q216,15 259,33Q302,51 343,82Q384,113 422,155.5Q460,198 494,246Q465,263 443,291.5Q421,320 406,356.5Q391,393 383.5,435Q376,477 376,521Q376,565 387,604Q398,643 417.5,672.5Q437,702 463,719Q489,736 520,736Q548,736 570,721.5Q592,707 607,681.5Q622,656 630,621Q638,586 638,546Q638,516 633,480Q628,444 618.5,407.5Q609,371 595.5,335.5Q582,300 564,272ZM428,521Q428,492 433,458Q438,424 449,392Q460,360 477,332.5Q494,305 519,289Q537,324 549.5,360.5Q562,397 570.5,431Q579,465 582.5,494.5Q586,524 586,546Q586,576 581,601Q576,626 567.5,644.5Q559,663 546.5,673.5Q534,684 519,684Q499,684 482,670.5Q465,657 453,634.5Q441,612 434.5,582.5Q428,553 428,521Z" transform="translate(130.96 79.41) scale(0.0342 -0.0342)" /></g></mask>
+</defs>
+<g mask="url(#tk-sign-clip)">
+<g mask="url(#tk-sign-m0)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="44.02" y1="57.75" x2="42.71" y2="58.26" stroke-width="2.01" />
+<line x1="42.71" y1="58.26" x2="41.4" y2="58.77" stroke-width="2.11" />
+<line x1="41.4" y1="58.77" x2="40.09" y2="59.11" stroke-width="2.19" />
+<line x1="40.09" y1="59.11" x2="38.78" y2="59.44" stroke-width="2.26" />
+<line x1="38.78" y1="59.44" x2="37.09" y2="59.63" stroke-width="2.37" />
+<line x1="37.09" y1="59.63" x2="35.4" y2="59.83" stroke-width="2.49" />
+<line x1="35.4" y1="59.83" x2="34.09" y2="59.78" stroke-width="2.61" />
+<line x1="34.09" y1="59.78" x2="32.78" y2="59.74" stroke-width="2.73" />
+<line x1="32.78" y1="59.74" x2="31.6" y2="59.51" stroke-width="2.86" />
+<line x1="31.6" y1="59.51" x2="30.42" y2="59.29" stroke-width="3" />
+<line x1="30.42" y1="59.29" x2="29.25" y2="58.85" stroke-width="3.15" />
+<line x1="29.25" y1="58.85" x2="28.08" y2="58.4" stroke-width="3.31" />
+<line x1="28.08" y1="58.4" x2="27.14" y2="57.82" stroke-width="3.47" />
+<line x1="27.14" y1="57.82" x2="26.2" y2="57.23" stroke-width="3.63" />
+<line x1="26.2" y1="57.23" x2="25.28" y2="56.31" stroke-width="3.81" />
+<line x1="25.28" y1="56.31" x2="24.36" y2="55.39" stroke-width="4.01" />
+<line x1="24.36" y1="55.39" x2="23.82" y2="54.51" stroke-width="4.16" />
+<line x1="23.82" y1="54.51" x2="23.28" y2="53.62" stroke-width="4.28" />
+<line x1="23.28" y1="53.62" x2="22.88" y2="52.42" stroke-width="4.38" />
+<line x1="22.88" y1="52.42" x2="22.48" y2="51.22" stroke-width="4.45" />
+<line x1="22.48" y1="51.22" x2="22.36" y2="49.93" stroke-width="4.49" />
+<line x1="22.36" y1="49.93" x2="22.24" y2="48.64" stroke-width="4.5" />
+<line x1="22.24" y1="48.64" x2="22.38" y2="47.12" stroke-width="4.5" />
+<line x1="22.38" y1="47.12" x2="22.52" y2="45.6" stroke-width="4.48" />
+<line x1="22.52" y1="45.6" x2="22.86" y2="44.42" stroke-width="4.43" />
+<line x1="22.86" y1="44.42" x2="23.21" y2="43.23" stroke-width="4.35" />
+<line x1="23.21" y1="43.23" x2="23.77" y2="42.1" stroke-width="4.26" />
+<line x1="23.77" y1="42.1" x2="24.33" y2="40.97" stroke-width="4.15" />
+<line x1="24.33" y1="40.97" x2="25.11" y2="39.94" stroke-width="4.01" />
+<line x1="25.11" y1="39.94" x2="25.88" y2="38.92" stroke-width="3.85" />
+<line x1="25.88" y1="38.92" x2="26.67" y2="38.16" stroke-width="3.7" />
+<line x1="26.67" y1="38.16" x2="27.47" y2="37.41" stroke-width="3.55" />
+<line x1="27.47" y1="37.41" x2="28.68" y2="36.58" stroke-width="3.37" />
+<line x1="28.68" y1="36.58" x2="29.9" y2="35.76" stroke-width="3.15" />
+<line x1="29.9" y1="35.76" x2="31.1" y2="35.17" stroke-width="2.98" />
+<line x1="31.1" y1="35.17" x2="32.31" y2="34.58" stroke-width="2.84" />
+<line x1="32.31" y1="34.58" x2="34.02" y2="34.03" stroke-width="2.7" />
+<line x1="34.02" y1="34.03" x2="35.72" y2="33.48" stroke-width="2.56" />
+<line x1="35.72" y1="33.48" x2="37.4" y2="33.18" stroke-width="2.46" />
+<line x1="37.4" y1="33.18" x2="39.08" y2="32.89" stroke-width="2.38" />
+<line x1="39.08" y1="32.89" x2="40.49" y2="32.79" stroke-width="2.34" />
+<line x1="40.49" y1="32.79" x2="41.9" y2="32.7" stroke-width="2.31" />
+<line x1="41.9" y1="32.7" x2="43.89" y2="32.74" stroke-width="2.29" />
+<line x1="43.89" y1="32.74" x2="45.89" y2="32.78" stroke-width="2.29" />
+<line x1="45.89" y1="32.78" x2="47.72" y2="32.96" stroke-width="2.28" />
+<line x1="47.72" y1="32.96" x2="49.55" y2="33.14" stroke-width="2.27" />
+<line x1="49.55" y1="33.14" x2="51.38" y2="33.32" stroke-width="2.26" />
+<line x1="51.38" y1="33.32" x2="53.21" y2="33.5" stroke-width="2.25" />
+<line x1="53.21" y1="33.5" x2="55.04" y2="33.68" stroke-width="2.24" />
+<line x1="55.04" y1="33.68" x2="56.87" y2="33.86" stroke-width="2.23" />
+<line x1="56.87" y1="33.86" x2="58.7" y2="34.04" stroke-width="2.22" />
+<line x1="58.7" y1="34.04" x2="60.53" y2="34.22" stroke-width="2.21" />
+<line x1="60.53" y1="34.22" x2="62.36" y2="34.4" stroke-width="2.2" />
+<line x1="62.36" y1="34.4" x2="64.19" y2="34.59" stroke-width="2.19" />
+<line x1="64.19" y1="34.59" x2="66.02" y2="34.77" stroke-width="2.18" />
+<line x1="66.02" y1="34.77" x2="67.69" y2="34.8" stroke-width="2.17" />
+<line x1="67.69" y1="34.8" x2="69.35" y2="34.83" stroke-width="2.17" />
+<line x1="69.35" y1="34.83" x2="71.02" y2="34.86" stroke-width="2.17" />
+<line x1="71.02" y1="34.86" x2="72.69" y2="34.9" stroke-width="2.17" />
+<line x1="72.69" y1="34.9" x2="74.36" y2="34.93" stroke-width="2.17" />
+<line x1="74.36" y1="34.93" x2="76.23" y2="34.75" stroke-width="2.16" />
+<line x1="76.23" y1="34.75" x2="78.09" y2="34.57" stroke-width="2.16" />
+<line x1="78.09" y1="34.57" x2="79.96" y2="34.39" stroke-width="2.16" />
+<line x1="79.96" y1="34.39" x2="81.43" y2="34.02" stroke-width="2.16" />
+<line x1="81.43" y1="34.02" x2="82.9" y2="33.65" stroke-width="2.15" />
+<line x1="82.9" y1="33.65" x2="84.37" y2="33.28" stroke-width="2.14" />
+<line x1="84.37" y1="33.28" x2="85.84" y2="32.9" stroke-width="2.14" />
+<line x1="85.84" y1="32.9" x2="87.01" y2="32.43" stroke-width="2.13" />
+<line x1="87.01" y1="32.43" x2="88.18" y2="31.96" stroke-width="2.12" />
+<line x1="88.18" y1="31.96" x2="89.46" y2="31.28" stroke-width="2.12" />
+<line x1="89.46" y1="31.28" x2="90.75" y2="30.6" stroke-width="2.13" />
+</g>
+<g mask="url(#tk-sign-m1)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="13.79" y1="68.49" x2="13.66" y2="69.78" stroke-width="2.15" />
+<line x1="13.66" y1="69.78" x2="13.53" y2="71.07" stroke-width="2.13" />
+<line x1="13.53" y1="71.07" x2="13.62" y2="72.16" stroke-width="2.12" />
+<line x1="13.62" y1="72.16" x2="13.71" y2="73.25" stroke-width="2.12" />
+<line x1="13.71" y1="73.25" x2="13.99" y2="74.26" stroke-width="2.12" />
+<line x1="13.99" y1="74.26" x2="14.27" y2="75.26" stroke-width="2.12" />
+<line x1="14.27" y1="75.26" x2="15.15" y2="77.01" stroke-width="2.16" />
+<line x1="15.15" y1="77.01" x2="16.31" y2="78.57" stroke-width="2.2" />
+<line x1="16.31" y1="78.57" x2="17.24" y2="79.41" stroke-width="2.2" />
+<line x1="17.24" y1="79.41" x2="18.18" y2="80.25" stroke-width="2.19" />
+<line x1="18.18" y1="80.25" x2="19.77" y2="81.11" stroke-width="2.18" />
+<line x1="19.77" y1="81.11" x2="21.37" y2="81.97" stroke-width="2.17" />
+<line x1="21.37" y1="81.97" x2="22.77" y2="82.33" stroke-width="2.15" />
+<line x1="22.77" y1="82.33" x2="24.17" y2="82.68" stroke-width="2.14" />
+<line x1="24.17" y1="82.68" x2="25.57" y2="83.04" stroke-width="2.12" />
+<line x1="25.57" y1="83.04" x2="27.39" y2="83.13" stroke-width="2.12" />
+<line x1="27.39" y1="83.13" x2="29.21" y2="83.22" stroke-width="2.14" />
+<line x1="29.21" y1="83.22" x2="30.58" y2="83.1" stroke-width="2.19" />
+<line x1="30.58" y1="83.1" x2="31.94" y2="82.99" stroke-width="2.28" />
+<line x1="31.94" y1="82.99" x2="33" y2="82.77" stroke-width="2.39" />
+<line x1="33" y1="82.77" x2="34.06" y2="82.55" stroke-width="2.52" />
+<line x1="34.06" y1="82.55" x2="35.75" y2="81.9" stroke-width="2.72" />
+<line x1="35.75" y1="81.9" x2="37.43" y2="81.26" stroke-width="3.01" />
+<line x1="37.43" y1="81.26" x2="38.99" y2="80.31" stroke-width="3.31" />
+<line x1="38.99" y1="80.31" x2="40.55" y2="79.37" stroke-width="3.62" />
+<line x1="40.55" y1="79.37" x2="41.6" y2="78.47" stroke-width="3.86" />
+<line x1="41.6" y1="78.47" x2="42.66" y2="77.57" stroke-width="4.04" />
+<line x1="42.66" y1="77.57" x2="43.87" y2="76.24" stroke-width="4.22" />
+<line x1="43.87" y1="76.24" x2="45.08" y2="74.92" stroke-width="4.41" />
+<line x1="45.08" y1="74.92" x2="46.05" y2="73.44" stroke-width="4.54" />
+<line x1="46.05" y1="73.44" x2="47.03" y2="71.96" stroke-width="4.62" />
+<line x1="47.03" y1="71.96" x2="48" y2="70.48" stroke-width="4.7" />
+<line x1="48" y1="70.48" x2="48.98" y2="69" stroke-width="4.78" />
+<line x1="48.98" y1="69" x2="49.82" y2="67.35" stroke-width="4.8" />
+<line x1="49.82" y1="67.35" x2="50.67" y2="65.69" stroke-width="4.75" />
+<line x1="50.67" y1="65.69" x2="51.51" y2="64.04" stroke-width="4.7" />
+<line x1="51.51" y1="64.04" x2="52.36" y2="62.39" stroke-width="4.65" />
+<line x1="52.36" y1="62.39" x2="53.2" y2="60.73" stroke-width="4.6" />
+<line x1="53.2" y1="60.73" x2="54.05" y2="59.08" stroke-width="4.55" />
+<line x1="54.05" y1="59.08" x2="54.89" y2="57.43" stroke-width="4.5" />
+<line x1="54.89" y1="57.43" x2="55.74" y2="55.77" stroke-width="4.45" />
+<line x1="55.74" y1="55.77" x2="56.54" y2="54.32" stroke-width="4.35" />
+<line x1="56.54" y1="54.32" x2="57.35" y2="52.87" stroke-width="4.21" />
+<line x1="57.35" y1="52.87" x2="58.15" y2="51.42" stroke-width="4.07" />
+<line x1="58.15" y1="51.42" x2="58.96" y2="49.96" stroke-width="3.93" />
+<line x1="58.96" y1="49.96" x2="59.76" y2="48.51" stroke-width="3.79" />
+<line x1="59.76" y1="48.51" x2="60.64" y2="47.2" stroke-width="3.62" />
+<line x1="60.64" y1="47.2" x2="61.52" y2="45.89" stroke-width="3.41" />
+<line x1="61.52" y1="45.89" x2="62.39" y2="44.58" stroke-width="3.21" />
+<line x1="62.39" y1="44.58" x2="63.27" y2="43.27" stroke-width="3" />
+<line x1="63.27" y1="43.27" x2="64.5" y2="41.84" stroke-width="2.71" />
+<line x1="64.5" y1="41.84" x2="65.72" y2="40.41" stroke-width="2.33" />
+<line x1="65.72" y1="40.41" x2="66.95" y2="38.98" stroke-width="1.95" />
+</g>
+<g mask="url(#tk-sign-m2)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="73.75" y1="56.74" x2="72.64" y2="57.56" stroke-width="2.51" />
+<line x1="72.64" y1="57.56" x2="71.53" y2="58.39" stroke-width="2.78" />
+<line x1="71.53" y1="58.39" x2="70.53" y2="59.36" stroke-width="3.03" />
+<line x1="70.53" y1="59.36" x2="69.54" y2="60.34" stroke-width="3.26" />
+<line x1="69.54" y1="60.34" x2="68.55" y2="61.31" stroke-width="3.49" />
+<line x1="68.55" y1="61.31" x2="67.58" y2="62.51" stroke-width="3.71" />
+<line x1="67.58" y1="62.51" x2="66.62" y2="63.72" stroke-width="3.91" />
+<line x1="66.62" y1="63.72" x2="65.61" y2="65.39" stroke-width="4.12" />
+<line x1="65.61" y1="65.39" x2="64.6" y2="67.06" stroke-width="4.33" />
+<line x1="64.6" y1="67.06" x2="63.95" y2="68.65" stroke-width="4.48" />
+<line x1="63.95" y1="68.65" x2="63.31" y2="70.24" stroke-width="4.56" />
+<line x1="63.31" y1="70.24" x2="63.05" y2="71.74" stroke-width="4.58" />
+<line x1="63.05" y1="71.74" x2="62.79" y2="73.24" stroke-width="4.55" />
+<line x1="62.79" y1="73.24" x2="62.88" y2="74.39" stroke-width="4.43" />
+<line x1="62.88" y1="74.39" x2="62.97" y2="75.55" stroke-width="4.21" />
+<line x1="62.97" y1="75.55" x2="63.34" y2="76.49" stroke-width="3.96" />
+<line x1="63.34" y1="76.49" x2="63.71" y2="77.43" stroke-width="3.66" />
+<line x1="63.71" y1="77.43" x2="64.59" y2="78.52" stroke-width="3.27" />
+<line x1="64.59" y1="78.52" x2="65.59" y2="79.21" stroke-width="2.84" />
+<line x1="65.59" y1="79.21" x2="66.77" y2="79.65" stroke-width="2.51" />
+<line x1="66.77" y1="79.65" x2="67.94" y2="79.8" stroke-width="2.29" />
+<line x1="67.94" y1="79.8" x2="69.3" y2="79.73" stroke-width="2.16" />
+<line x1="69.3" y1="79.73" x2="71.01" y2="79.35" stroke-width="2.07" />
+<line x1="71.01" y1="79.35" x2="72.2" y2="78.81" stroke-width="2.05" />
+<line x1="72.2" y1="78.81" x2="73.39" y2="78.28" stroke-width="2.07" />
+<line x1="73.39" y1="78.28" x2="74.49" y2="77.5" stroke-width="2.1" />
+<line x1="74.49" y1="77.5" x2="75.6" y2="76.73" stroke-width="2.12" />
+<line x1="75.6" y1="76.73" x2="76.6" y2="75.76" stroke-width="2.14" />
+<line x1="76.6" y1="75.76" x2="77.6" y2="74.8" stroke-width="2.16" />
+<line x1="77.6" y1="74.8" x2="78.57" y2="73.59" stroke-width="2.14" />
+<line x1="78.57" y1="73.59" x2="79.53" y2="72.39" stroke-width="2.1" />
+<line x1="79.53" y1="72.39" x2="80.25" y2="71.16" stroke-width="2.08" />
+<line x1="80.25" y1="71.16" x2="80.96" y2="69.93" stroke-width="2.07" />
+<line x1="80.96" y1="69.93" x2="81.68" y2="68.7" stroke-width="2.07" />
+<line x1="81.68" y1="68.7" x2="82.32" y2="66.82" stroke-width="2.08" />
+<line x1="82.32" y1="66.82" x2="82.95" y2="64.93" stroke-width="2.12" />
+<line x1="82.95" y1="64.93" x2="83.17" y2="63.75" stroke-width="2.13" />
+<line x1="83.17" y1="63.75" x2="83.39" y2="62.58" stroke-width="2.12" />
+<line x1="83.39" y1="62.58" x2="83.45" y2="61.49" stroke-width="2.13" />
+<line x1="83.45" y1="61.49" x2="83.51" y2="60.41" stroke-width="2.13" />
+<line x1="83.51" y1="60.41" x2="83.29" y2="58.51" stroke-width="2.13" />
+<line x1="83.29" y1="58.51" x2="82.94" y2="57.55" stroke-width="2.13" />
+<line x1="82.94" y1="57.55" x2="82.6" y2="56.6" stroke-width="2.13" />
+<line x1="82.6" y1="56.6" x2="81.27" y2="55.33" stroke-width="2.14" />
+<line x1="81.27" y1="55.33" x2="79.67" y2="55.23" stroke-width="2.13" />
+<line x1="79.67" y1="55.23" x2="78.54" y2="55.82" stroke-width="2.08" />
+<line x1="78.54" y1="55.82" x2="77.59" y2="56.89" stroke-width="2.04" />
+<line x1="77.59" y1="56.89" x2="76.89" y2="58.32" stroke-width="2.05" />
+<line x1="76.89" y1="58.32" x2="76.45" y2="60.16" stroke-width="2.1" />
+<line x1="76.45" y1="60.16" x2="76.49" y2="62.06" stroke-width="2.13" />
+<line x1="76.49" y1="62.06" x2="76.54" y2="63.97" stroke-width="2.14" />
+<line x1="76.54" y1="63.97" x2="76.82" y2="65.13" stroke-width="2.14" />
+<line x1="76.82" y1="65.13" x2="77.1" y2="66.29" stroke-width="2.15" />
+<line x1="77.1" y1="66.29" x2="77.54" y2="67.25" stroke-width="2.15" />
+<line x1="77.54" y1="67.25" x2="77.98" y2="68.2" stroke-width="2.14" />
+<line x1="77.98" y1="68.2" x2="78.85" y2="69.39" stroke-width="2.1" />
+<line x1="78.85" y1="69.39" x2="79.81" y2="70.2" stroke-width="2.05" />
+<line x1="79.81" y1="70.2" x2="81.59" y2="70.9" stroke-width="2.01" />
+<line x1="81.59" y1="70.9" x2="82.53" y2="70.95" stroke-width="1.97" />
+<line x1="82.53" y1="70.95" x2="83.69" y2="70.75" stroke-width="1.92" />
+<line x1="83.69" y1="70.75" x2="84.84" y2="70.54" stroke-width="1.85" />
+<line x1="84.84" y1="70.54" x2="85.81" y2="69.98" stroke-width="1.79" />
+<line x1="85.81" y1="69.98" x2="86.79" y2="69.43" stroke-width="1.75" />
+<line x1="86.79" y1="69.43" x2="87.56" y2="68.59" stroke-width="1.75" />
+<line x1="87.56" y1="68.59" x2="88.32" y2="67.75" stroke-width="1.78" />
+</g>
+<g mask="url(#tk-sign-m3)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="89.37" y1="67.61" x2="89.22" y2="67.16" stroke-width="0.26" />
+<line x1="89.22" y1="67.16" x2="89.18" y2="66.64" stroke-width="1.02" />
+<line x1="89.18" y1="66.64" x2="89.27" y2="66.25" stroke-width="1.7" />
+<line x1="89.27" y1="66.25" x2="90.26" y2="64.64" stroke-width="1.87" />
+<line x1="90.26" y1="64.64" x2="91.26" y2="63.03" stroke-width="1.91" />
+<line x1="91.26" y1="63.03" x2="92.26" y2="61.43" stroke-width="1.95" />
+<line x1="92.26" y1="61.43" x2="93.26" y2="59.82" stroke-width="1.99" />
+<line x1="93.26" y1="59.82" x2="94.25" y2="58.21" stroke-width="2.03" />
+<line x1="94.25" y1="58.21" x2="95.33" y2="56.67" stroke-width="2.13" />
+<line x1="95.33" y1="56.67" x2="96.41" y2="55.42" stroke-width="2.49" />
+<line x1="96.41" y1="55.42" x2="96.97" y2="54.28" stroke-width="2.53" />
+<line x1="96.97" y1="54.28" x2="97.88" y2="52.8" stroke-width="2.21" />
+<line x1="97.88" y1="52.8" x2="97.98" y2="52.67" stroke-width="2.01" />
+<line x1="97.98" y1="52.67" x2="97.98" y2="52.67" stroke-width="1.89" />
+<line x1="97.98" y1="52.67" x2="97.88" y2="52.8" stroke-width="2.01" />
+<line x1="97.88" y1="52.8" x2="97.05" y2="54.13" stroke-width="2.21" />
+<line x1="97.05" y1="54.13" x2="96.34" y2="55.66" stroke-width="2.53" />
+<line x1="96.34" y1="55.66" x2="96.55" y2="57.1" stroke-width="2.53" />
+<line x1="96.55" y1="57.1" x2="96.66" y2="57.71" stroke-width="2.29" />
+<line x1="96.66" y1="57.71" x2="96.94" y2="59.51" stroke-width="2.49" />
+<line x1="96.94" y1="59.51" x2="97.23" y2="61.31" stroke-width="2.86" />
+<line x1="97.23" y1="61.31" x2="97.51" y2="63.11" stroke-width="3.23" />
+<line x1="97.51" y1="63.11" x2="97.8" y2="64.9" stroke-width="3.59" />
+<line x1="97.8" y1="64.9" x2="97.87" y2="66.51" stroke-width="3.91" />
+<line x1="97.87" y1="66.51" x2="97.94" y2="68.11" stroke-width="4.17" />
+<line x1="97.94" y1="68.11" x2="97.76" y2="69.8" stroke-width="4.38" />
+<line x1="97.76" y1="69.8" x2="97.57" y2="71.49" stroke-width="4.56" />
+<line x1="97.57" y1="71.49" x2="97.03" y2="73.12" stroke-width="4.62" />
+<line x1="97.03" y1="73.12" x2="96.49" y2="74.76" stroke-width="4.56" />
+<line x1="96.49" y1="74.76" x2="95.71" y2="76.13" stroke-width="4.45" />
+<line x1="95.71" y1="76.13" x2="94.93" y2="77.5" stroke-width="4.28" />
+<line x1="94.93" y1="77.5" x2="94.78" y2="78.1" stroke-width="4.69" />
+</g>
+<ellipse cx="97.87" cy="52.09" rx="0.7" ry="0.57" transform="rotate(-101.07 97.87 52.09)" fill="#141414" opacity="0"><set attributeName="opacity" to="1" begin="3.3127s" fill="freeze" /></ellipse>
+<ellipse cx="97.87" cy="52.09" rx="0.7" ry="0.57" transform="rotate(-101.07 97.87 52.09)" fill="#141414" opacity="0"><set attributeName="opacity" to="1" begin="3.3127s" fill="freeze" /></ellipse>
+<g mask="url(#tk-sign-m4)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="85.08" y1="76.7" x2="85.46" y2="77.54" stroke-width="1.59" />
+<line x1="85.46" y1="77.54" x2="86.25" y2="78.51" stroke-width="1.81" />
+<line x1="86.25" y1="78.51" x2="87.22" y2="79.03" stroke-width="2.07" />
+<line x1="87.22" y1="79.03" x2="88.18" y2="79.56" stroke-width="2.3" />
+<line x1="88.18" y1="79.56" x2="89.49" y2="79.64" stroke-width="2.58" />
+<line x1="89.49" y1="79.64" x2="90.8" y2="79.72" stroke-width="2.91" />
+<line x1="90.8" y1="79.72" x2="92.23" y2="79.29" stroke-width="3.37" />
+<line x1="92.23" y1="79.29" x2="93.67" y2="78.87" stroke-width="3.97" />
+<line x1="93.67" y1="78.87" x2="95.52" y2="78.99" stroke-width="3.37" />
+<line x1="95.52" y1="78.99" x2="96.17" y2="78.87" stroke-width="2.29" />
+<line x1="96.17" y1="78.87" x2="97.62" y2="78.04" stroke-width="2.07" />
+<line x1="97.62" y1="78.04" x2="99.07" y2="77.21" stroke-width="2.02" />
+<line x1="99.07" y1="77.21" x2="100.21" y2="76.29" stroke-width="1.99" />
+<line x1="100.21" y1="76.29" x2="101.34" y2="75.37" stroke-width="1.97" />
+<line x1="101.34" y1="75.37" x2="102.34" y2="74.36" stroke-width="1.95" />
+<line x1="102.34" y1="74.36" x2="103.33" y2="73.34" stroke-width="1.94" />
+<line x1="103.33" y1="73.34" x2="104.36" y2="71.96" stroke-width="1.92" />
+<line x1="104.36" y1="71.96" x2="105.39" y2="70.58" stroke-width="1.88" />
+<line x1="105.39" y1="70.58" x2="106.42" y2="69.19" stroke-width="1.85" />
+<line x1="106.42" y1="69.19" x2="107.45" y2="67.81" stroke-width="1.81" />
+</g>
+<g mask="url(#tk-sign-m5)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="125.32" y1="60.79" x2="126.03" y2="60.35" stroke-width="4.24" />
+<line x1="126.03" y1="60.35" x2="127.11" y2="59.62" stroke-width="3.13" />
+<line x1="127.11" y1="59.62" x2="127.28" y2="59.39" stroke-width="2.25" />
+<line x1="127.28" y1="59.39" x2="127.46" y2="58.38" stroke-width="2.19" />
+<line x1="127.46" y1="58.38" x2="127.64" y2="57.36" stroke-width="2.15" />
+<line x1="127.64" y1="57.36" x2="127.19" y2="55.92" stroke-width="2.1" />
+<line x1="127.19" y1="55.92" x2="125.85" y2="54.76" stroke-width="2.07" />
+<line x1="125.85" y1="54.76" x2="124.31" y2="54.31" stroke-width="2.1" />
+<line x1="124.31" y1="54.31" x2="122.32" y2="54.28" stroke-width="2.16" />
+<line x1="122.32" y1="54.28" x2="120.49" y2="54.64" stroke-width="2.21" />
+<line x1="120.49" y1="54.64" x2="118.81" y2="55.28" stroke-width="2.32" />
+<line x1="118.81" y1="55.28" x2="117.7" y2="55.92" stroke-width="2.49" />
+<line x1="117.7" y1="55.92" x2="116.59" y2="56.55" stroke-width="2.64" />
+<line x1="116.59" y1="56.55" x2="115.56" y2="57.46" stroke-width="2.82" />
+<line x1="115.56" y1="57.46" x2="114.52" y2="58.37" stroke-width="3.03" />
+<line x1="114.52" y1="58.37" x2="113.48" y2="59.27" stroke-width="3.23" />
+<line x1="113.48" y1="59.27" x2="112.69" y2="60.26" stroke-width="3.43" />
+<line x1="112.69" y1="60.26" x2="111.89" y2="61.26" stroke-width="3.63" />
+<line x1="111.89" y1="61.26" x2="111.05" y2="62.69" stroke-width="3.83" />
+<line x1="111.05" y1="62.69" x2="110.21" y2="64.13" stroke-width="4.04" />
+<line x1="110.21" y1="64.13" x2="109.75" y2="65.28" stroke-width="4.2" />
+<line x1="109.75" y1="65.28" x2="109.29" y2="66.44" stroke-width="4.3" />
+<line x1="109.29" y1="66.44" x2="108.97" y2="67.76" stroke-width="4.38" />
+<line x1="108.97" y1="67.76" x2="108.64" y2="69.08" stroke-width="4.43" />
+<line x1="108.64" y1="69.08" x2="108.54" y2="70.53" stroke-width="4.43" />
+<line x1="108.54" y1="70.53" x2="108.43" y2="71.97" stroke-width="4.38" />
+<line x1="108.43" y1="71.97" x2="108.63" y2="73.93" stroke-width="4.25" />
+<line x1="108.63" y1="73.93" x2="109.17" y2="75.59" stroke-width="3.95" />
+<line x1="109.17" y1="75.59" x2="110.07" y2="77.05" stroke-width="3.48" />
+<line x1="110.07" y1="77.05" x2="110.95" y2="77.75" stroke-width="3.04" />
+<line x1="110.95" y1="77.75" x2="111.82" y2="78.45" stroke-width="2.67" />
+<line x1="111.82" y1="78.45" x2="113.03" y2="78.93" stroke-width="2.39" />
+<line x1="113.03" y1="78.93" x2="114.9" y2="79.22" stroke-width="2.21" />
+<line x1="114.9" y1="79.22" x2="116.42" y2="79.07" stroke-width="2.12" />
+<line x1="116.42" y1="79.07" x2="117.94" y2="78.92" stroke-width="2.06" />
+<line x1="117.94" y1="78.92" x2="119.16" y2="78.5" stroke-width="2.05" />
+<line x1="119.16" y1="78.5" x2="120.38" y2="78.09" stroke-width="2.06" />
+<line x1="120.38" y1="78.09" x2="122.08" y2="77.07" stroke-width="2.08" />
+<line x1="122.08" y1="77.07" x2="123.78" y2="76.05" stroke-width="2.1" />
+<line x1="123.78" y1="76.05" x2="125.09" y2="74.84" stroke-width="2.1" />
+<line x1="125.09" y1="74.84" x2="126.4" y2="73.63" stroke-width="2.1" />
+<line x1="126.4" y1="73.63" x2="127.71" y2="72.41" stroke-width="2.09" />
+<line x1="127.71" y1="72.41" x2="128.86" y2="70.87" stroke-width="2.04" />
+<line x1="128.86" y1="70.87" x2="130.02" y2="69.32" stroke-width="1.95" />
+<line x1="130.02" y1="69.32" x2="131.18" y2="67.77" stroke-width="1.86" />
+</g>
+<g mask="url(#tk-sign-m6)" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+<line x1="142.11" y1="56.74" x2="141" y2="57.56" stroke-width="2.51" />
+<line x1="141" y1="57.56" x2="139.89" y2="58.39" stroke-width="2.78" />
+<line x1="139.89" y1="58.39" x2="138.89" y2="59.36" stroke-width="3.03" />
+<line x1="138.89" y1="59.36" x2="137.9" y2="60.34" stroke-width="3.26" />
+<line x1="137.9" y1="60.34" x2="136.9" y2="61.31" stroke-width="3.49" />
+<line x1="136.9" y1="61.31" x2="135.94" y2="62.51" stroke-width="3.71" />
+<line x1="135.94" y1="62.51" x2="134.98" y2="63.72" stroke-width="3.91" />
+<line x1="134.98" y1="63.72" x2="133.97" y2="65.39" stroke-width="4.12" />
+<line x1="133.97" y1="65.39" x2="132.96" y2="67.06" stroke-width="4.33" />
+<line x1="132.96" y1="67.06" x2="132.31" y2="68.65" stroke-width="4.48" />
+<line x1="132.31" y1="68.65" x2="131.67" y2="70.24" stroke-width="4.56" />
+<line x1="131.67" y1="70.24" x2="131.41" y2="71.74" stroke-width="4.58" />
+<line x1="131.41" y1="71.74" x2="131.15" y2="73.24" stroke-width="4.55" />
+<line x1="131.15" y1="73.24" x2="131.24" y2="74.39" stroke-width="4.43" />
+<line x1="131.24" y1="74.39" x2="131.32" y2="75.55" stroke-width="4.21" />
+<line x1="131.32" y1="75.55" x2="131.7" y2="76.49" stroke-width="3.96" />
+<line x1="131.7" y1="76.49" x2="132.07" y2="77.43" stroke-width="3.66" />
+<line x1="132.07" y1="77.43" x2="132.95" y2="78.52" stroke-width="3.27" />
+<line x1="132.95" y1="78.52" x2="133.95" y2="79.21" stroke-width="2.84" />
+<line x1="133.95" y1="79.21" x2="135.13" y2="79.65" stroke-width="2.51" />
+<line x1="135.13" y1="79.65" x2="136.3" y2="79.8" stroke-width="2.29" />
+<line x1="136.3" y1="79.8" x2="137.66" y2="79.73" stroke-width="2.16" />
+<line x1="137.66" y1="79.73" x2="139.37" y2="79.35" stroke-width="2.07" />
+<line x1="139.37" y1="79.35" x2="140.56" y2="78.81" stroke-width="2.05" />
+<line x1="140.56" y1="78.81" x2="141.75" y2="78.28" stroke-width="2.07" />
+<line x1="141.75" y1="78.28" x2="142.85" y2="77.5" stroke-width="2.1" />
+<line x1="142.85" y1="77.5" x2="143.96" y2="76.73" stroke-width="2.12" />
+<line x1="143.96" y1="76.73" x2="144.96" y2="75.76" stroke-width="2.14" />
+<line x1="144.96" y1="75.76" x2="145.96" y2="74.8" stroke-width="2.16" />
+<line x1="145.96" y1="74.8" x2="146.93" y2="73.59" stroke-width="2.14" />
+<line x1="146.93" y1="73.59" x2="147.89" y2="72.39" stroke-width="2.1" />
+<line x1="147.89" y1="72.39" x2="148.61" y2="71.16" stroke-width="2.08" />
+<line x1="148.61" y1="71.16" x2="149.32" y2="69.93" stroke-width="2.07" />
+<line x1="149.32" y1="69.93" x2="150.04" y2="68.7" stroke-width="2.07" />
+<line x1="150.04" y1="68.7" x2="150.68" y2="66.82" stroke-width="2.08" />
+<line x1="150.68" y1="66.82" x2="151.31" y2="64.93" stroke-width="2.12" />
+<line x1="151.31" y1="64.93" x2="151.53" y2="63.75" stroke-width="2.13" />
+<line x1="151.53" y1="63.75" x2="151.75" y2="62.58" stroke-width="2.12" />
+<line x1="151.75" y1="62.58" x2="151.81" y2="61.49" stroke-width="2.13" />
+<line x1="151.81" y1="61.49" x2="151.87" y2="60.41" stroke-width="2.13" />
+<line x1="151.87" y1="60.41" x2="151.65" y2="58.51" stroke-width="2.13" />
+<line x1="151.65" y1="58.51" x2="151.3" y2="57.55" stroke-width="2.13" />
+<line x1="151.3" y1="57.55" x2="150.96" y2="56.6" stroke-width="2.13" />
+<line x1="150.96" y1="56.6" x2="149.63" y2="55.33" stroke-width="2.14" />
+<line x1="149.63" y1="55.33" x2="148.03" y2="55.23" stroke-width="2.13" />
+<line x1="148.03" y1="55.23" x2="146.9" y2="55.82" stroke-width="2.08" />
+<line x1="146.9" y1="55.82" x2="145.95" y2="56.89" stroke-width="2.04" />
+<line x1="145.95" y1="56.89" x2="145.25" y2="58.32" stroke-width="2.05" />
+<line x1="145.25" y1="58.32" x2="144.81" y2="60.16" stroke-width="2.1" />
+<line x1="144.81" y1="60.16" x2="144.85" y2="62.06" stroke-width="2.13" />
+<line x1="144.85" y1="62.06" x2="144.9" y2="63.97" stroke-width="2.14" />
+<line x1="144.9" y1="63.97" x2="145.18" y2="65.13" stroke-width="2.14" />
+<line x1="145.18" y1="65.13" x2="145.46" y2="66.29" stroke-width="2.15" />
+<line x1="145.46" y1="66.29" x2="145.9" y2="67.25" stroke-width="2.15" />
+<line x1="145.9" y1="67.25" x2="146.34" y2="68.2" stroke-width="2.14" />
+<line x1="146.34" y1="68.2" x2="147.21" y2="69.39" stroke-width="2.1" />
+<line x1="147.21" y1="69.39" x2="148.17" y2="70.2" stroke-width="2.05" />
+<line x1="148.17" y1="70.2" x2="149.94" y2="70.9" stroke-width="2.01" />
+<line x1="149.94" y1="70.9" x2="150.89" y2="70.95" stroke-width="1.97" />
+<line x1="150.89" y1="70.95" x2="152.05" y2="70.75" stroke-width="1.92" />
+<line x1="152.05" y1="70.75" x2="153.2" y2="70.54" stroke-width="1.85" />
+<line x1="153.2" y1="70.54" x2="154.17" y2="69.98" stroke-width="1.79" />
+<line x1="154.17" y1="69.98" x2="155.15" y2="69.43" stroke-width="1.75" />
+<line x1="155.15" y1="69.43" x2="155.92" y2="68.59" stroke-width="1.75" />
+<line x1="155.92" y1="68.59" x2="156.68" y2="67.75" stroke-width="1.78" />
+</g>
+</g>
+</svg></div><p>Rough draft by Tosco, engineering degree in Mechatronics and Robotics (ITMO University). Scope, page count and product numbers to be confirmed with you before any design starts.</p></div>
+ </div>
+</section>
+</main>
+<div class="lb" id="lb"><img alt=""></div>
+<footer class="foot"><div class="wrap">
+ <div class="cols">
+  <div><a class="logo" href="index.html"><img src="https://i0.wp.com/www.natpak.com/wp-content/uploads/2021/10/natpak_logo.png?fit=294%2C75&ssl=1" alt="NATPAK" width="110" height="28"></a>
+   <p style="margin-top:18px;max-width:34ch;font-size:15px">Packaging and display solutions since 1978. Plants in Dongguan, China and Sihanoukville, Cambodia.</p></div>
+  <div><h4>Products</h4><ul><li><a href="catalog.html#fam=watch">Watch packaging</a></li><li><a href="catalog.html#fam=jewelry">Jewelry packaging</a></li><li><a href="catalog.html#fam=eyewear">Eyewear packaging</a></li><li><a href="catalog.html#fam=others">Other packaging</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="index.html#about">About</a></li><li><a href="index.html#sustainability">Sustainability</a></li><li><a href="index.html#news">News</a></li><li><a href="plan.html">Audit &amp; plan (concept)</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li>9/F., Block A, Goodview Ind. Bldg., 11 Kin Fat Street, Tuen Mun, N.T., Hong Kong</li><li><a href="tel:+85224624448">(852) 2462 4448</a></li><li><a href="mailto:enquiry@natpak.com">enquiry@natpak.com</a></li></ul></div>
+ </div>
+ <div class="note"><span><b>Rough draft by Tosco for NATPAK (Nationalpak Limited), made in about an hour. Not affiliated with Nationalpak Limited.</b></span><span>Facts, products and images from natpak.com, read 6 Dec 2026. Sources in BRIEF.md.</span></div>
+</div></footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+const {$,$$,reduce}=NP;
+const A=[
+ {img:'a1-home.jpg',sev:'High',h:'The homepage has no readable headline and no next step.',
+  is:'<p>The page has no <code>h1</code>. The slogan &ldquo;Empowering brands with sustainable packaging solutions&rdquo; is part of the slider photo, so search engines and screen readers cannot read it, and slider images carry alt text like <code>1</code>.</p><p>There is no quote or contact button in the first screen; the next thing a buyer sees is the impact counters.</p>',
+  fx:'<p><b>Fix:</b> real text headline, one primary action (&ldquo;Request a quote&rdquo;) and one secondary (&ldquo;Browse the catalogue&rdquo;), and the four product families straight under the hero. See the homepage concept.</p>'},
+ {img:'a2b-pages.jpg',sev:'High',h:'Product lists are long runs of item codes.',
+  is:'<p>Watch Packaging alone runs to 78 pages of 12 products; Jewelry 71. Each card shows a type and an item code only, there is no filter by material or size, and a watermark crosses every photo.</p><p>Some items sit in the wrong family: the pen displays shown here are filed under Watch Packaging &rarr; Incase Display.</p>',
+  fx:'<p><b>Fix:</b> filters for family, type, material and size; a readable name built from the fields (&ldquo;Acrylic incase display&rdquo;); clean photos with the watermark removed; a one-off check of category assignments. See the catalogue concept.</p>'},
+ {img:'a3-specs.jpg',sev:'High',h:'Specs are typed as free text, so they drift.',
+  is:'<p><code>AC-D9067</code> is 115&times;115&times;250 mm but shows 4-1/2&Prime;&times;<b>1-1/2</b>&Prime;&times;9-13/16&Prime;. In my sample of 66 products, 8 inch sizes do not match the mm, 10 say &ldquo;Polyuretheyne&rdquo;, 24 have no container figure and 64 print an empty &ldquo;Patents :&rdquo; line.</p>',
+  fx:'<p><b>Fix:</b> structured fields. Material from a fixed list, sizes as three numbers in mm, inches calculated, empty fields hidden. A script cleans the existing ~2,000 records during migration.</p>'},
+ {img:'a4-pdp.jpg',sev:'Medium',h:'Product pages do not ask for the order.',
+  is:'<p>The breadcrumb reads &ldquo;Private: Product&rdquo;. The page has a code but no name or description, the specs sit below the fold behind a Description tab, and there is no enquiry or quote button anywhere.</p>',
+  fx:'<p><b>Fix:</b> spec table beside the photo, a photo / technical drawing switch (the drawings already exist), and &ldquo;Add to enquiry list&rdquo; plus &ldquo;Request a quote&rdquo; on every product.</p>'},
+ {img:'a5-taxonomy.jpg',sev:'Medium',h:'Category names have typos and overlaps.',
+  is:'<p>&ldquo;Ciger Box&rdquo; and &ldquo;Jewlery Packaging&rdquo; appear in headings, menus and URLs (<code>/jewlery-packaging/</code>). &ldquo;Counter top &amp; Floor tower display&rdquo; (slug <code>incase-display-display</code>) sits next to &ldquo;Incase Display&rdquo;. The Product menu links to <code>?page_id=399</code>.</p>',
+  fx:'<p><b>Fix:</b> correct names and clean URLs, with 301 redirects from every old address so existing links and search rankings carry over; merge or define overlapping types.</p>'},
+ {img:'a6-sustain.jpg',sev:'Medium',h:'Your strongest proof is hidden.',
+  is:'<p>The Sustainability page is three paragraphs and a stock forest photo. FSC&trade; C130570, GRS, SA 8000, SMETA, the LCA service and the Luxe Pack in Green award sit on four other pages, and the impact figures give no period or method.</p>',
+  fx:'<p><b>Fix:</b> one sustainability section with certificates and licence numbers, the impact figures with their basis, the LCA service, and the sustainable product lines linked to real products.</p>'}];
+$('#agrid').innerHTML=A.map((a,i)=>`<article class="au rv d${i%3}">
+ <div class="shot" data-src="audit/${a.img}"><img loading="lazy" src="audit/${a.img}" alt="Screenshot of natpak.com for issue ${i+1}"><span class="num">${i+1}</span><span class="sev ${a.sev==='Medium'?'m':''}">${a.sev}</span></div>
+ <div class="t"><h3>${a.h}</h3><div class="sw" role="group"><button class="on" data-p="is">Issue</button><button class="fx" data-p="fx">Fix</button></div>
+ <div class="pane" data-pane="is">${a.is}</div><div class="pane fix" data-pane="fx" hidden>${a.fx}</div></div></article>`).join('');
+$$('#agrid .rv').forEach(NP.observe);
+$$('#agrid .au').forEach(c=>$$('.sw button',c).forEach(b=>b.addEventListener('click',()=>{
+  $$('.sw button',c).forEach(x=>x.classList.toggle('on',x===b));
+  $$('.pane',c).forEach(p=>{const show=p.dataset.pane===b.dataset.p;p.hidden=!show;if(show&&!reduce)p.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'})});
+})));
+const lb=$('#lb');
+$$('.shot').forEach(s=>s.addEventListener('click',()=>{lb.querySelector('img').src=s.dataset.src;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* timeline: [label, startHalfWeek, lengthHalfWeeks, cls, note] over 6 weeks = 12 half-weeks */
+const T=[
+ ['Scope &amp; audit',0,2,'','<b>Week 1:</b> confirm scope in one document (pages, product count, catalogue format, milestones); finish the audit; agree the product fields.'],
+ ['Homepage design',0,3,'g','<b>Days 1 to 7:</b> homepage design first, so you see the direction early; one review round.'],
+ ['Page &amp; catalogue design',2,4,'g','<b>Weeks 2 to 3:</b> category, product, about, sustainability and contact templates, plus the PDF catalogue spread. Two review rounds.'],
+ ['Build on WordPress',4,5,'','<b>Weeks 3 to 5:</b> theme, Product post type with ACF fields, filters, enquiry list and quote form, trimmed admin.'],
+ ['Product data move',5,4,'s','<b>Weeks 3 to 5:</b> scripted clean-up of ~2,000 products: materials, sizes, inches, categories, typos; photos re-linked; old URLs mapped.'],
+ ['PDF catalogue',7,3,'b','<b>Weeks 4 to 5:</b> print template that reads the same data; screen and print PDF exported and checked.'],
+ ['QA, redirects, launch',9,3,'p','<b>Weeks 5 to 6:</b> mobile and speed checks, accessibility pass, 301 redirects, launch.'],
+ ['Training &amp; guide',10,2,'g','<b>Week 6:</b> written staff guide (like the preview below), a recorded walkthrough and a live session.']];
+$('#tlgrid').innerHTML=`<div></div>${[1,2,3,4,5,6].map(w=>`<div class="wk">Week ${w}</div>`).join('')}`+T.map((t,i)=>`<div class="ph" data-i="${i}">${t[0]}</div><div class="lane"><div class="bar ${t[3]}" data-i="${i}" style="grid-column:${t[1]+1}/span ${t[2]};animation-delay:${i*.09}s">${t[2]>3?t[0].replace(/&amp;/,'&'):''}</div></div>`).join('');
+const setT=i=>{$$('#tlgrid .bar').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('#tlnote').innerHTML=T[i][4];if(!reduce)$('#tlnote').animate([{opacity:.3},{opacity:1}],{duration:300})};
+$$('#tlgrid [data-i]').forEach(b=>{b.addEventListener('click',()=>setT(+b.dataset.i));b.addEventListener('mouseenter',()=>setT(+b.dataset.i))});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#tl').classList.add('anim');o.disconnect()}}),{threshold:.3}).observe($('#tl'));
+
+/* guide: steps auto-play with a moving cursor */
+const steps=$$('#gsteps li'),scr=$$('.scr'),cur=$('#cur'),am=$('#amain');
+const PATH=[[['#typed',.8,.5],['#row1',.4,.5]],[['#drop',.5,.5],['#fmat',.7,.5],['#fmm1',.5,.5]],[['#upd',.5,.5]]];
+let gi=0,timer,running=false,tk=0;
+function pos(sel,fx,fy){const t=$(sel),r=t.getBoundingClientRect(),m=am.getBoundingClientRect();cur.style.left=(r.left-m.left+r.width*fx)+'px';cur.style.top=(r.top-m.top+r.height*fy)+'px'}
+function click(){cur.classList.remove('click');void cur.offsetWidth;cur.classList.add('click')}
+function show(i,user){gi=i;steps.forEach((s,j)=>s.classList.toggle('on',i===j));scr.forEach((s,j)=>s.classList.toggle('on',i===j));
+  $('#legend').innerHTML=$$('.ann',scr[i]).map((a,k)=>`<li style="animation-delay:${k*.45}s"><b>${a.dataset.n}</b><span>${a.textContent}</span></li>`).join('');
+  const my=++tk;const pts=PATH[i];const bar=steps[i].querySelector('.bar i');
+  if(!reduce){bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 4.6s linear';bar.style.width='100%'}
+  $('#drop').classList.remove('new');$('#dimg').style.opacity=1;
+  pts.forEach((p,k)=>setTimeout(()=>{if(my!==tk)return;pos(...p);setTimeout(()=>{if(my!==tk)return;click();
+     if(i===1&&k===0){$('#drop').classList.add('new');$('#dimg').animate([{opacity:.2,transform:'scale(.8) rotate(-6deg)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.3,1.4,.5,1)'})}
+     if(i===1&&k>0)$$('.fld .v.focus').forEach(x=>x.classList.remove('focus')),$(p[0]).classList.add('focus');
+  },900)},k*1400+200));
+  clearTimeout(timer);if(!user&&running&&!reduce)timer=setTimeout(()=>show((gi+1)%3),5000);
+}
+steps.forEach((s,i)=>s.addEventListener('click',()=>{running=false;clearTimeout(timer);show(i,true)}));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!running&&!e.target.dataset.done){e.target.dataset.done=1;running=true;show(0)}}),{threshold:.4}).observe($('#admin'));
+})();
+</script>
+</body>
+</html>

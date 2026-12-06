@@ -1,0 +1,137 @@
+[
+ {
+  "t": 2.5,
+  "caption": "Task: I own a gun store. Before booking any demo I want 3 answers from the public site: how a sale is rung up, how the bound book works, what it costs.",
+  "step": "SESSION 01 · solidusone.co · public pages only"
+ },
+ {
+  "t": 9.5,
+  "caption": "Headline: \"Gun range software\". I run a store counter first. I keep reading to see if that includes me.",
+  "step": "Q1 · RING UP A SALE"
+ },
+ {
+  "t": 15.5,
+  "caption": "Demo opens on the online store and email. Useful, but not what I came for. I go to the menu.",
+  "step": null
+ },
+ {
+  "t": 21.8,
+  "caption": "Eight items. Marketing is first; Electronic bound book is sixth. For a gun store, compliance is the first thing I look for.",
+  "step": null
+ },
+ {
+  "t": 29.5,
+  "caption": "Sales & POS. \"Keep the line moving.\" A live demo of the register plays below.",
+  "step": null
+ },
+ {
+  "t": 45.5,
+  "caption": "First thing I notice: the cart says \"Cart is empty\" but the totals read $55.99 / $57.67. I hesitate: is something in the cart or not?",
+  "step": null
+ },
+ {
+  "t": 52.5,
+  "caption": "Lane chips L1 to L11: some are amber. No legend, so I guess amber means busy.",
+  "step": null
+ },
+ {
+  "t": 58.1,
+  "caption": "Payment: Balance due $24.20, the card price. If he pays cash, is it $23.49? The screen shows one number before I pick a tender.",
+  "step": null
+ },
+ {
+  "t": 65.6,
+  "caption": "\"Firearm sales continue into the 4473.\" That is the step I most want to see, and no demo on this page sells a gun.",
+  "step": null
+ },
+ {
+  "t": 72.4,
+  "caption": "Bottom of the page links to Payments, Catalog & stock, Range services. No link to the bound book, though the 4473 was just mentioned.",
+  "step": "Q2 · BOUND BOOK"
+ },
+ {
+  "t": 81.7,
+  "caption": "Bound book. \"Record firearms coming in and going out. Review and save 4473 forms.\" Clear.",
+  "step": null
+ },
+ {
+  "t": 88.5,
+  "caption": "Acquisition: manufacturer, model, serial, type, caliber. I look for an importer field for imported guns and do not see one here.",
+  "step": null
+ },
+ {
+  "t": 95.2,
+  "caption": "Manufacturer, Model, Serial and Caliber are starred. Type is not, yet it is part of the record.",
+  "step": null
+ },
+ {
+  "t": 104.4,
+  "caption": "Transfer: Proceed / Delayed / Denied, NTN, then \"Record transfer\". Nothing here shows what changes if I pick Delayed or Denied.",
+  "step": null
+ },
+ {
+  "t": 114.3,
+  "caption": "The book: buttons say \"Receive a firearm\" and \"Record a transfer\"; the form said \"Record an acquisition\". Two names for one action.",
+  "step": null
+ },
+ {
+  "t": 120.8,
+  "caption": "\"Record check: Complete\". Complete against what? I would want to know what was checked.",
+  "step": null
+ },
+ {
+  "t": 129.3,
+  "caption": "Good: they say plainly the software does not replace the store's own compliance duties. That builds trust.",
+  "step": null
+ },
+ {
+  "t": 136,
+  "caption": "Catalog & stock: how does a gun get from a delivery into the book?",
+  "step": null
+ },
+ {
+  "t": 142.3,
+  "caption": "Receiving: 7 Glocks counted, then \"Add items to inventory\". Serial numbers are not entered on this screen.",
+  "step": null
+ },
+ {
+  "t": 151,
+  "caption": "Then a second button: \"Log firearms to Bound Book\". The guns are in stock before they are in the book. A busy clerk could stop after the first click.",
+  "step": null
+ },
+ {
+  "t": 161.9,
+  "caption": "In the book: one new Glock row dated Today, from a delivery of seven. I would ask where the other six serials go.",
+  "step": null
+ },
+ {
+  "t": 168.1,
+  "caption": "Pricing next. The top menu has no \"Pricing\" item.",
+  "step": "Q3 · PRICE"
+ },
+ {
+  "t": 173.7,
+  "caption": "Compare page: capabilities, no prices. It says \"Ask what it costs\".",
+  "step": null
+ },
+ {
+  "t": 179.6,
+  "caption": "The six-month program page mentions pricing near the bottom.",
+  "step": null
+ },
+ {
+  "t": 185,
+  "caption": "\"Ask about pricing\" links to /demo, the demo request. I stop here: this test never submits forms.",
+  "step": null
+ },
+ {
+  "t": 191,
+  "caption": "Result: Q1 partly answered (no gun sale shown). Q2 answered with gaps. Q3 not answered on the public site.",
+  "step": "END OF SESSION"
+ },
+ {
+  "t": 197.6,
+  "caption": "end",
+  "step": null
+ }
+]
