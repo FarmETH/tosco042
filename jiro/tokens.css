@@ -1,0 +1,57 @@
+/* Jiro sample kit: tokens.css
+   The only file where a colour, size or radius is defined.
+   Values read from jirohealth.com computed styles, Dec 2026. */
+:root {
+  /* colour roles */
+  --primary: #1B50D8;        /* actions, links, the answer */
+  --primary-hover: #163FAE;
+  --primary-tint: #E8EDFB;   /* highlight behind primary */
+  --ink: #1C1917;            /* text, dark surface */
+  --ink-2: #6B655E;          /* secondary text */
+  --surface: #F2EFE9;        /* page, slide, post */
+  --surface-2: #E7E1D7;      /* band, divider block */
+  --card: #FFFFFF;
+  --line: #E7E2DA;           /* hairlines, borders */
+  --signal: #0F9D8A;         /* done, verified, positive */
+  --alert: #D92D20;          /* loss or risk figures only */
+
+  /* data series, always in this order */
+  --data-1: #1B50D8;
+  --data-2: #0F9D8A;
+  --data-3: #6E93F8;
+  --data-4: #BDB6AB;         /* peers, baseline, other */
+
+  /* type */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-display: 56px;
+  --fs-h1: 40px;
+  --fs-h2: 28px;
+  --fs-h3: 20px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --fs-label: 12px;
+
+  /* space: 8-pt */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px;
+  --s-5: 32px; --s-6: 48px; --s-7: 64px; --s-8: 96px;
+
+  /* shape */
+  --r-control: 8px;
+  --r-card: 14px;
+  --r-pill: 99px;
+  --stroke-icon: 1.75;
+}
+
+/* dark surface: same roles, swapped values */
+.on-ink {
+  --surface: #1C1917;
+  --card: #26221F;
+  --ink: #F3ECE3;
+  --ink-2: #B5ADA3;
+  --line: #3A3531;
+  --primary: #6E93F8;
+  --primary-tint: #2A3350;
+  --data-4: #5C554E;
+}

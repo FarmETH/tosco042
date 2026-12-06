@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiro platform overview. One-pager sample by Tosco</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+@page{size:8.5in 11in;margin:0}
+html,body{margin:0}
+body{background:var(--surface-2);font-family:var(--font-text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tools{display:flex;justify-content:center;align-items:center;gap:16px;padding:16px;font-size:14px;color:var(--ink-2)}
+.tools button{height:40px;padding:0 16px;border:0;border-radius:var(--r-control);background:var(--primary);color:#fff;font:500 15px var(--font-text);cursor:pointer}
+.tools a{color:var(--primary)}
+.page{width:816px;margin:0 auto 48px;box-shadow:0 20px 50px -24px rgba(28,25,23,.4)}
+@media (max-width:850px){.page{zoom:calc(100vw/850)}}
+@media print{
+  body{background:#fff}
+  .tools{display:none}
+  .page{margin:0;box-shadow:none;zoom:1}
+  .ab-letter{width:8.5in;height:11in;break-inside:avoid;break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="tools"><a href="index.html">Back to the kit</a><button type="button" onclick="print()">Print or save as PDF</button><span>US Letter, no margins, background graphics on</span></div>
+<div class="page" id="page"></div>
+<script src="kit.js"></script>
+<script>document.getElementById('page').innerHTML = JiroKit.onepager();</script>
+</body>
+</html>
