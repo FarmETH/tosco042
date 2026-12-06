@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Powerhouse Casting — redesign concept (rough)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#efece6;--dim:#8d8a84;--line:rgba(239,236,230,.14);--sans:'Inter Tight',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1600px;margin:0 auto;padding:0 48px}
+.lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:26px 48px;mix-blend-mode:difference;color:#fff}
+.brand{font-weight:600;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+.brand span{font-weight:400;opacity:.6;margin-left:12px;text-transform:none;letter-spacing:0;font-size:14px}
+nav ul{display:flex;gap:34px;list-style:none;font-size:15px}
+/* hero */
+#hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:#000}
+.reel{position:absolute;inset:0}
+.reel img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;will-change:opacity}
+.reel iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.reel iframe.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)}
+.hcopy{position:absolute;left:48px;right:48px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hcopy h1{font-weight:500;font-size:clamp(56px,9.2vw,168px);line-height:.9;letter-spacing:-.045em}
+.hcopy h1 em{font-size:1.08em}
+.now{min-width:300px;text-align:right;font-size:15px;line-height:1.5}
+.now b{display:block;font-weight:500;font-size:20px}
+.now .bar{height:1px;background:rgba(255,255,255,.25);margin:12px 0 10px;position:relative}
+.now .bar i{position:absolute;left:0;top:0;height:1px;background:#fff;width:0}
+/* stat */
+#stat{padding:160px 0 120px}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.big{font-size:clamp(90px,15vw,260px);font-weight:500;letter-spacing:-.06em;line-height:.82}
+.stat p{font-size:clamp(22px,2.2vw,34px);line-height:1.2;letter-spacing:-.01em;max-width:640px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px}
+/* work */
+#work{padding:60px 0 120px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:22px;margin-bottom:46px}
+.sechead h2{font-weight:500;font-size:clamp(40px,5vw,84px);letter-spacing:-.04em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:64px 32px}
+.spot{grid-column:span 6;cursor:pointer}
+.spot.w8{grid-column:span 8}.spot.w4{grid-column:span 4}.spot.w7{grid-column:span 7}.spot.w5{grid-column:span 5}
+.spot .fr{position:relative;aspect-ratio:16/9;overflow:hidden;background:#151515}
+.spot img{width:100%;height:100%;object-fit:cover;scale:1.1;filter:grayscale(1) contrast(1.05) brightness(.9);transition:filter .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.spot:hover img,.spot.hot img{filter:none;transform:scale(1.03)}
+.spot .play{position:absolute;left:20px;bottom:18px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .4s}
+.spot:hover .play{opacity:1}
+.cap{display:flex;justify-content:space-between;gap:20px;padding-top:14px;font-size:16px}
+.cap b{font-weight:500}
+.cap span{color:var(--dim);text-align:right}
+/* about */
+#about{padding:140px 0}
+.about{display:grid;grid-template-columns:4fr 8fr;gap:48px}
+.about p.lead{font-size:clamp(30px,3.4vw,56px);line-height:1.08;letter-spacing:-.03em;font-weight:400}
+.about p.body{margin-top:40px;color:#c9c5be;max-width:760px;font-size:19px}
+/* directors */
+#directors{position:relative;height:300vh}
+.roll{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:4fr 8fr;grid-template-rows:100vh;gap:48px;padding:0 48px;max-width:1600px;margin:0 auto}
+.roll .side{align-self:center}
+.roll .side h2{font-weight:500;font-size:clamp(40px,5vw,84px);letter-spacing:-.04em;line-height:1}
+.roll .side p{margin-top:20px;color:var(--dim);max-width:340px}
+.names{position:relative;overflow:hidden;height:100vh;-webkit-mask:linear-gradient(transparent 0,#000 18%,#000 82%,transparent 100%);mask:linear-gradient(transparent 0,#000 18%,#000 82%,transparent 100%)}
+.names ul{list-style:none;columns:2;column-gap:48px;font-size:clamp(24px,2.6vw,44px);letter-spacing:-.025em;line-height:1.22;will-change:transform}
+.names li{color:#5d5a55;break-inside:avoid}
+.names li.hl{color:var(--paper)}
+.names li.hl::after{content:'●';font-size:.3em;vertical-align:.9em;margin-left:.4em;color:var(--paper)}
+/* space */
+#space{padding:140px 0 120px}
+.strip{display:flex;gap:24px;overflow-x:auto;padding:0 48px 10px;scrollbar-width:none}
+.strip img{height:62vh;max-height:620px;aspect-ratio:4/3;object-fit:cover;flex:none}
+.spinfo{display:grid;grid-template-columns:4fr 8fr;gap:48px;margin-top:36px;font-size:19px}
+/* contact */
+#contact{padding:120px 0 60px;border-top:1px solid var(--line)}
+.mail{display:block;font-size:clamp(40px,6.2vw,112px);letter-spacing:-.045em;line-height:1.02;font-weight:500}
+.mail:hover em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:70px;font-size:17px}
+footer{padding:80px 0 40px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px)}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb iframe{width:min(90vw,160vh);aspect-ratio:16/9;border:0}
+#lb button{position:absolute;top:24px;right:32px;background:none;border:0;color:#fff;font:500 15px var(--sans);cursor:pointer}
+@media (max-width:900px){
+ .wrap{padding:0 20px} nav{padding:18px 20px} nav ul{display:none} .brand span{display:none}
+ .hcopy{left:20px;right:20px;bottom:28px;flex-direction:column;align-items:flex-start;gap:24px} .now{text-align:left;min-width:0;width:100%}
+ #stat{padding:100px 0 60px}
+ .stat,.about,.spinfo{grid-template-columns:1fr;gap:24px}
+ .spot,.spot.w8,.spot.w4,.spot.w7,.spot.w5{grid-column:span 12}
+ .grid{gap:40px}
+ #directors{height:auto}.roll{position:static;height:auto;grid-template-columns:1fr;padding:100px 20px}.names{-webkit-mask:none;mask:none}.names ul{columns:1;transform:none!important}
+ .strip{padding:0 20px}.strip img{height:44vh}
+ .cgrid{grid-template-columns:1fr}
+ .mail{font-size:6.3vw;letter-spacing:-.03em}
+ .names{height:auto}.roll{grid-template-rows:auto}
+ footer{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<nav>
+ <a class="brand" href="#hero">Powerhouse Casting<span>Toronto, since 1996</span></a>
+ <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#directors">Directors</a></li><li><a href="#space">Space</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<section id="hero">
+ <div class="reel" id="reel"></div>
+ <div class="shade"></div>
+ <div class="hcopy">
+  <h1>Great faces.<br><em>Real</em> people.</h1>
+  <div class="now"><div class="lbl" style="color:rgba(255,255,255,.7)">Now playing</div><div class="bar"><i id="pbar"></i></div><b id="nb"></b><span id="nd"></span></div>
+ </div>
+</section>
+
+<section id="stat"><div class="wrap stat">
+ <div class="big rv"><span class="cnt" data-to="10000">10,000</span>+</div>
+ <div class="rv"><p>Commercials cast since 1996, from high-end Super Bowl spots to heart-wrenching PSAs.</p>
+ <div class="tags"><span>Comedy</span><span>Beauty</span><span>Dramatic acting</span><span>Kids</span><span>Real People</span></div></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="sechead rv"><h2>Selected <em>work</em></h2><span class="lbl">Brand · Director · Production</span></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+ <div class="lbl rv">About</div>
+ <div class="rv"><p class="lead">Great faces, brilliant dialogue and <em>sensational</em> talent. From circus performers to celebrity athletes, Spanish speakers to real funeral directors.</p>
+ <p class="body">Since its inception in 1996, Powerhouse Casting has cast over 10,000 commercials. We specialize in top-tier comedy, beauty, dramatic acting and kids content, and an incredible amount of "Real People" casting, with long-standing relationships with directors, producers and agencies alike.</p></div>
+</div></section>
+
+<section id="directors"><div class="roll">
+ <div class="side"><div class="lbl" style="margin-bottom:18px">Directors</div><h2>Some directors<br>we <em>work</em> with</h2><p>Names marked ● have a spot in Selected work above.</p></div>
+ <div class="names"><ul id="names"></ul></div>
+</div></section>
+
+<section id="space">
+ <div class="wrap"><div class="sechead rv"><h2>The <em>space</em></h2><span class="lbl">21 Randolph Ave, Suite 204</span></div></div>
+ <div class="strip"><img src="assets/z1-2.jpg" alt="Powerhouse Casting hallway and front desk"><img src="assets/z2-2.jpg" alt="Casting studio with lights and camera"><img src="assets/z3-2.jpg" alt="Session room with chairs"><img src="assets/z4-2.jpg" alt="Studio with camera and boom mic"></div>
+ <div class="wrap spinfo"><div class="lbl">Getting here</div><p>Bright, quiet rooms in the Junction Triangle, steps from Dundas West and Bloor GO.<br><a href="https://maps.google.com/?q=21+Randolph+Ave+Toronto" style="border-bottom:1px solid var(--line)">Open in Maps ↗</a></p></div>
+</section>
+
+<section id="contact"><div class="wrap">
+ <div class="lbl rv" style="margin-bottom:30px">Contact</div>
+ <a class="mail rv" href="mailto:andrew@powerhousecasting.com"><em>Andrew</em>@powerhousecasting.com</a>
+ <a class="mail rv" href="mailto:tristan@powerhousecasting.com"><em>Tristan</em>@powerhousecasting.com</a>
+ <div class="cgrid rv"><div><div class="lbl">Phone</div>416 777 0033</div><div><div class="lbl">Studio</div>21 Randolph Avenue, Suite 204<br>Toronto, ON M6P 4G4</div><div><div class="lbl">Casting since</div>1996</div></div>
+ <footer><span>Powerhouse Casting © 2026</span><span>Redesign concept, rough first pass. All spots, credits, photos and copy from powerhousecasting.com.</span></footer>
+</div></section>
+
+<div id="lb"><button onclick="closeLB()">Close ✕</button><div id="lbin"></div></div>
+
+<script>
+const WORK=[
+ ['254730040','Southwest Airlines','Tim Godsall','Anonymous Content','w8'],
+ ['392559685','Star Wars × Xbox','Garth Davis','Academy Films','w4'],
+ ['306567654','JBL','Randy Krallman','Smuggler','w5'],
+ ['254731480','Kia Soul Turbo','Matthijs Van Heijningen','MJZ','w7'],
+ ['262058360','Far Cry 5','Martin De Thurah','Epoch','w6'],
+ ['373184444',"Macy's, Santa Girl",'Garth Davis','Circle Films','w6'],
+ ['392542126','Coca-Cola','Steve Rogers','Somesuch','w7'],
+ ['255419863','Wall Street Journal','Ellen Kuras','The Corner Shop','w5'],
+ ['254730699','Avocados From Mexico, Super Bowl','David Shane','O Positive','w8'],
+ ['112099770','Sears, Hungry-Man','Bryan Buckley','','w4'],
+ ['94417876','Toronto Raptors, We The North','Stuart McIntyre','Steam Films','w6'],
+ ['80906391','Jose Cuervo, Have a Story','Dante Ariola','','w6'],
+ ['88386823','Tim Hortons, Crosby','Mark Zibert','Skin & Bones','w5'],
+ ['94058448','NABS','Neil Tardio','Agency: Zulu Alpha Kilo','w7'],
+ ['130472141','Pan Am','Mark Zibert','Agency: The Hive','w6'],
+ ['87200906','RGC','Stuart McIntyre','Steam Films','w6'],
+ ['80489302','Tim Hortons','John Mastromonaco','Agency: JWT','w4'],
+ ['80489303','ALS PSA','John Mastromonaco','Untitled','w8']];
+const DIRS="Aaron Stoller|Adam Berg|AirCastle|Alex Ogus|Andrew Becker|Andrew De Zen|Benji Weinstein|Brett Harris|Brian Aldrich|Brian Beletic|Bryan Buckley|Casey Storm|Chris Sargent|Christian Loubek|Clay Weiner|Craig Gillespie|Dante Ariola|David Frankham|David Kellogg|David McNally|David Shane|Ellen Kuras|Fantavious Fritz|Filip Nilsson|Frank Todaro|Frederic Plachon|Garth Davis|Guy Shelmerdine|Henry Alex Rubin|Henry Lu|Hoffman / Metoyer|Irv Blitz|Jamie Rafn|Jeff Darling|Jeff Fleisig|Jeff Low|Jim Jenkins|JJ Adler|Joachim Back|Joe Public|Joe Pytka|John Mastromonaco|Johnny Green|Jon + Torey|Jono Holmes|Karim Huu Do|Lance Acord|Mark Gilbert|Mark Zibert|Martin De Thurah|Martin Granger|Martin Werner|Matt Atkinson|Matt Aselton|Matt Smukler|Matthew Swanson|Matthijs Van Heijningen|Michael Clowater|Neil Harris|Neil Tardio Jr.|Nick Ball|Noam Murro|Patrick Daughters|Pete Riski|Peter Darley Miller|Phil Morrison|Randy Krallman|Rocky Morton|Speck / Gordon|Steve Ayson|Steve Chase|Steve Miller|Steve Rogers|Stuart McIntyre|Ted Pauly|The Malloys|The Perlorian Brothers|Tim Godsall|Todd Field|Tom Kuntz|Tomas Jonsgarden|Twin|Yael Staav|Zach Math".split('|');
+const HERO=[0,1,3,4,6,10];
+const RENDER=location.search.includes('render');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-x,3);
+// build
+const reel=$('#reel');
+HERO.forEach(i=>{const im=new Image();im.src='assets/work/'+WORK[i][0]+'.jpg';im.alt='';reel.appendChild(im)});
+const g=$('#grid');
+WORK.forEach(w=>{const d=document.createElement('div');d.className='spot rv '+w[4];d.dataset.id=w[0];
+ d.innerHTML=`<div class="fr"><img loading="lazy" src="assets/work/${w[0]}.jpg" alt="${w[1]}"><span class="play">Play ▶</span></div><div class="cap"><b>${w[1]}</b><span>${w[2]}${w[3]?' · '+w[3]:''}</span></div>`;
+ d.onclick=()=>openLB(w[0]);g.appendChild(d)});
+const used=new Set(WORK.map(w=>w[2]));
+$('#names').innerHTML=DIRS.map(n=>`<li class="${[...used].some(u=>n.startsWith(u))?'hl':''}">${n}</li>`).join('');
+function openLB(id){if(RENDER)return;$('#lbin').innerHTML=`<iframe src="https://player.vimeo.com/video/${id}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;$('#lb').classList.add('on')}
+function closeLB(){$('#lb').classList.remove('on');$('#lbin').innerHTML=''}
+// live reel: a real Vimeo spot muted in the background, stills as poster
+if(!RENDER){const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+WORK[0][0]+'?background=1&muted=1&loop=1&dnt=1';f.allow='autoplay';f.title='Reel';f.onload=()=>setTimeout(()=>f.classList.add('on'),1500);reel.appendChild(f)}
+const SL=5;// seconds per still
+function update(t,y){
+ const vh=innerHeight;
+ // hero stills: crossfade + slow push
+ const ims=$$('#reel img'),n=ims.length,k=t/SL,i=Math.floor(k)%n,f=k-Math.floor(k);
+ ims.forEach((im,j)=>{let o=0;if(j===i)o=1;if(j===(i+1)%n)o=cl((f-.82)/.18);
+  const loc=((k-j)%n+n)%n;im.style.opacity=o;im.style.transform=`scale(${1+.06*Math.min(loc,1.2)}) translateX(${(j%2?-1:1)*loc*1.2}%)`});
+ const w=WORK[HERO[(f>.91?i+1:i)%n]];$('#nb').textContent=w[1];$('#nd').textContent='Dir. '+w[2]+(w[3]&&!w[3].startsWith('Agency')?' · '+w[3]:'');
+ $('#pbar').style.width=(f*100)+'%';
+ $('#hero .hcopy').style.transform=`translateY(${y*.25}px)`;$('#hero .hcopy').style.opacity=1-cl(y/(vh*.7));
+ // reveals
+ $$('.rv').forEach(el=>{const r=el.getBoundingClientRect(),p=ease(cl((vh-r.top)/(vh*.28)));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*40}px)`});
+ // counter
+ $$('.cnt').forEach(c=>{const r=c.getBoundingClientRect(),p=ease(cl((vh*.95-r.top)/(vh*.5)));c.textContent=Math.round(+c.dataset.to*p).toLocaleString('en-US')});
+ // hero-like colour on the spot nearest centre (for the recording)
+ if(RENDER)$$('.spot').forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('hot',Math.abs(r.top+r.height/2-vh/2)<r.height*.45)});
+ // credits roll
+ if(innerWidth>=900){const sec=$('#directors'),ul=$('#names'),p=cl((y-sec.offsetTop)/(sec.offsetHeight-vh));
+  ul.style.transform=`translateY(${vh*.55-p*(ul.scrollHeight-vh*.25)}px)`}
+}
+window.update=update;
+if(!RENDER){const t0=performance.now();(function loop(){update((performance.now()-t0)/1000,scrollY);requestAnimationFrame(loop)})()}
+else update(0,0);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+</script>
+</body>
+</html>
