@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FirstHold — redesign concept (rough)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f1e8;--paper2:#efe8db;--ink:#1a1f2b;--ink2:#4d5361;--mute:#8a8f9b;--line:rgba(26,31,43,.11);--navy:#10141d;--amber:#e3a94f;--amberD:#a8701c;--red:#c4553f;--green:#3f8a63}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--navy);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+#house{position:fixed;inset:0;z-index:-1;background:var(--navy)}
+#spot{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 700px at 50% 30%,rgba(246,241,232,.11),rgba(246,241,232,0) 70%)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+
+/* nav */
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:36px;padding:10px 10px 10px 24px;border-radius:16px;background:rgba(20,25,36,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(246,241,232,.10);color:var(--paper);transition:none}
+nav img{height:26px;display:block}
+nav .links{display:flex;gap:28px;font-size:15px;font-weight:500;opacity:.8}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:600;font-size:16px;background:var(--paper);color:var(--ink);white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.85}
+nav .btn{padding:11px 18px;font-size:15px}
+
+/* hero */
+#hero{position:relative;min-height:100vh;padding-top:150px;color:var(--paper);text-align:center;overflow:hidden}
+.eyebrow{font-size:13px;color:var(--amber)}
+h1{margin:22px auto 0;max-width:1020px;font-size:clamp(44px,6.2vw,92px);line-height:1.0;letter-spacing:-.045em;font-weight:700}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{margin:26px auto 0;max-width:640px;font-size:20px;line-height:1.5;color:rgba(246,241,232,.7)}
+.ctas{margin-top:34px;display:flex;gap:14px;justify-content:center}
+#stage{position:relative;height:520px;margin:56px auto 0;max-width:1180px}
+.doc{position:absolute;width:260px;padding:16px 18px;border-radius:12px;background:#222a39;border:1px solid rgba(246,241,232,.12);text-align:left;color:var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.doc .k{font-size:11px;color:var(--amber)}
+.doc .t{margin-top:8px;font-size:15px;font-weight:600}
+.doc .s{margin-top:4px;font-size:13px;color:rgba(246,241,232,.55)}
+.doc .bars{margin-top:10px;display:grid;gap:5px}
+.doc .bars i{display:block;height:6px;border-radius:3px;background:rgba(246,241,232,.13)}
+#rec{position:absolute;left:50%;top:40px;width:560px;margin-left:-280px;border-radius:18px;background:var(--paper);color:var(--ink);text-align:left;box-shadow:0 40px 100px rgba(0,0,0,.45),0 0 0 1px rgba(246,241,232,.2)}
+#rec .hd{padding:24px 28px 18px;border-bottom:1px solid var(--line)}
+#rec .k{font-size:11px;color:var(--amberD)}
+#rec .t{margin-top:8px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+#rec .s{margin-top:3px;font-size:14px;color:var(--ink2)}
+.rr{position:relative;display:flex;justify-content:space-between;align-items:center;padding:0 28px;height:50px;border-bottom:1px solid var(--line);font-size:15px}
+.rr:last-child{border-bottom:0}
+.rr .l{color:var(--ink2)}
+.rr .v{font-weight:700;position:relative}
+.rr .hl{position:absolute;inset:0;background:var(--amber);opacity:0}
+.rr>*{position:relative}
+.dash{color:var(--mute);font-weight:500}
+
+/* logos */
+#logos{padding:30px 0 120px;color:var(--paper);text-align:center}
+#logos .mono{font-size:12px;opacity:.55}
+.lg{margin-top:28px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 54px}
+.lg img{height:34px;width:auto;object-fit:contain;opacity:.7}
+
+/* story */
+#story{position:relative;height:760vh}
+#sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.sgrid{display:grid;grid-template-columns:420px 1fr;gap:72px;align-items:center;width:100%}
+.shead .mono{font-size:12px;color:var(--amberD)}
+.shead h2{margin-top:14px;font-size:46px;line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.steps{position:relative;margin-top:34px;padding-left:22px}
+.step{position:relative;padding:11px 0}
+.step .n{font-size:12px;color:var(--mute);display:inline-block;width:34px}
+.step .nm{font-size:19px;font-weight:600;color:var(--mute)}
+.step .ln{font-size:15px;line-height:1.45;color:var(--ink2);max-width:330px;overflow:hidden;height:0;opacity:0}
+#ind{position:absolute;left:0;top:0;width:3px;border-radius:2px;background:var(--amber)}
+#panel{position:relative;height:540px;border-radius:22px;background:#fffdf8;border:1px solid var(--line);box-shadow:0 30px 80px rgba(26,31,43,.12);overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line)}
+.ph .a{font-weight:700;font-size:17px}
+.ph .b{font-size:12px;color:var(--mute)}
+.chipst{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--paper2);font-size:13px;font-weight:700}
+.chipst i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.pn{position:absolute;left:0;right:0;top:66px;bottom:0;padding:22px 26px}
+.pt{font-size:12px;color:var(--mute);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:11px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+tr.hot td{background:rgba(227,169,79,.16)}
+.tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;background:var(--paper2)}
+.tag.am{background:rgba(227,169,79,.25);color:#7a4f0f}
+.tag.gr{background:rgba(63,138,99,.14);color:var(--green)}
+.tag.rd{background:rgba(196,85,63,.13);color:var(--red)}
+.mail{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--paper);margin-bottom:16px}
+.mail .ic{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:15px;flex:none}
+.mail b{display:block;font-size:15px}
+.mail span{font-size:14px;color:var(--ink2)}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.bar .tr{height:12px;border-radius:6px;background:var(--paper2);overflow:hidden}
+.bar .fl{height:100%;border-radius:6px;background:var(--ink);width:0}
+.bar.amb .fl{background:var(--amber)}
+.bar .r{text-align:right;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.kpi{padding:16px;border-radius:14px;background:var(--paper)}
+.kpi .l{font-size:12px;color:var(--mute)}
+.kpi .v{margin-top:6px;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.kpi .s{margin-top:2px;font-size:13px;color:var(--ink2)}
+.flag{display:flex;gap:14px;padding:16px 18px;border-radius:14px;background:rgba(196,85,63,.08);border:1px solid rgba(196,85,63,.25);margin-bottom:14px}
+.flag b{display:block;color:var(--red);font-size:16px}
+.flag span{font-size:14px;color:var(--ink2)}
+.ok{background:rgba(63,138,99,.08);border-color:rgba(63,138,99,.25)}
+.ok b{color:var(--green)}
+
+/* intelligence */
+#intel{padding:140px 0 120px}
+.sec-h{max-width:760px}
+.sec-h .mono{font-size:12px;color:var(--amberD)}
+.sec-h h2{margin-top:14px;font-size:clamp(36px,4.4vw,60px);line-height:1.03;letter-spacing:-.04em;font-weight:700}
+.sec-h p{margin-top:18px;font-size:19px;line-height:1.55;color:var(--ink2)}
+.icards{margin-top:56px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.ic{padding:26px;border-radius:20px;background:#fffdf8;border:1px solid var(--line)}
+.ic .mono{font-size:11px;color:var(--mute)}
+.ic h3{margin-top:12px;font-size:22px;letter-spacing:-.02em}
+.ic p{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.ic .big{margin-top:14px;font-size:54px;font-weight:800;letter-spacing:-.04em}
+.ic .up{color:var(--green);font-weight:700;font-size:14px}
+.ic.warn{border-color:rgba(196,85,63,.35)}
+.ic.warn .mono{color:var(--red)}
+.ic .hold{margin-top:16px;display:inline-block;padding:8px 14px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px}
+
+/* audience */
+#who{padding:40px 0 150px}
+.aud{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.au{padding:30px;border-radius:20px;background:var(--paper2);min-height:250px;display:flex;flex-direction:column}
+.au h3{font-size:28px;letter-spacing:-.03em}
+.au p{margin-top:12px;font-size:16px;line-height:1.5;color:var(--ink2);flex:1}
+.au a{margin-top:20px;font-weight:700;font-size:15px}
+
+/* cta */
+#cta{min-height:100vh;display:flex;align-items:center;text-align:center;color:var(--paper)}
+#cta h2{font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.045em;font-weight:700}
+#cta p{margin:22px auto 0;max-width:600px;font-size:19px;line-height:1.5;color:rgba(246,241,232,.68)}
+footer{padding:40px 0 50px;color:rgba(246,241,232,.5);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer img{height:22px}
+.rv{will-change:auto}
+
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  nav{width:calc(100% - 24px);gap:12px;justify-content:space-between}
+  nav .links{display:none}
+  #hero{padding-top:120px}
+  .ctas{flex-direction:column;align-items:center}
+  #stage{height:460px}
+  #rec{width:330px;margin-left:-165px}
+  .doc{width:200px}
+  #story{height:auto}
+  #sticky{position:static;height:auto;display:block;padding:60px 0}
+  .sgrid{grid-template-columns:1fr;gap:28px}
+  .steps{display:none}
+  #panel{height:auto;background:none;border:0;box-shadow:none;overflow:visible}
+  #panel .ph{display:none}
+  .pn{position:relative;top:0;opacity:1!important;transform:none!important;margin-bottom:22px;background:#fffdf8;border:1px solid var(--line);border-radius:18px;overflow-x:auto}
+  .pn .mob{display:block!important;font-weight:700;font-size:20px;margin-bottom:12px}
+  .icards,.aud{grid-template-columns:1fr}
+  table{font-size:14px}
+  td,th{padding:10px 6px}
+  .kpis{grid-template-columns:1fr}
+}
+.mob{display:none}
+@media (prefers-reduced-motion:reduce){.doc{display:none}}
+</style></head>
+<body>
+<div id="house"></div><div id="spot"></div>
+
+<nav>
+  <img id="navlogo" src="assets/logo.png" alt="FirstHold">
+  <div class="links"><a href="#story">Platform</a><a href="#intel">Intelligence</a><a href="https://firsthold.cc/managers">Managers</a><a href="https://firsthold.cc/artists">Artists</a></div>
+  <a class="btn" href="#cta">Book a demo</a>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="eyebrow mono">The operating platform for live touring</div>
+    <h1>The business of live, <em>without</em> the data entry.</h1>
+    <p class="lede">FirstHold turns avails, offers, contracts and ticket counts into one living record for every show, from first hold to final payment.</p>
+    <div class="ctas"><a class="btn" href="#cta">Book a demo</a><a class="btn ghost" href="#story">See how it works</a></div>
+    <div id="stage">
+      <div class="doc" id="d0"><div class="k mono">Email · avails</div><div class="t">“MV avails, Oct?”</div><div class="s">Jess Okafor · Fri 10/16 open, third hold</div></div>
+      <div class="doc" id="d1"><div class="k mono">PDF · offer</div><div class="t">The Larkspur, Chicago</div><div class="s">$5,000 vs 85% of net</div><div class="bars"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div></div>
+      <div class="doc" id="d2"><div class="k mono">Report · tickets</div><div class="t">Ticket count received</div><div class="s">612 of 800 sold</div><div class="bars"><i style="width:77%"></i><i style="width:55%"></i></div></div>
+      <div class="doc" id="d3"><div class="k mono">Statement · settlement</div><div class="t">Settlement received</div><div class="s">Artist walkout $6,379</div></div>
+      <div id="rec">
+        <div class="hd"><div class="k mono">Show record · SR-1016</div><div class="t">Marlow Vane · The Larkspur</div><div class="s">Chicago, IL · Fri 10/16/2026 · 800 cap</div></div>
+        <div class="rr" data-at="1.3"><span class="hl"></span><span class="l">Hold</span><span class="v" data-v="3H">—</span></div>
+        <div class="rr" data-at="2.3"><span class="hl"></span><span class="l">Deal</span><span class="v" data-v="$5,000 vs 85% of net">—</span></div>
+        <div class="rr" data-at="3.3"><span class="hl"></span><span class="l">Contract</span><span class="v" data-v="Fully signed">—</span></div>
+        <div class="rr" data-at="4.3"><span class="hl"></span><span class="l">Tickets sold</span><span class="v" data-v="T">—</span></div>
+        <div class="rr" data-at="5.3"><span class="hl"></span><span class="l">Artist walkout</span><span class="v" data-v="$6,379">—</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="logos">
+  <div class="mono">Trusted by the live industry’s best</div>
+  <div class="lg">
+    <img src="assets/atlas.png" alt="">
+    <img src="assets/anniversary.png" alt="">
+    <img src="assets/mpi.png" alt="">
+    <img src="assets/goldengate.png" alt="">
+    <img src="assets/leave-home-booking.png" alt="">
+    <img src="assets/works-entertainment.png" alt="">
+    <img src="assets/anchor-touring.png" alt="">
+  </div>
+</section>
+
+<section id="story">
+  <div id="sticky"><div class="wrap" style="width:100%"><div class="sgrid">
+    <div class="shead">
+      <div class="mono">One show, start to finish</div>
+      <h2>Every show. One living record.</h2>
+      <div class="steps" id="steps"><div id="ind"></div></div>
+    </div>
+    <div id="panel">
+      <div class="ph"><div><div class="a">Marlow Vane · Spring ’27</div><div class="b mono">Lakeshore Live · 4 artists</div></div><div class="chipst"><i></i><span id="stat">3H</span></div></div>
+
+      <div class="pn"><div class="mob">Avails &amp; holds</div><div class="pt mono">Availability captured and routing updated</div>
+        <div class="mail"><div class="ic">✉</div><div><b>“MV avails, Oct?” · Jess Okafor</b><span>Read by FirstHold. Five dates updated, no copy and paste.</span></div></div>
+        <table><tr><th>Date</th><th>Market</th><th>Hold</th></tr>
+        <tr class="a1"><td>Wed 10/14</td><td>Detroit</td><td><span class="tag gr">Confirmed</span></td></tr>
+        <tr class="a1"><td>Thu 10/15</td><td>Evanston</td><td><span class="tag">Open</span></td></tr>
+        <tr class="a1 hot"><td>Fri 10/16</td><td>Chicago</td><td><span class="tag am">3H</span></td></tr>
+        <tr class="a1"><td>Sat 10/17</td><td>Milwaukee</td><td><span class="tag am">1H</span></td></tr>
+        <tr class="a1"><td>Sun 10/18</td><td>Minneapolis</td><td><span class="tag gr">Confirmed</span></td></tr></table></div>
+
+      <div class="pn"><div class="mob">Routing</div><div class="pt mono">Routing grid · Mar 11 – Mar 27, 2027 · saved</div>
+        <table><tr><th>Date</th><th>Market</th><th>Venue</th><th>Cap</th><th>Hold</th><th>Deal</th></tr>
+        <tr class="a1"><td>03/11</td><td>Evanston, IL</td><td>Studio Nine</td><td>250</td><td><span class="tag am">1H</span></td><td>$1,500 flat</td></tr>
+        <tr class="a1 hot"><td>03/12</td><td>Chicago, IL</td><td>The Larkspur</td><td>800</td><td><span class="tag gr">Confirmed</span></td><td>$5,000 vs 85%</td></tr>
+        <tr class="a1"><td>03/13</td><td>Milwaukee, WI</td><td>Ember Back Room</td><td>400</td><td><span class="tag gr">Confirmed</span></td><td>$2,000 vs 80%</td></tr>
+        <tr class="a1"><td>03/14</td><td>Minneapolis, MN</td><td>Copperline</td><td>650</td><td><span class="tag gr">Confirmed</span></td><td>$4,000 vs 85%</td></tr>
+        <tr class="a1"><td>03/16</td><td>Detroit, MI</td><td>Club Vela</td><td>300</td><td><span class="tag gr">Confirmed</span></td><td>$1,800 vs 85%</td></tr>
+        <tr class="a1"><td>03/24</td><td>Washington, DC</td><td>Grey Fox</td><td>700</td><td><span class="tag am">2H</span></td><td>$3,200 vs 85%</td></tr>
+        <tr class="a1"><td>03/26</td><td>Cambridge, MA</td><td>The Ashford</td><td>525</td><td><span class="tag rd">Challenged</span></td><td>$3,000 vs 80%</td></tr></table></div>
+
+      <div class="pn"><div class="mob">Offers</div><div class="pt mono">Three offers · Fri 03/12/2027 · Chicago, IL · guarantee</div>
+        <div class="bar amb"><span><b>The Larkspur</b></span><div class="tr"><div class="fl" data-w="100"></div></div><span class="r">$5,000</span></div>
+        <div class="bar"><span><b>Wavelength</b></span><div class="tr"><div class="fl" data-w="90"></div></div><span class="r">$4,500</span></div>
+        <div class="bar"><span><b>Kingsley Hall</b></span><div class="tr"><div class="fl" data-w="70"></div></div><span class="r">$3,500</span></div>
+        <div class="flag" style="margin-top:22px"><div><b>Market competition</b><span>Neon Fathom plays Wavelength the same night, with overlapping fans.</span></div></div></div>
+
+      <div class="pn"><div class="mob">Contracts</div><div class="pt mono">Contracts &amp; deposits</div>
+        <table><tr><th>Venue</th><th>Date</th><th>Deal</th><th>Status</th></tr>
+        <tr class="a1 hot"><td>The Larkspur</td><td>03/12/2027</td><td>$5,000 vs 85% of net</td><td><span class="tag am">Ready to draft</span></td></tr>
+        <tr class="a1"><td>Copperline</td><td>03/14/2027</td><td>$4,000 vs 85% of net</td><td><span class="tag">Out for signature</span></td></tr>
+        <tr class="a1"><td>Shoreline Ballroom</td><td>03/18/2027</td><td>$3,000 vs 85% of net</td><td><span class="tag gr">Fully executed</span></td></tr>
+        <tr class="a1"><td>The Ashford</td><td>12/04/2026</td><td>$3,000 vs 80% of net</td><td><span class="tag rd">Markups requested</span></td></tr>
+        <tr class="a1"><td>Exchange Hall</td><td>01/23/2027</td><td>$4,500 vs 85% of net</td><td><span class="tag">1 of 2 signed</span></td></tr></table></div>
+
+      <div class="pn"><div class="mob">Ticket counts</div><div class="pt mono">63.8% sold across 9 shows · 3,764 of 5,900</div>
+        <div class="bar amb"><span><b>The Larkspur</b></span><div class="tr"><div class="fl" data-w="77"></div></div><span class="r">77% · Ahead</span></div>
+        <div class="bar"><span><b>Club Vela</b></span><div class="tr"><div class="fl" data-w="100"></div></div><span class="r">Sold out</span></div>
+        <div class="bar"><span><b>Copperline</b></span><div class="tr"><div class="fl" data-w="70"></div></div><span class="r">70%</span></div>
+        <div class="bar"><span><b>Exchange Hall</b></span><div class="tr"><div class="fl" data-w="66"></div></div><span class="r">66%</span></div>
+        <div class="bar"><span><b>Shoreline Ballroom</b></span><div class="tr"><div class="fl" data-w="62"></div></div><span class="r">62%</span></div>
+        <div class="bar"><span><b>Ember Back Room</b></span><div class="tr"><div class="fl" data-w="47" style="background:var(--red)"></div></div><span class="r" style="color:var(--red)">47%</span></div>
+        <div class="bar"><span><b>Millstone</b></span><div class="tr"><div class="fl" data-w="43" style="background:var(--red)"></div></div><span class="r" style="color:var(--red)">43%</span></div></div>
+
+      <div class="pn"><div class="mob">Settlement</div><div class="pt mono">Settlements · checked against the deal</div>
+        <div class="flag"><div><b>$4,250 discrepancy identified</b><span>Over-cap marketing on 3 settlements. Review lines →</span></div></div>
+        <table><tr><th>Show</th><th>Venue</th><th>Flags</th><th>Artist walk</th></tr>
+        <tr class="a1"><td>10/18/2026</td><td>Copperline</td><td><span class="tag rd">2 flags</span></td><td>$5,959</td></tr>
+        <tr class="a1"><td>10/17/2026</td><td>Ember Back Room</td><td><span class="tag gr">Clean</span></td><td>$2,788</td></tr>
+        <tr class="a1 hot"><td>10/16/2026</td><td>The Larkspur</td><td><span class="tag rd">2 flags</span></td><td>$6,379</td></tr>
+        <tr class="a1"><td>10/12/2026</td><td>Club Vela</td><td><span class="tag am">1 flag</span></td><td>$3,135</td></tr></table></div>
+
+      <div class="pn"><div class="mob">Payments</div><div class="pt mono">Payments · this month</div>
+        <div class="kpis"><div class="kpi"><div class="l">Guarantees booked</div><div class="v cnt" data-n="52300">$52,300</div><div class="s">+$6,000 this week</div></div>
+        <div class="kpi"><div class="l">Received this month</div><div class="v cnt" data-n="18750">$18,750</div><div class="s">All reconciled</div></div>
+        <div class="kpi"><div class="l">Tickets sold</div><div class="v cnt" data-n="3764" data-p="">3,764</div><div class="s">64% of capacity</div></div></div>
+        <div class="flag ok"><div><b>$12,500 deposit received and reconciled</b><span>Matched to INV-0431 automatically.</span></div></div></div>
+    </div>
+  </div></div></div>
+</section>
+
+<section id="intel"><div class="wrap">
+  <div class="sec-h rv"><div class="mono">Intelligence</div><h2>It doesn’t just store the show. It watches it.</h2><p>Every hold, offer and count feeds the same record, so FirstHold can see what a spreadsheet can’t: conflicts, demand and the gaps in a run.</p></div>
+  <div class="icards">
+    <div class="ic warn rv"><div class="mono">Radius check · conflict</div><h3>The Studio Nine hold breaks the radius.</h3><p>The Evanston hold on 3/11 breaks The Larkspur’s 75 mi / 60-day radius. Release it or ask Lakeshore Live for an exception.</p></div>
+    <div class="ic rv"><div class="mono">Streaming signal · Chicago</div><div class="big cnt" data-n="48.2" data-k="K">48.2K</div><p>monthly listeners here · #1 market for Marlow Vane</p><div class="up">▲ 12% · 90 days</div></div>
+    <div class="ic rv"><div class="mono">Fill Wed 3/17</div><h3>Ann Arbor, MI · The Ferry</h3><p>5.2K listeners · 43 mi from Detroit · college market</p><span class="hold">+ Hold</span></div>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <div class="sec-h rv"><div class="mono">Who it’s for</div><h2>Built from the inside of the business.</h2></div>
+  <div class="aud">
+    <div class="au rv"><h3>Booking agencies</h3><p>Routing, offers and contracts for every artist on the roster, in one place, without rebuilding the grid each week.</p><a href="#cta">See the agency view →</a></div>
+    <div class="au rv"><h3>Artist managers</h3><p>Know where every show stands and what it will earn, before the settlement lands.</p><a href="https://firsthold.cc/managers">For managers →</a></div>
+    <div class="au rv"><h3>Independent artists</h3><p>Book, contract and settle your own tour with the same tools as the agencies.</p><a href="https://firsthold.cc/artists">For artists →</a></div>
+  </div>
+</div></section>
+
+<section id="cta"><div class="wrap" style="width:100%">
+  <div class="rv"><div class="eyebrow mono">Doors open</div><h2 style="margin-top:20px">Focus on decision-making,<br>not data entry.</h2><p>See your own tour as one living record. A 30-minute walkthrough with the team.</p><div class="ctas"><a class="btn" href="https://firsthold.cc/">Book a demo</a></div></div>
+</div></section>
+<footer><div class="wrap"><img src="assets/logo.png" alt="FirstHold"><span>Redesign concept, rough first pass. Product data shown is FirstHold’s own demo data.</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out=x=>1-Math.pow(1-cl(x),3);
+const sp=(x,d=.5)=>{x/=d;if(x<=0)return 0;return 1-Math.exp(-7*x)*(Math.cos(5*x)+1.4*Math.sin(5*x))};
+const mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`;
+const NAVY=[16,20,29],PAPER=[246,241,232];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+const STEPS=[['Avails & holds','Holds and avails read straight from the inbox and placed on the calendar.','3H'],
+['Routing','Routing grids that update themselves as new information comes in.','3H'],
+['Offers','Know what every offer is really worth before committing to a deal.','Offer received'],
+['Contracts','From confirmed to contracted in minutes, from your own templates.','Confirmed'],
+['Ticket counts','Counts collected automatically, with pacing against comparable shows.','612 of 800'],
+['Settlement','Every settlement checked against the deal terms, discrepancies surfaced.','2 flags'],
+['Payments','Deposits and balances matched to invoices automatically.','Reconciled']];
+const stepsEl=$('#steps');
+STEPS.forEach((s,i)=>{const d=document.createElement('div');d.className='step';d.innerHTML=`<span class="n mono">0${i+1}</span><span class="nm">${s[0]}</span><div class="ln">${s[1]}</div>`;stepsEl.appendChild(d)});
+const panels=$$('.pn'),stepEls=$$('.step');
+const fmt=(n,k)=>k?n.toFixed(1)+k:(n>=1000?'$'+Math.round(n).toLocaleString('en-US'):Math.round(n).toLocaleString('en-US'));
+
+function heroAnim(t){
+  const L=8,T=t%L;
+  const docs=[['#d0',-470,-10,.0],['#d1',470,30,.35],['#d2',-450,250,.7],['#d3',450,280,1.05]];
+  const W=$('#stage').clientWidth,cx=W/2;
+  docs.forEach(([id,x,y,d])=>{const e=$(id),w=e.offsetWidth;
+    const a=sp(T-d,.7);const absorb=io((T-(1.3+d*1.0+0.2))/.6);
+    const tx=lerp(x*1.25,x,cl(a,0,1.05)),ty=y;
+    const fx=lerp(cx+tx-w/2,cx-w/2,absorb),fy=lerp(ty+40,140,absorb);
+    e.style.transform=`translate(${fx}px,${fy}px) scale(${lerp(1,.4,absorb)})`;
+    e.style.opacity=cl(a*1.4)*(1-cl(absorb*1.6))*(1-cl((T-7.4)/.5));});
+  const rec=$('#rec');const ri=sp(T-.1,.6);rec.style.transform=`translateY(${(1-ri)*30}px)`;rec.style.opacity=cl(ri*1.5)*(1-cl((T-7.5)/.5));
+  $$('#rec .rr').forEach(r=>{const at=+r.dataset.at+.4,v=r.querySelector('.v'),hl=r.querySelector('.hl');
+    const on=T>=at;let txt=r.querySelector('.v').dataset.v;
+    if(txt==='T')txt=Math.round(612*out((T-at)/.9))+' of 800';
+    v.textContent=on?txt:'—';v.className='v'+(on?'':' dash');
+    const k=sp(T-at,.45);v.style.transform=on?`translateY(${(1-k)*10}px)`:'none';v.style.opacity=on?cl(k*1.5):1;
+    hl.style.opacity=on?.5*(1-cl((T-at)/.9)):0;});
+}
+
+function update(t,y){
+  const vh=innerHeight,mob=innerWidth<900;
+  // house lights: dark hero -> paper -> dark at the end
+  const story=$('#story'),cta=$('#cta');
+  const up=cl((y-vh*.55)/(vh*.7));
+  const ctaTop=cta.offsetTop;const down=cl((y+vh*.55-ctaTop)/(vh*.4));
+  const k=up*(1-down);
+  $('#house').style.background=mix(NAVY,PAPER,k);$('#spot').style.opacity=1-k;
+  const nav=$('nav');nav.style.background=k>.5?'rgba(246,241,232,.72)':'rgba(20,25,36,.55)';nav.style.color=k>.5?'#1a1f2b':'#f6f1e8';
+  nav.style.borderColor=k>.5?'rgba(26,31,43,.10)':'rgba(246,241,232,.10)';
+  $('#navlogo').style.filter=k>.5?'invert(1)':'none';nav.querySelector('.btn').className='btn'+(k>.5?' dark':'');
+  $('#logos').style.color=mix(PAPER,[26,31,43],k);$$('.lg img').forEach(i=>{i.style.filter=k>.5?'grayscale(1) contrast(1.2)':'grayscale(1) invert(1)';i.style.mixBlendMode=k>.5?'multiply':'screen'});
+  if(!reduce)heroAnim(t);
+  // story
+  if(!mob){
+    const st=story.offsetTop,len=story.offsetHeight-vh;const p=cl((y-st)/len)*STEPS.length;
+    const idx=Math.min(STEPS.length-1,Math.floor(p));
+    panels.forEach((e,i)=>{const f=p-i;const inn=i==0?1:cl((f+.08)/.16),outk=i==STEPS.length-1?0:cl((f-.92)/.16);
+      e.style.opacity=inn*(1-outk);e.style.transform=`translateY(${(1-inn)*28-outk*28}px)`;e.style.visibility=(inn*(1-outk))>0?'visible':'hidden';
+      const loc=cl(f);
+      e.querySelectorAll('.a1').forEach((r,j)=>{const kk=out((loc-.02-j*.035)/.12);r.style.opacity=kk;r.style.transform=`translateX(${(1-kk)*14}px)`});
+      e.querySelectorAll('.fl').forEach((b,j)=>{b.style.width=(+b.dataset.w*out((loc-.05-j*.04)/.3))+'%'});
+      e.querySelectorAll('.cnt').forEach(c=>{c.textContent=fmt(+c.dataset.n*out((loc-.05)/.35),c.dataset.k)});
+    });
+    $('#stat').textContent=STEPS[idx][2];
+    let pos=0;for(let i=1;i<STEPS.length;i++)pos+=io((p-i+.1)/.2);
+    stepEls.forEach((e,i)=>{const a=cl(1-Math.abs(pos-i));e.querySelector('.nm').style.color=mix([138,143,155],[26,31,43],a);
+      const ln=e.querySelector('.ln');ln.style.height=(a*46)+'px';ln.style.opacity=a;ln.style.marginTop=(a*6)+'px'});
+    const top=stepEls[0].offsetTop;let yy=top,acc=[];stepEls.forEach(e=>acc.push(e.offsetTop));
+    const i0=Math.floor(cl(pos,0,6)),fr=pos-i0;const ytop=lerp(acc[i0],acc[Math.min(6,i0+1)],fr);
+    $('#ind').style.top=(ytop+12)+'px';$('#ind').style.height=(stepEls[Math.round(cl(pos,0,6))].offsetHeight-24)+'px';
+  }
+  // reveals
+  $$('.rv').forEach((e,i)=>{const r=e.getBoundingClientRect();const kk=out((vh-r.top)/(vh*.32));e.style.opacity=kk;e.style.transform=`translateY(${(1-kk)*36}px)`});
+  $$('#intel .cnt').forEach(c=>{const r=c.getBoundingClientRect();c.textContent=fmt(+c.dataset.n*out((vh-r.top)/(vh*.5)),c.dataset.k)});
+}
+window.update=update;
+if(innerWidth<900)$$('.fl').forEach(b=>b.style.width=b.dataset.w+'%');
+if(!/render/.test(location.search)){const t0=performance.now();(function loop(){update((performance.now()-t0)/1000,scrollY);requestAnimationFrame(loop)})()}
+else update(0,0);
+</script>
+</body></html>
