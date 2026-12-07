@@ -1,0 +1,135 @@
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> AssetEscrow.sol
+> ComplianceRegistry.sol
+> mocks/AssetEscrowV2.sol
+> mocks/AttackTokens.sol
+> mocks/MockAsset.sol
+> mocks/MockStablecoin.sol
+
+Compilation:
+============
+
+Generating typings for: 50 artifacts in dir: typechain-types for target: ethers-v6
+Successfully generated 140 typings!
+Compiled 48 Solidity files successfully (evm target: cancun).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+
+
+  Security: reentrancy via a malicious stablecoin
+    ✔ re-entering settle during settle payout is blocked (106ms)
+    ✔ re-entering refund during settle payout is blocked
+    ✔ re-entering cancel during settle payout is blocked
+    ✔ re-entering during a refund payout is blocked; buyer paid once
+
+  Security: fee-on-transfer token is rejected
+    ✔ buy reverts with TransferAmountMismatch
+
+  Fee rounding at the edges
+    ✔ quoteFee rounds down and never loses dust
+    ✔ 1-unit deal at max fee settles with zero fee and full proceeds (42ms)
+    ✔ huge price near the overflow edge reverts cleanly instead of wrapping
+
+  Property tests (randomised, seeded)
+    ✔ fee + proceeds == price for 300 random (price, bps) pairs (267ms)
+    ✔ random deals: settlement pays exactly, deadlines enforced exactly (566ms)
+
+  Invariant run (random action sequence, checked after every step)
+    ✔ holds escrow == sum(open deals), in == out + escrowed, no double settlement (2258ms)
+
+  AssetEscrow: initialization and upgrades
+    ✔ initializes state and roles
+    ✔ cannot be initialized twice
+    ✔ implementation contract is locked
+    ✔ rejects zero addresses and excessive fee at init
+    ✔ ADMIN upgrades to V2 and state survives (63ms)
+    ✔ non-admin cannot upgrade
+
+  AssetEscrow: list
+    ✔ custodies the asset, snapshots the fee and emits Listed
+    ✔ reverts for non-allowlisted seller
+    ✔ reverts on zero asset, zero price, bad windows
+    ✔ reverts when seller does not own the token
+    ✔ reverts when the asset contract does not actually transfer
+    ✔ reverts when paused
+    ✔ later fee changes do not affect an existing listing (48ms)
+
+  AssetEscrow: buy
+    ✔ pulls funds, sets deadline, emits Funded
+    ✔ emits Funded with deadline
+    ✔ reverts on unknown deal, already funded, cancelled
+    ✔ reverts when seller buys own listing
+    ✔ reverts for non-allowlisted buyer, and after allowlist revocation
+    ✔ reverts on price mismatch
+    ✔ reverts when paused
+    ✔ reverts without allowance or balance
+
+  AssetEscrow: settle
+    ✔ atomically moves asset, proceeds and fee (53ms)
+    ✔ buyer may accept early
+    ✔ allowed exactly at the deadline, not after
+    ✔ reverts after the deadline
+    ✔ reverts for third parties, wrong status, twice
+    ✔ reverts on a listed (unfunded) deal
+    ✔ reverts when paused (44ms)
+    ✔ zero fee skips the treasury transfer (43ms)
+
+  AssetEscrow: cancel
+    ✔ returns the asset to the seller
+    ✔ works while paused (exit path)
+    ✔ reverts for non-seller and after purchase
+
+  AssetEscrow: refund
+    ✔ after the deadline returns funds to buyer and asset to seller (54ms)
+    ✔ works while paused (pause never traps funds)
+    ✔ reverts before or at the deadline
+    ✔ reverts for non-buyer and wrong status
+
+  AssetEscrow: disputes
+    ✔ either party can raise; deal freezes
+    ✔ reverts for outsiders, wrong status, after deadline, when paused
+    ✔ arbiter releases to buyer (settles) (43ms)
+    ✔ arbiter refunds buyer, even after the deadline and while paused
+    ✔ only ARBITER, only on disputed deals
+
+  AssetEscrow: admin and roles
+    ✔ fee updates within cap
+    ✔ treasury updates
+    ✔ COMPLIANCE role swaps the registry; admin cannot
+    ✔ pause and unpause are admin only
+    ✔ ADMIN administers ARBITER; arbiter cannot grant roles
+
+  ComplianceRegistry
+    ✔ only COMPLIANCE_ROLE sets the allowlist
+    ✔ rejects zero admin
+
+
+  59 passing (4s)
+
+-------------------------|----------|----------|----------|----------|----------------|
+File                     |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+-------------------------|----------|----------|----------|----------|----------------|
+ contracts/              |      100 |    97.17 |      100 |      100 |                |
+  AssetEscrow.sol        |      100 |       97 |      100 |      100 |                |
+  ComplianceRegistry.sol |      100 |      100 |      100 |      100 |                |
+ contracts/mocks/        |    89.47 |      100 |     87.5 |    91.67 |                |
+  AssetEscrowV2.sol      |      100 |      100 |      100 |      100 |                |
+  AttackTokens.sol       |    93.33 |      100 |       90 |       95 |             24 |
+  MockAsset.sol          |      100 |      100 |      100 |      100 |                |
+  MockStablecoin.sol     |       50 |      100 |    66.67 |       50 |             11 |
+-------------------------|----------|----------|----------|----------|----------------|
+All files                |    97.98 |    97.37 |    94.87 |    98.51 |                |
+-------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

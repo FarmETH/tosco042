@@ -1,0 +1,29 @@
+block  event               args
+5      Upgraded             implementation=0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+5      RoleAdminChanged     role=0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775 previousAdminRole=0x0000000000000000000000000000000000000000000000000000000000000000 newAdminRole=0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775
+5      RoleAdminChanged     role=0xbb08418a67729a078f87bbc8d02a770929bb68f5bfdf134ae2ead6ed38e2f4ae previousAdminRole=0x0000000000000000000000000000000000000000000000000000000000000000 newAdminRole=0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775
+5      RoleAdminChanged     role=0x442a94f1a1fac79af32856af2a64f63648cfa2ef3b98610a5bb7cbec4cee6985 previousAdminRole=0x0000000000000000000000000000000000000000000000000000000000000000 newAdminRole=0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775
+5      RoleGranted          role=0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775 account=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 sender=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+       ALERT  role change -> verify against change ticket
+5      Initialized          version=1
+6      RoleGranted          role=0xbb08418a67729a078f87bbc8d02a770929bb68f5bfdf134ae2ead6ed38e2f4ae account=0x70997970C51812dc3A010C7d01b50e0d17dc79C8 sender=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+       ALERT  role change -> verify against change ticket
+7      RoleGranted          role=0x442a94f1a1fac79af32856af2a64f63648cfa2ef3b98610a5bb7cbec4cee6985 account=0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC sender=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+       ALERT  role change -> verify against change ticket
+20     Listed               dealId=1 seller=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 asset=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 tokenId=1 price=250000000000 feeBps=100 deliveryWindow=604800
+21     Funded               dealId=1 buyer=0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc price=250000000000 deadline=1797253617
+22     Settled              dealId=1 seller=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 buyer=0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc sellerProceeds=247500000000 fee=2500000000
+23     Listed               dealId=2 seller=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 asset=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 tokenId=2 price=120000000000 feeBps=100 deliveryWindow=259200
+24     Funded               dealId=2 buyer=0x976EA74026E726554dB657fA54763abd0C3a0aa9 price=120000000000 deadline=1796908020
+25     DisputeRaised        dealId=2 raisedBy=0x976EA74026E726554dB657fA54763abd0C3a0aa9
+       ALERT  dispute opened on deal 2 -> page arbiter
+26     DisputeResolved      dealId=2 arbiter=0x70997970C51812dc3A010C7d01b50e0d17dc79C8 releasedToBuyer=false
+26     Refunded             dealId=2 buyer=0x976EA74026E726554dB657fA54763abd0C3a0aa9 amount=120000000000
+       WATCH  refund on deal 2 -> check seller delivery SLA
+27     Listed               dealId=3 seller=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 asset=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512 tokenId=3 price=80000000000 feeBps=100 deliveryWindow=86400
+28     Funded               dealId=3 buyer=0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc price=80000000000 deadline=1796735224
+30     Refunded             dealId=3 buyer=0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc amount=80000000000
+       WATCH  refund on deal 3 -> check seller delivery SLA
+
+reconciliation  totalIn=450000000000 totalOut=450000000000 escrowed=0 balance=0  OK
+treasury fees   2500000000

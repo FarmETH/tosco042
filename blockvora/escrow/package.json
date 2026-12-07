@@ -1,0 +1,28 @@
+{
+  "name": "blockvora-asset-escrow",
+  "version": "1.0.0",
+  "description": "RWA escrow and settlement (sample)",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "gas": "REPORT_GAS=true hardhat test",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "simulate": "hardhat run scripts/simulate.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@openzeppelin/contracts-upgradeable": "^5.6.1",
+    "@openzeppelin/hardhat-upgrades": "^3.9.1",
+    "@types/node": "^26.6.11",
+    "hardhat": "^2.30.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.6"
+  },
+  "private": true
+}
