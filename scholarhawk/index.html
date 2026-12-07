@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScholarHawk guides: first pass in 44 minutes</title>
+<style>
+:root{--navy:#14213d;--green:#2f5d3a;--cream:#f4ecd8;--gold:#d9a53a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--navy)}
+header{padding:48px 24px 24px;max-width:1200px;margin:auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 12px}
+p{max-width:720px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:1200px;margin:0 auto;padding:12px 24px 40px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px -18px rgba(20,33,61,.5)}
+.card video{width:100%;border-radius:10px;display:block;background:#ddd}
+.card h2{font-size:20px;margin:12px 4px 4px}
+.card ul{margin:6px 0 4px;padding-left:20px;font-size:14px}
+.card a{color:var(--green);font-weight:600}
+.note{max-width:1200px;margin:0 auto;padding:0 24px 40px;font-size:14px;opacity:.8}
+.tag{display:inline-block;background:var(--navy);color:var(--cream);padding:4px 10px;border-radius:99px;font-size:13px;margin-bottom:12px}
+</style></head><body>
+<header>
+<span class="tag">First pass · 44 minutes for all three</span>
+<h1>The Hawk, the young man and the young woman, talking.</h1>
+<p>Built from your reference sheets in 44 minutes, all three at once. Every file follows your contract: the exact file names, glTF binary, Y up and facing +Z, a <b>Head</b> node, all 52 ARKit blendshapes named as Apple writes them, eyes that look with blendshapes, under 30,000 triangles and 3 MB, no compression.</p>
+<p>This is a speed test, not final art: the look is simpler than your sheets. With proper time each one gets real sculpting, feathers and hair to match your designs.</p>
+</header>
+<div class="grid">
+<div class="card"><video src="hawk/hawk-talking.mp4" controls playsinline preload="metadata"></video>
+<h2>The Hawk</h2><ul><li>29,188 triangles · 1.76 MB</li><li>Beak is the mouth: p/b/m, oo and ah read on the beak</li></ul><a href="hawk/hawk.glb" download>hawk.glb</a></div>
+<div class="card"><video src="young-man/hawk-young-man-talking.mp4" controls playsinline preload="metadata"></video>
+<h2>The young man</h2><ul><li>29,650 triangles · 1.95 MB</li><li>Teeth, tongue and mouth interior carry jawOpen</li></ul><a href="young-man/hawk-young-man.glb" download>hawk-young-man.glb</a></div>
+<div class="card"><video src="young-woman/hawk-young-woman-talking.mp4" controls playsinline preload="metadata"></video>
+<h2>The young woman</h2><ul><li>29,900 triangles · 1.48 MB</li><li>Ponytail kept clear of the hood on head turns</li></ul><a href="young-woman/hawk-young-woman.glb" download>hawk-young-woman.glb</a></div>
+</div>
+<p class="note">First pass by Tosco from ScholarHawk's reference sheets. Not final art. Voices are local text-to-speech placeholders. Earlier original sample: <a href="../talking-head/">Hoot</a>.</p>
+</body></html>
