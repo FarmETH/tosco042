@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth for Aurify: application by Tosco</title>
+<meta name="description" content="Tosco's application for Head of Growth Marketing at Aurify: ad structure, creator-led creative, testing frameworks and subscription maths.">
+<meta property="og:title" content="Growth for Aurify: application by Tosco">
+<meta property="og:description" content="How I build vertical ads, test creative, judge creators and think about subscription economics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../apply.css">
+<script src="../apply.js"></script>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Tosco → Aurify</b><a href="#learned">What I learned</a><a href="#ads">Ads, taken apart</a><a href="#test">Testing</a><a href="#maths">Subscription maths</a><a href="#creators">Creators</a><a href="#honest">Honest bit</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Application · Head of Growth Marketing · Aurify</div>
+  <h1>Growth you can watch.</h1>
+  <div class="hand" data-tegaki="aurify" data-label="for Aurify, by Tosco"></div>
+  <p class="lede">Aurify turns one photo into video. I turn a single idea into a vertical ad, in several languages and formats, in a day. I'm Tosco, a robotics and mechatronics master's student. During my degree I taught myself marketing and ads with Claude as a tutor, and every lesson ended in something shipped. This page shows how I build creative, how I'd test it, and the numbers I'd watch at Aurify.</p>
+</div></header>
+
+<section id="learned"><div class="wrap">
+  <div class="hand" data-tegaki="learned" data-label="what I learned"></div>
+  <h2>Five rules I build every ad on</h2>
+  <div class="grid3" style="margin-top:30px">
+    <div class="card"><div class="tag">01</div><h3>Two seconds to earn the third</h3><p>The hook is a face, a question or a surprising frame. Never a logo.</p></div>
+    <div class="card"><div class="tag">02</div><h3>The creative is the targeting</h3><p>On Meta and TikTok, the hook decides who keeps watching, so each audience gets its own hook.</p></div>
+    <div class="card"><div class="tag">03</div><h3>Show the product working</h3><p>For Aurify, that's the moment a photo starts to move. That transformation is the ad.</p></div>
+    <div class="card"><div class="tag">04</div><h3>Localise, don't translate</h3><p>Every market gets its own script, layout and reading direction. My Qisma teasers ship in English and Arabic.</p></div>
+    <div class="card"><div class="tag">05</div><h3>One variable per test</h3><p>Engineering habit: change the hook or the offer, never both, and decide the winning number first.</p></div>
+    <div class="card"><div class="tag">06</div><h3>AI as a production line</h3><p>Claude for research and code, ElevenLabs for voice and music, three.js and Blender for visuals.</p></div>
+  </div>
+</div></section>
+
+<section id="ads"><div class="wrap">
+  <div class="hand" data-tegaki="spine" data-label="every ad, same spine"></div>
+  <h2>Two vertical ads, taken apart</h2>
+  <p class="lede">Both were built in code with AI tools. Press play or click a beat on the bar. The handwritten note shows what each part is doing.</p>
+
+  <div class="anatomy tall" data-len="20" data-beats='[[0,3,"hook","Hook","\"6:00 AM.\" A ringing alarm everyone has hated. The viewer recognises themselves in one frame."],[3,6,"problem","Problem","\"Snooze? Gone.\" The snooze button is struck out, so the twist is shown, not told."],[6,12,"demo","Demo","\"Earn your silence.\" Squats, a maths problem, a shake. The product mechanic as a mini-game."],[12,15,"payoff","Payoff","\"AWAKE.\" plus a 7-day streak badge. The reward is a feeling and a habit."],[15,20,"brand","Brand","\"Dawn. The alarm you can&#39;t snooze.\" Name plus a one-line promise."]]'>
+    <div><video src="../../samples/dawn.mp4" muted playsinline preload="metadata" controls></video><div class="beats"></div></div>
+    <div class="side"><div class="kicker">Dawn · consumer app ad sample · 20s · 9:16</div><div class="note"></div><p class="say">Press play.</p><small>Character-led and built for TikTok and Reels. Each beat could be shot by a creator as UGC using the same script.</small></div>
+  </div>
+
+  <div class="anatomy tall" data-len="15" data-beats='[[0,3,"hook","Hook","\"Split the trip in seconds\", in Arabic, right to left, with native typography."],[3,6,"problem","The bill","A desert-trip total of SAR 1,260 lands on screen. Everyone has been the friend holding that bill."],[6,10,"how","Mechanism","Three cards: Youssef, Karim and Huda each pay 420. The product logic drawn, not explained."],[10,12.5,"payoff","Payoff","\"Settled. No awkward reminders.\""],[12.5,15,"brand","Ask","The Qisma logo plus \"Coming soon on iOS and Android\"."]]'>
+    <div><video src="../../qisma/v2_s1_ar_916.mp4" muted playsinline preload="metadata" controls></video><div class="beats"></div></div>
+    <div class="side"><div class="kicker">Qisma · Arabic launch teaser · 15s · 9:16</div><div class="note"></div><p class="say">Press play.</p><small>Part of a 10-cut set in English and Arabic, in 9:16 and 4:5. This is how I'd run Aurify across international markets: one idea, a native cut for each market.</small></div>
+  </div>
+
+  <div class="grid2" style="margin-top:44px;align-items:center">
+    <iframe src="https://drive.google.com/file/d/183RcvOjXXQm2U5ze5NuEsF0yhE_aeEfE/preview" style="width:100%;aspect-ratio:9/16;max-height:620px;border:0;border-radius:12px;background:#000" allow="autoplay" title="The Last Letter, 10s"></iframe>
+    <div><div class="kicker">The Last Letter · AI story short · 10s</div><h3>Story first, product second</h3><p class="lede" style="font-size:17px">A character made with image and video models and voiced with ElevenLabs. My first version had no reason to keep watching, so I rewrote it with a countdown and a first-person voiceover. The same fix applies to an ad that loses people after three seconds.</p></div>
+  </div>
+</div></section>
+
+<section id="test"><div class="wrap">
+  <div class="hand" data-tegaki="test" data-label="let's test it"></div>
+  <h2>How I'd test Aurify creative</h2>
+  <p class="lede">Pick a hook and a format to see the test I'd run. Each cell is one ad, and each test changes one thing.</p>
+  <table class="matrix" id="mx"></table>
+  <div class="card" style="margin-top:16px" id="mxOut"></div>
+</div></section>
+
+<section id="maths"><div class="wrap">
+  <div class="hand" data-tegaki="specs" data-label="the numbers"></div>
+  <h2>Subscription maths, live</h2>
+  <p class="lede">The numbers I'd check before scaling any channel. Move the sliders. These are example inputs, not Aurify's real figures.</p>
+  <div class="grid2" style="margin-top:26px">
+    <div class="card calc">
+      <label>Price per month <output id="oP"></output><input type="range" id="p" min="3" max="30" step="0.5" value="9.99"></label>
+      <label>Gross margin after AI compute <output id="oM"></output><input type="range" id="m" min="20" max="95" value="70"></label>
+      <label>Monthly churn <output id="oC"></output><input type="range" id="c" min="2" max="30" step="0.5" value="12"></label>
+      <label>Blended CAC per payer <output id="oK"></output><input type="range" id="k" min="2" max="120" value="25"></label>
+    </div>
+    <div>
+      <div class="out"><div><span>Lifetime value</span><b id="rL"></b></div><div><span>LTV : CAC</span><b id="rR"></b></div><div><span>Payback</span><b id="rB"></b></div></div>
+      <p class="lede" style="font-size:16px" id="rV"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="creators"><div class="wrap">
+  <div class="hand" data-tegaki="proof" data-label="proof"></div>
+  <h2>A simple way to score creators</h2>
+  <p class="lede">Follower count is the least useful number. Here's the scorecard I'd use before any deal is signed, with example weights. Move the sliders for a creator you're considering.</p>
+  <div class="grid2" style="margin-top:26px">
+    <div class="card calc" id="cs"></div>
+    <div><div class="out" style="grid-template-columns:1fr"><div><span>Creator score</span><b id="sc"></b></div></div><p class="lede" style="font-size:16px" id="scV"></p></div>
+  </div>
+</div></section>
+
+<section id="pitches"><div class="wrap">
+  <div class="hand" data-tegaki="pitches" data-label="my code pitches"></div>
+  <h2>Growth work I've built in code</h2>
+  <div class="grid3" style="margin-top:26px">
+    <a class="card" href="../../silverthread/"><div class="tag">Launch kit</div><h3>Make My Mahj on social</h3><p>Voice rules, a first nine posts, three short videos, replies, and the first people to reach.</p></a>
+    <a class="card" href="../../vsonline/"><div class="tag">Acquisition plan</div><h3>First 50 players in 14 days</h3><p>A partner-led funnel, outreach messages and tracked links for a game's beta.</p></a>
+    <a class="card" href="../../qisma/"><div class="tag">Creative set</div><h3>Qisma, 10 cuts</h3><p>English and Arabic, in 9:16 and 4:5.</p></a>
+  </div>
+</div></section>
+
+<section id="honest" class="honest"><div class="wrap">
+  <div class="hand" data-tegaki="honest" data-label="the honest bit"></div>
+  <h2>Where I am today</h2>
+  <p class="lede">Your post asks for 7+ years of marketing leadership, and I don't have that. I haven't managed a team or a large paid budget. What I can do from day one is the hands-on half of this role: make the creative, write the creator briefs, set up the tests and read the numbers. If you're hiring a senior lead, I'd still like to be considered for the team underneath them. I've also applied to your Content Creator role.</p>
+  <a class="btn" style="background:var(--paper);color:var(--ink)" href="https://farmeth.github.io/tosco042/">See everything I've made</a>
+</div></section>
+
+<footer><div class="wrap">Made by Tosco for Aurify, December 2026. Handwriting by <a href="https://github.com/gkurt/tegaki">tegaki</a> (MIT). The films are samples and spec work, not paid client projects. Calculator inputs are examples.</div></footer>
+
+<script>
+// creative test matrix
+const H=[["face","Face to camera","A creator holds up one photo: \"This was me yesterday.\""],["before","Before → after","A still photo starts to move in the first second."],["question","Question","\"What would your grandad say if he could talk?\""]];
+const F=[["ugc","Creator UGC","Filmed by a paid creator, raw and on a phone"],["screen","Screen capture","The app doing it, voiced over"],["motion","Motion ad","Built in code, like my films"]];
+let sel=[1,0];
+function mx(){let h='<tr><th></th>'+F.map(f=>'<th>'+f[1]+'</th>').join('')+'</tr>';H.forEach((r,i)=>{h+='<tr><th>'+r[1]+'</th>'+F.map((f,j)=>'<td class="'+(i==sel[0]&&j==sel[1]?'pick':'')+'" data-i="'+i+'" data-j="'+j+'" style="cursor:pointer">'+(i==sel[0]&&j==sel[1]?'▶ testing':'')+'</td>').join('')+'</tr>'});
+document.getElementById('mx').innerHTML=h;document.querySelectorAll('#mx td').forEach(td=>td.onclick=()=>{sel=[+td.dataset.i,+td.dataset.j];mx()});
+const a=H[sel[0]],b=F[sel[1]];document.getElementById('mxOut').innerHTML='<div class="tag">Test plan</div><h3>'+a[1]+' × '+b[1]+'</h3><p><b>Opening line:</b> '+a[2]+'<br><b>Made as:</b> '+b[2]+'.<br><b>Change only:</b> the hook. Keep the body, the offer and the audience the same as the control.<br><b>Decide with:</b> 3-second hold rate first, then cost per trial and trial-to-paid. Set the budget per cell before launch and stop losers early.</p>'}
+mx();
+// subscription calculator
+const $=id=>document.getElementById(id);
+function calc(){const p=+$('p').value,m=+$('m').value/100,c=+$('c').value/100,k=+$('k').value;
+$('oP').textContent='$'+p.toFixed(2);$('oM').textContent=Math.round(m*100)+'%';$('oC').textContent=(c*100).toFixed(1)+'%';$('oK').textContent='$'+k;
+const L=p*m/c,R=L/k,B=k/(p*m);$('rL').textContent='$'+L.toFixed(0);$('rR').textContent=R.toFixed(1)+'×';$('rB').textContent=B.toFixed(1)+' mo';
+$('rV').textContent=R>=3?'Healthy. There is room to scale this channel while watching churn.':R>=1.5?'Workable, but fix retention or onboarding before adding budget.':'Losing money per payer. Cut spend and look at churn and price before scaling.'}
+['p','m','c','k'].forEach(i=>$(i).oninput=calc);calc();
+// creator scorecard
+const S=[["Audience fit (country, age, interest)",30,7],["Engagement quality (real comments, saves)",25,6],["Content fit (could show Aurify naturally)",25,8],["Past conversion or affiliate results",20,5]];
+$('cs').innerHTML=S.map((s,i)=>'<label>'+s[0]+' <output id="so'+i+'"></output><input type="range" min="0" max="10" value="'+s[2]+'" id="s'+i+'"></label>').join('');
+function sc(){let t=0;S.forEach((s,i)=>{const v=+$('s'+i).value;$('so'+i).textContent=v+'/10 · '+s[1]+'%';t+=v*s[1]/10});$('sc').textContent=Math.round(t)+' / 100';
+$('scV').textContent=t>=70?'Run a paid test with a tracked link and a code.':t>=50?'Try a small test or an affiliate-only deal first.':'Pass, or check again once they have proof of conversion.'}
+S.forEach((s,i)=>$('s'+i).oninput=sc);sc();
+</script>
+</body>
+</html>

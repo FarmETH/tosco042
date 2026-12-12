@@ -1,0 +1,63 @@
+:root{--paper:#f4efe6;--ink:#17140f;--soft:#5d574d;--line:#d9d1c3;--accent:#e8542f;--card:#fbf8f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(244,239,230,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:18px;align-items:center;height:54px;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav.top b{margin-right:auto}
+nav.top a{text-decoration:none;color:var(--soft)}
+nav.top a:hover{color:var(--ink)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,86px)}
+h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:14px}
+h3{font-size:28px;margin-bottom:6px}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.hero{padding:70px 0 60px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:18px}
+.lede{font-size:20px;max-width:680px;color:var(--soft);margin:22px 0 0}
+.hand{height:64px;margin:4px 0 10px}
+.hand svg{height:100%;width:auto;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{margin:.4em 0 0;color:var(--soft);font-size:15.5px}
+.card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+a.card{text-decoration:none;display:block;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-3px);border-color:var(--ink)}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px}
+.steps div{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:baseline}
+.steps div:before{content:counter(s,decimal-leading-zero);font:600 13px/1 Inter,sans-serif;color:var(--accent)}
+/* ad anatomy player */
+.anatomy{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:34px}
+.anatomy.tall{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+@media(max-width:820px){.anatomy,.anatomy.tall{grid-template-columns:1fr}}
+.anatomy video{width:100%;border-radius:12px;background:#000;display:block}
+.anatomy.tall video{max-height:640px;object-fit:contain}
+.beats{position:relative;display:flex;gap:3px;margin-top:10px}
+.beat{border:0;background:#e6ded0;color:var(--soft);font:600 11px/1 Inter,sans-serif;letter-spacing:.04em;padding:9px 4px;border-radius:5px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.beat.on{background:var(--ink);color:var(--paper)}
+.beats .head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);pointer-events:none}
+.side .note{height:70px}
+.side .note svg{height:100%;width:auto}
+.side .say{font-size:18px;min-height:84px}
+.side small{color:var(--soft);display:block;margin-top:12px;font-size:14px}
+.calc{display:grid;gap:14px}
+.calc label{display:grid;grid-template-columns:1fr 90px;gap:12px;align-items:center;font-size:15px}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.out div{background:var(--ink);color:var(--paper);border-radius:10px;padding:14px}
+.out b{display:block;font:400 30px/1.1 "Instrument Serif",Georgia,serif}
+.out span{font-size:12px;opacity:.7}
+.honest{background:var(--ink);color:var(--paper)}
+.honest .lede,.honest p{color:#cfc7b8}
+.honest .hand svg path{stroke:#fff}
+footer{padding:50px 0 70px;color:var(--soft);font-size:14px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;margin-top:24px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;margin:4px 6px 0 0;color:var(--soft)}
+table.matrix{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:20px}
+table.matrix th,table.matrix td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+table.matrix th{background:#ebe3d5;font-weight:600}
+table.matrix td.pick{background:var(--ink);color:var(--paper)}
